@@ -22,11 +22,11 @@ gtag('config', 'G-00DD539MP8');
 <style>
 /* ✏️ ĐỔI MÀU: sửa các mã màu ngay dưới đây (--pri = xanh ngọc chính, --pink = hồng nhấn, --grad = dải màu nút/tab) */
 :root{
-  --bg:#f3f9ff;--card:#fff;--soft:#e2f5ff;--line:#cfe3ff;--pri:#00a896;--pri-ink:#fff;
+  --bg:#f8fcff;--card:#fff;--soft:#e6f7f2;--line:#e0ebf5;--pri:#00a896;--pri-ink:#fff;
   --ink:#1d2a4a;--mut:#62708f;--pink:#ff5d8f;--pink-soft:#ffe0ea;--sun:#ffe46b;--sun-ink:#6b4200;
   --ok:#12b886;--bad:#f03e6b;
   --grad:linear-gradient(135deg,#00c9a7,#4c6ef5);--grad2:linear-gradient(135deg,#ff6fa5,#ff9a4d);
-  --bgimg:radial-gradient(circle at 8% 0,#ffdcec 0,transparent 32%),radial-gradient(circle at 96% 8%,#cffff0 0,transparent 34%),radial-gradient(circle at 50% 100%,#fff0b3 0,transparent 40%);
+  --bgimg:radial-gradient(circle at 6% 0,#fff0f6 0,transparent 30%),radial-gradient(circle at 98% 4%,#e4faf3 0,transparent 32%),radial-gradient(circle at 50% 100%,#fffbe6 0,transparent 36%);
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -124,6 +124,16 @@ header{border:0;border-top:6px solid var(--pink);box-shadow:0 8px 24px rgba(76,1
 .back{background:var(--card);border:3px solid var(--pri);transform:rotateY(180deg)}
 .back .ex{text-align:left;width:100%}
 .big.sm{font-size:52px;margin:0}
+
+/* ===== Giao diện trắng tươi + ô chọn chủ đề ===== */
+header{border:1px solid var(--line);border-top:4px solid #19c9a5;box-shadow:0 6px 20px rgba(40,120,200,.07)}
+.card,.list{border-width:1px;box-shadow:0 8px 24px rgba(40,120,200,.07)}
+.tab{border-width:1px}.tab.on{box-shadow:0 6px 16px rgba(25,201,165,.28)}
+.pills{gap:10px}
+.sel{display:flex;flex-direction:column;gap:2px;font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.sel select{appearance:none;-webkit-appearance:none;min-width:200px;max-width:100%;padding:9px 38px 9px 14px;border-radius:14px;border:1.5px solid var(--line);color:var(--ink);font:800 15px 'Nunito',sans-serif;text-transform:none;letter-spacing:0;cursor:pointer;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2319c9a5' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center}
+.sel select:hover,.sel select:focus{border-color:#19c9a5;outline:0;box-shadow:0 0 0 3px rgba(25,201,165,.15)}
+@media(max-width:760px){.pills{width:100%}.sel{flex:1 1 140px}.sel select{width:100%;min-width:0}}
 </style>
 </head>
 <body>
@@ -141,7 +151,6 @@ header{border:0;border-top:6px solid var(--pink);box-shadow:0 8px 24px rgba(76,1
   </div>
   <div id="main"></div>
 </div>
-
 <script>
 /* ============================================================
    ✏️ KHU VỰC NHẬP NỘI DUNG CHÍNH: DANH SÁCH CHỦ ĐỀ VÀ TỪ VỰNG
@@ -161,514 +170,264 @@ header{border:0;border-top:6px solid var(--pink);box-shadow:0 8px 24px rgba(76,1
    ============================================================ */
 const T=[
   {name:'Reading IELTS',icon:'📚',words:[
-
 {w:'benign',d:'harmless and not likely to cause damage',p:'/bɪˈnaɪn/',pos:'adj',vi:'lành tính, không gây hại',e:'🌿',c:[['benign condition','tình trạng lành tính'],['benign tumour','khối u lành tính'],['benign influence','ảnh hưởng tích cực']],r:[['harmless','vô hại'],['mild','nhẹ'],['safe','an toàn']],x:'Most skin growths are benign and do not require treatment.',xv:'Hầu hết các khối u da là lành tính và không cần điều trị.'},
-
 {w:'fickle',d:'likely to change suddenly and unexpectedly',p:'/ˈfɪkəl/',pos:'adj',vi:'hay thay đổi, thất thường',e:'🎭',c:[['fickle market','thị trường thất thường'],['fickle customer','khách hàng hay thay đổi'],['fickle public opinion','dư luận thất thường']],r:[['unpredictable','khó đoán'],['changeable','dễ thay đổi'],['volatile','biến động']],x:'Consumer preferences can be surprisingly fickle.',xv:'Sở thích của người tiêu dùng có thể thay đổi rất thất thường.'},
-
 {w:'idiosyncrasy',d:'a unique or unusual characteristic of a person or group',p:'/ˌɪdiəˈsɪŋkrəsi/',pos:'n',vi:'đặc tính riêng biệt, nét độc đáo',e:'🎨',c:[['cultural idiosyncrasy','nét đặc trưng văn hóa'],['personal idiosyncrasy','đặc điểm riêng cá nhân'],['national idiosyncrasy','đặc tính riêng của quốc gia']],r:[['trait','đặc điểm'],['peculiarity','nét khác thường'],['quirk','thói quen kỳ lạ']],x:'Every culture has its own idiosyncrasies.',xv:'Mỗi nền văn hóa đều có những nét riêng độc đáo của mình.'},
-
 {w:'mundane',d:'ordinary and not interesting',p:'/mʌnˈdeɪn/',pos:'adj',vi:'tầm thường, thế tục',e:'📦',c:[['mundane task','công việc nhàm chán'],['mundane routine','thói quen thường ngày'],['mundane activity','hoạt động bình thường']],r:[['ordinary','bình thường'],['common','phổ biến'],['routine','thường nhật']],x:'The job involved many mundane tasks.',xv:'Công việc này bao gồm nhiều nhiệm vụ khá tẻ nhạt.'},
-
 {w:'ambiguous',d:'having more than one possible meaning',p:'/æmˈbɪɡjuəs/',pos:'adj',vi:'mơ hồ, không rõ ràng',e:'❓',c:[['ambiguous statement','phát biểu mơ hồ'],['ambiguous language','ngôn ngữ không rõ ràng'],['ambiguous result','kết quả khó hiểu']],r:[['unclear','không rõ ràng'],['vague','mơ hồ'],['confusing','gây nhầm lẫn']],x:'The instructions were ambiguous and difficult to follow.',xv:'Các hướng dẫn mơ hồ và khó làm theo.'},
-
 {w:'authoritarian',d:'demanding complete obedience and limiting freedom',p:'/əˌθɒrɪˈteəriən/',pos:'adj',vi:'độc đoán, độc tài',e:'👑',c:[['authoritarian regime','chế độ độc tài'],['authoritarian leader','nhà lãnh đạo độc đoán'],['authoritarian control','sự kiểm soát độc đoán']],r:[['dictatorial','độc tài'],['oppressive','áp bức'],['strict','hà khắc']],x:'The country was ruled by an authoritarian government.',xv:'Đất nước được cai trị bởi một chính quyền độc tài.'},
-
 {w:'indifference',d:'lack of interest, concern or sympathy',p:'/ɪnˈdɪfərəns/',pos:'n',vi:'sự thờ ơ, vô cảm',e:'😐',c:[['public indifference','sự thờ ơ của công chúng'],['show indifference','thể hiện sự thờ ơ'],['attitude of indifference','thái độ thờ ơ']],r:[['apathy','sự lãnh đạm'],['disinterest','thiếu quan tâm'],['detachment','sự tách biệt']],x:'Public indifference made the campaign unsuccessful.',xv:'Sự thờ ơ của công chúng khiến chiến dịch không thành công.'},
-
 {w:'alienate',d:'to make someone feel isolated or excluded',p:'/ˈeɪliəneɪt/',pos:'v',vi:'làm xa lánh, cô lập',e:'🚶',c:[['alienate voters','làm mất lòng cử tri'],['feel alienated','cảm thấy bị xa lánh'],['alienate customers','làm mất khách hàng']],r:[['isolate','cô lập'],['exclude','loại trừ'],['distance','tách xa']],x:'Harsh policies may alienate local communities.',xv:'Các chính sách cứng rắn có thể khiến cộng đồng địa phương xa lánh.'},
-
     {w:'pre-historian',d:'a scientist who studies prehistoric times and ancient human societies',p:'/ˌpriːhɪˈstɔːriən/',pos:'n',vi:'nhà tiền sử học',e:'🦴',c:[['prehistoric research','nghiên cứu tiền sử'],['study prehistory','nghiên cứu thời tiền sử'],['human evolution','tiến hóa loài người']],r:[['archaeologist','nhà khảo cổ học'],['anthropologist','nhà nhân chủng học'],['historian','nhà sử học']],x:'The pre-historian examined ancient stone tools.',xv:'Nhà tiền sử học nghiên cứu các công cụ đá cổ.'},
-
 {w:'dispersal',d:'the process of spreading people, animals, or plants over a wide area',p:'/dɪˈspɜːsəl/',pos:'n',vi:'sự phân tán, lan rộng',e:'🌎',c:[['population dispersal','sự phân tán dân cư'],['species dispersal','sự phát tán loài'],['human dispersal','sự lan rộng của con người']],r:[['migration','di cư'],['expansion','mở rộng'],['distribution','phân bố']],x:'Scientists study the dispersal of early humans across continents.',xv:'Các nhà khoa học nghiên cứu sự lan rộng của người cổ đại trên các châu lục.'},
-
 {w:'migration',d:'the movement of people or animals from one place to another',p:'/maɪˈɡreɪʃən/',pos:'n',vi:'sự di cư',e:'🚶',c:[['human migration','sự di cư của con người'],['mass migration','di cư hàng loạt'],['migration route','tuyến di cư']],r:[['movement','sự di chuyển'],['relocation','tái định cư'],['dispersal','sự phân tán']],x:'Climate change has influenced human migration for centuries.',xv:'Biến đổi khí hậu đã ảnh hưởng đến sự di cư của con người trong nhiều thế kỷ.'},
-
 {w:'archaeological site',d:'a place where evidence of past human activity is found',p:'/ˌɑːkiəˈlɒdʒɪkəl saɪt/',pos:'n',vi:'di chỉ khảo cổ',e:'🏺',c:[['excavate a site','khai quật di chỉ'],['archaeological evidence','bằng chứng khảo cổ'],['historic site','địa điểm lịch sử']],r:[['ruins','tàn tích'],['artefact','cổ vật'],['excavation','khai quật']],x:'The archaeological site revealed evidence of ancient settlements.',xv:'Di chỉ khảo cổ đã tiết lộ dấu vết của các khu định cư cổ.'},
-
 {w:'glacial stream',d:'a stream formed by melting glacier ice',p:'/ˈɡleɪʃəl striːm/',pos:'n',vi:'dòng sông băng',e:'🧊',c:[['glacial water','nước băng tan'],['mountain stream','suối vùng núi'],['glacial valley','thung lũng băng hà']],r:[['glacier','sông băng'],['ice sheet','dải băng'],['river','dòng sông']],x:'The glacial stream provided fresh water for early settlers.',xv:'Dòng nước băng tan cung cấp nước ngọt cho những cư dân đầu tiên.'},
-
 {w:'anthropologist',d:'a scientist who studies humans, societies and cultures',p:'/ˌænθrəˈpɒlədʒɪst/',pos:'n',vi:'nhà nhân chủng học',e:'👨‍🔬',c:[['cultural anthropologist','nhà nhân chủng học văn hóa'],['field research','nghiên cứu thực địa'],['human societies','xã hội loài người']],r:[['archaeologist','nhà khảo cổ học'],['researcher','nhà nghiên cứu'],['historian','nhà sử học']],x:'The anthropologist studied ancient migration patterns.',xv:'Nhà nhân chủng học nghiên cứu các hình thức di cư cổ đại.'},
-
 {w:'excavation',d:'the process of digging to uncover ancient remains or objects',p:'/ˌekskəˈveɪʃən/',pos:'n',vi:'sự khai quật',e:'⛏️',c:[['archaeological excavation','khai quật khảo cổ'],['excavation project','dự án khai quật'],['excavation site','địa điểm khai quật']],r:[['digging','đào bới'],['exploration','thăm dò'],['archaeology','khảo cổ học']],x:'The excavation uncovered several ancient tools.',xv:'Cuộc khai quật đã phát hiện nhiều công cụ cổ xưa.'},
-
 {w:'artefact',d:'an object made by humans, especially one of historical interest',p:'/ˈɑːtɪfækt/',pos:'n',vi:'cổ vật, hiện vật nhân tạo',e:'🏺',c:[['ancient artefact','cổ vật cổ đại'],['valuable artefact','hiện vật có giá trị'],['artefact collection','bộ sưu tập cổ vật']],r:[['relic','di vật'],['fossil','hóa thạch'],['antiquity','cổ vật']],x:'Researchers discovered several artefacts during the excavation.',xv:'Các nhà nghiên cứu phát hiện nhiều cổ vật trong quá trình khai quật.'},
-
 {w:'radiocarbon dating',d:'a scientific method used to determine the age of ancient objects',p:'/ˌreɪdioʊˈkɑːrbən ˈdeɪtɪŋ/',pos:'n',vi:'phương pháp xác định tuổi bằng carbon phóng xạ',e:'☢️',c:[['dating method','phương pháp định tuổi'],['ancient remains','di tích cổ'],['carbon analysis','phân tích carbon']],r:[['chronology','niên đại học'],['archaeology','khảo cổ học'],['excavation','khai quật']],x:'Radiocarbon dating showed that the remains were over 10,000 years old.',xv:'Phương pháp carbon phóng xạ cho thấy di tích có tuổi đời hơn 10.000 năm.'},
-
 {w:'extremity',d:'the farthest or outermost point of something',p:'/ɪkˈstreməti/',pos:'n',vi:'điểm tận cùng, vùng xa xôi nhất',e:'🧭',c:[['southern extremity','điểm cực nam'],['at the extremity of','ở tận cùng của'],['remote extremity','vùng xa xôi']],r:[['edge','rìa'],['border','biên giới'],['limit','giới hạn']],x:'Patagonia lies near the southern extremity of South America.',xv:'Patagonia nằm gần điểm cực nam của Nam Mỹ.'},
-
 {w:'unequivocal',d:'clear and leaving no doubt',p:'/ˌʌnɪˈkwɪvəkəl/',pos:'adj',vi:'rõ ràng, không thể chối cãi',e:'✅',c:[['unequivocal evidence','bằng chứng không thể chối cãi'],['unequivocal statement','tuyên bố rõ ràng'],['unequivocal support','sự ủng hộ dứt khoát']],r:[['definite','chắc chắn'],['clear','rõ ràng'],['conclusive','mang tính kết luận']],x:'Researchers found unequivocal evidence of early settlement.',xv:'Các nhà nghiên cứu tìm thấy bằng chứng rõ ràng về sự định cư thời kỳ đầu.'},
-
 {w:'pristine',d:'remaining in its original and unspoiled condition',p:'/ˈprɪstiːn/',pos:'adj',vi:'nguyên sơ, nguyên vẹn',e:'🏞️',c:[['pristine environment','môi trường nguyên sơ'],['pristine condition','tình trạng nguyên vẹn'],['pristine landscape','cảnh quan nguyên sơ']],r:[['untouched','chưa bị tác động'],['pure','thuần khiết'],['unspoiled','không bị tàn phá']],x:'Large areas of Patagonia remain pristine today.',xv:'Nhiều khu vực ở Patagonia vẫn giữ được vẻ nguyên sơ đến ngày nay.'},
-
 {w:'tenuous',d:'weak, slight, or not very strong',p:'/ˈtenjuəs/',pos:'adj',vi:'mong manh, yếu ớt',e:'🕸️',c:[['tenuous connection','mối liên hệ mong manh'],['tenuous evidence','bằng chứng yếu'],['tenuous claim','lập luận chưa vững chắc']],r:[['fragile','mong manh'],['weak','yếu'],['uncertain','không chắc chắn']],x:'The theory was based on tenuous evidence.',xv:'Lý thuyết đó dựa trên những bằng chứng khá yếu.'},
-
 {w:'scant',d:'barely sufficient; very little',p:'/skænt/',pos:'adj',vi:'khan hiếm, ít ỏi',e:'📉',c:[['scant evidence','ít bằng chứng'],['scant resources','nguồn lực hạn chế'],['scant information','ít thông tin']],r:[['limited','hạn chế'],['scarce','khan hiếm'],['insufficient','không đủ']],x:'Researchers had only scant evidence to work with.',xv:'Các nhà nghiên cứu chỉ có rất ít bằng chứng để làm việc.'},
-
 {w:'scrutiny',d:'careful and detailed examination',p:'/ˈskruːtɪni/',pos:'n',vi:'sự xem xét kỹ lưỡng',e:'🔍',c:[['close scrutiny','sự kiểm tra kỹ lưỡng'],['under scrutiny','đang được xem xét'],['public scrutiny','sự giám sát của công chúng']],r:[['inspection','kiểm tra'],['analysis','phân tích'],['examination','thẩm định']],x:'The findings were subjected to intense scrutiny.',xv:'Các phát hiện đã được xem xét rất kỹ lưỡng.'},
-
 {w:'dubious',d:'not completely good, safe or trustworthy',p:'/ˈduːbiəs/',pos:'adj',vi:'đáng nghi ngờ, không đáng tin',e:'🤨',c:[['dubious claim','tuyên bố đáng nghi'],['dubious evidence','bằng chứng đáng ngờ'],['dubious source','nguồn tin không đáng tin']],r:[['questionable','đáng nghi vấn'],['uncertain','không chắc chắn'],['suspicious','đáng ngờ']],x:'Some researchers remained dubious about the conclusion.',xv:'Một số nhà nghiên cứu vẫn nghi ngờ kết luận đó.'},
-
 {w:'extrapolate',d:'to estimate something by extending known information',p:'/ɪkˈstræpəleɪt/',pos:'v',vi:'ngoại suy, suy đoán từ dữ liệu có sẵn',e:'📊',c:[['extrapolate data','ngoại suy dữ liệu'],['extrapolate trends','dự đoán xu hướng'],['extrapolate results','suy rộng kết quả']],r:[['infer','suy luận'],['predict','dự đoán'],['estimate','ước tính']],x:'Scientists extrapolated the population size from limited evidence.',xv:'Các nhà khoa học ngoại suy quy mô dân số từ lượng dữ liệu hạn chế.'},
-
 {w:'computer-generated imagery',d:'images created by computer software rather than captured by a camera',p:'/kəmˌpjuːtə ˌdʒenəreɪtɪd ˈɪmɪdʒəri/',pos:'n',vi:'công nghệ mô phỏng hình ảnh bằng máy tính',e:'🎬',c:[['CGI effects','hiệu ứng CGI'],['CGI technology','công nghệ CGI'],['computer-generated animation','hoạt hình tạo bằng máy tính']],r:[['visual effects','hiệu ứng hình ảnh'],['rendering','kết xuất đồ họa'],['animation','hoạt hình']],x:'Modern films rely heavily on computer-generated imagery.',xv:'Các bộ phim hiện đại phụ thuộc nhiều vào công nghệ tạo hình ảnh bằng máy tính.'},
-
 {w:'cinematographic',d:'relating to the art or technique of filmmaking',p:'/ˌsɪnəmətoʊˈɡræfɪk/',pos:'adj',vi:'thuộc về điện ảnh, kỹ thuật quay phim',e:'🎥',c:[['cinematographic technique','kỹ thuật điện ảnh'],['cinematographic effect','hiệu ứng điện ảnh'],['cinematographic quality','chất lượng hình ảnh điện ảnh']],r:[['cinematic','mang tính điện ảnh'],['film-making','làm phim'],['visual','thị giác']],x:'The movie is famous for its cinematographic style.',xv:'Bộ phim nổi tiếng nhờ phong cách quay dựng điện ảnh.'},
-
 {w:'rendering software',d:'software used to generate images from digital models',p:'/ˈrendərɪŋ ˈsɒftweə/',pos:'n',vi:'phần mềm kết xuất đồ họa',e:'💻',c:[['3D rendering software','phần mềm dựng hình 3D'],['render an image','kết xuất hình ảnh'],['rendering engine','bộ máy render']],r:[['CGI','đồ họa máy tính'],['animation software','phần mềm hoạt hình'],['graphics program','chương trình đồ họa']],x:'The artist used rendering software to create realistic scenes.',xv:'Nhà thiết kế dùng phần mềm render để tạo các cảnh chân thực.'},
-
 {w:'subsurface scattering',d:'the scattering of light beneath the surface of a material',p:'/ˌsʌbsɜːfɪs ˈskætərɪŋ/',pos:'n',vi:'tán xạ dưới bề mặt',e:'💡',c:[['skin rendering','kết xuất da người'],['light scattering','sự tán xạ ánh sáng'],['realistic appearance','diện mạo chân thực']],r:[['reflection','sự phản xạ'],['translucency','độ bán trong suốt'],['lighting','ánh sáng']],x:'Subsurface scattering helps digital skin look more realistic.',xv:'Hiệu ứng tán xạ dưới bề mặt giúp da người trong ảnh số trông chân thực hơn.'},
-
 {w:'specular reflection',d:'mirror-like reflection of light from a surface',p:'/ˈspekjələr rɪˈflekʃən/',pos:'n',vi:'phản xạ gương',e:'🪞',c:[['mirror reflection','phản xạ như gương'],['specular highlight','điểm sáng phản chiếu'],['reflective surface','bề mặt phản chiếu']],r:[['reflection','phản xạ'],['glint','tia lóe sáng'],['lighting','ánh sáng']],x:'Specular reflection creates bright highlights on shiny objects.',xv:'Phản xạ gương tạo ra các điểm sáng trên bề mặt bóng.'},
-
 {w:'diffuse reflection',d:'reflection in which light is scattered in many directions',p:'/dɪˈfjuːs rɪˈflekʃən/',pos:'n',vi:'phản xạ khuếch tán',e:'☀️',c:[['matte surface','bề mặt mờ'],['light diffusion','sự khuếch tán ánh sáng'],['soft lighting','ánh sáng dịu']],r:[['scattering','sự tán xạ'],['reflection','sự phản xạ'],['opaque','mờ đục']],x:'Diffuse reflection makes surfaces appear softer and less shiny.',xv:'Phản xạ khuếch tán làm bề mặt trông mềm mại và ít bóng hơn.'},
-
 {w:'computerized tomography',d:'a medical imaging technique that creates detailed cross-sectional images',p:'/kəmˌpjuːtəraɪzd təˈmɒɡrəfi/',pos:'n',vi:'chụp cắt lớp vi tính (CT scan)',e:'🏥',c:[['CT scan','chụp CT'],['medical imaging','chẩn đoán hình ảnh'],['cross-sectional image','ảnh cắt lớp']],r:[['radiograph','ảnh X-quang'],['scanner','máy quét'],['diagnosis','chẩn đoán']],x:'Computerized tomography provides detailed images of internal organs.',xv:'Chụp cắt lớp vi tính cung cấp hình ảnh chi tiết của các cơ quan bên trong.'},
-
 {w:'astrophysics',d:'the branch of astronomy that studies the physical nature of stars and the universe',p:'/ˌæstrəʊˈfɪzɪks/',pos:'n',vi:'vật lý thiên văn',e:'🌌',c:[['astrophysics research','nghiên cứu vật lý thiên văn'],['stellar evolution','sự tiến hóa của sao'],['deep space','không gian sâu']],r:[['astronomy','thiên văn học'],['cosmology','vũ trụ học'],['physics','vật lý học']],x:'Astrophysics helps scientists understand black holes.',xv:'Vật lý thiên văn giúp các nhà khoa học hiểu về hố đen.'},
-
 {w:'radiograph',d:'an image produced using X-rays',p:'/ˈreɪdiəɡrɑːf/',pos:'n',vi:'ảnh chụp X-quang',e:'🩻',c:[['chest radiograph','ảnh X-quang ngực'],['medical radiograph','ảnh X-quang y tế'],['radiographic image','hình ảnh X-quang']],r:[['X-ray','tia X'],['CT scan','chụp CT'],['diagnosis','chẩn đoán']],x:'The radiograph showed a fracture in the bone.',xv:'Ảnh X-quang cho thấy một vết nứt ở xương.'},
-
 {w:'photorealism',d:'the quality of looking extremely realistic like a photograph',p:'/ˌfəʊtəʊˈriːəlɪzəm/',pos:'n',vi:'độ chân thực như ảnh chụp',e:'📸',c:[['photorealistic image','hình ảnh siêu thực'],['achieve photorealism','đạt độ chân thực'],['photorealistic rendering','render siêu thực']],r:[['realism','chủ nghĩa hiện thực'],['CGI','đồ họa máy tính'],['rendering','kết xuất']],x:'Advances in CGI have greatly improved photorealism.',xv:'Sự phát triển của CGI đã nâng cao đáng kể độ chân thực hình ảnh.'},
-
 {w:'translucency',d:'the property of allowing light to pass through partially',p:'/trænzˈluːsənsi/',pos:'n',vi:'tính bán trong suốt',e:'🔆',c:[['skin translucency','độ trong mờ của da'],['light transmission','sự truyền ánh sáng'],['translucent material','vật liệu bán trong suốt']],r:[['transparency','độ trong suốt'],['opacity','độ mờ đục'],['scattering','sự tán xạ']],x:'Translucency is important when rendering human skin.',xv:'Tính bán trong suốt rất quan trọng khi dựng hình da người.'},
-
 {w:'opaque',d:'not allowing light to pass through',p:'/əʊˈpeɪk/',pos:'adj',vi:'mờ đục, không thấu quang',e:'⬛',c:[['opaque surface','bề mặt mờ đục'],['opaque material','vật liệu không trong suốt'],['opaque object','vật thể chắn sáng']],r:[['translucent','bán trong suốt'],['transparent','trong suốt'],['solid','đặc']],x:'The opaque material blocked all incoming light.',xv:'Vật liệu mờ đục đã chặn toàn bộ ánh sáng đi vào.'},
-
 {w:'cohort',d:'a group of people sharing a common characteristic or experience',p:'/ˈkəʊhɔːt/',pos:'n',vi:'nhóm người cùng đặc điểm',e:'👥',c:[['study cohort','nhóm nghiên cứu'],['student cohort','khóa sinh viên'],['age cohort','nhóm tuổi']],r:[['group','nhóm'],['population','quần thể'],['participant','người tham gia']],x:'Researchers followed a cohort of students for ten years.',xv:'Các nhà nghiên cứu theo dõi một nhóm sinh viên trong mười năm.'},
-
 {w:'intricate',d:'very detailed and complicated',p:'/ˈɪntrɪkət/',pos:'adj',vi:'phức tạp, rắc rối, tinh vi',e:'🧩',c:[['intricate design','thiết kế tinh xảo'],['intricate pattern','hoa văn phức tạp'],['intricate details','chi tiết tinh vi']],r:[['complex','phức tạp'],['elaborate','cầu kỳ'],['detailed','chi tiết']],x:'The model contains intricate details that mimic reality.',xv:'Mô hình chứa những chi tiết tinh vi mô phỏng thực tế.'},
-
 {w:'glint',d:'to shine with a brief flash of reflected light',p:'/ɡlɪnt/',pos:'v',vi:'lóe sáng, phản chiếu ánh sáng',e:'✨',c:[['glint in the sun','lóe sáng dưới nắng'],['metal glints','kim loại phản chiếu sáng'],['glint briefly','lóe lên trong chốc lát']],r:[['sparkle','lấp lánh'],['shine','tỏa sáng'],['reflect','phản chiếu']],x:'The polished metal glinted in the afternoon sunlight.',xv:'Miếng kim loại đánh bóng lóe sáng dưới ánh nắng chiều.'},
-
 {w:'replicate',d:'to copy or reproduce something accurately',p:'/ˈreplɪkeɪt/',pos:'v',vi:'tái tạo, sao chép chính xác',e:'🔄',c:[['replicate results','tái tạo kết quả'],['replicate a process','sao chép quy trình'],['accurately replicate','tái tạo chính xác']],r:[['reproduce','tái tạo'],['copy','sao chép'],['imitate','bắt chước']],x:'The software can replicate natural lighting conditions.',xv:'Phần mềm có thể tái tạo chính xác điều kiện ánh sáng tự nhiên.'},
-
 {w:'simulate',d:'to imitate the appearance or characteristics of something',p:'/ˈsɪmjuleɪt/',pos:'v',vi:'mô phỏng',e:'🎮',c:[['simulate reality','mô phỏng thực tế'],['simulate conditions','mô phỏng điều kiện'],['computer simulation','mô phỏng bằng máy tính']],r:[['model','mô hình hóa'],['replicate','tái tạo'],['emulate','mô phỏng']],x:'Scientists use computers to simulate complex systems.',xv:'Các nhà khoa học sử dụng máy tính để mô phỏng các hệ thống phức tạp.'},
-
 {w:'subtle',d:'not obvious and difficult to notice',p:'/ˈsʌtəl/',pos:'adj',vi:'tinh tế, khó nhận thấy',e:'🎨',c:[['subtle difference','sự khác biệt nhỏ'],['subtle change','thay đổi tinh vi'],['subtle effect','hiệu ứng tinh tế']],r:[['slight','nhẹ'],['delicate','tinh tế'],['faint','mờ nhạt']],x:'There were subtle differences between the two images.',xv:'Có những khác biệt rất nhỏ giữa hai hình ảnh.'},
-
 {w:'hurdle',d:'a difficulty or obstacle that must be overcome',p:'/ˈhɜːdl/',pos:'n',vi:'trở ngại, rào cản',e:'🚧',c:[['major hurdle','trở ngại lớn'],['overcome a hurdle','vượt qua trở ngại'],['technical hurdle','rào cản kỹ thuật']],r:[['obstacle','chướng ngại'],['challenge','thách thức'],['barrier','rào cản']],x:'The biggest hurdle was creating realistic skin textures.',xv:'Trở ngại lớn nhất là tạo ra kết cấu da chân thực.'},
-
 {w:'notable',d:'important or worthy of attention',p:'/ˈnəʊtəbl/',pos:'adj',vi:'đáng chú ý, nổi bật',e:'⭐',c:[['notable achievement','thành tựu nổi bật'],['notable example','ví dụ đáng chú ý'],['notable improvement','sự cải thiện đáng kể']],r:[['remarkable','đáng chú ý'],['significant','quan trọng'],['outstanding','xuất sắc']],x:'A notable improvement in image quality was achieved.',xv:'Một sự cải thiện đáng kể về chất lượng hình ảnh đã đạt được.'},
-
     {w:'ethnobotanist',d:'a scientist who studies how people use plants in different cultures',p:'/ˌeθnəʊˈbɒtənɪst/',pos:'n',vi:'nhà dân tộc thực vật học',e:'🌿',c:[['traditional plant use','sử dụng thực vật truyền thống'],['indigenous knowledge','tri thức bản địa'],['medicinal plants','thực vật làm thuốc']],r:[['botanist','nhà thực vật học'],['ecologist','nhà sinh thái học'],['anthropologist','nhà nhân chủng học']],x:'The ethnobotanist documented how indigenous communities used local plants.',xv:'Nhà dân tộc thực vật học ghi chép cách cộng đồng bản địa sử dụng thực vật địa phương.'},
-
 {w:'ecology',d:'the study of relationships between living organisms and their environment',p:'/iˈkɒlədʒi/',pos:'n',vi:'sinh thái học',e:'🌎',c:[['forest ecology','sinh thái học rừng'],['ecological balance','cân bằng sinh thái'],['ecology research','nghiên cứu sinh thái']],r:[['ecosystem','hệ sinh thái'],['environment','môi trường'],['biodiversity','đa dạng sinh học']],x:'Ecology helps explain how species interact within an ecosystem.',xv:'Sinh thái học giúp giải thích cách các loài tương tác trong hệ sinh thái.'},
-
 {w:'logging company',d:'a business that cuts down and processes trees for timber',p:'/ˈlɒɡɪŋ ˈkʌmpəni/',pos:'n',vi:'công ty khai thác gỗ',e:'🪵',c:[['logging industry','ngành khai thác gỗ'],['timber company','công ty gỗ'],['logging operations','hoạt động khai thác gỗ']],r:[['timber','gỗ xẻ'],['deforestation','phá rừng'],['lumber','gỗ xây dựng']],x:'The logging company expanded its operations into remote areas.',xv:'Công ty khai thác gỗ mở rộng hoạt động đến các khu vực hẻo lánh.'},
-
 {w:'non-timber forest products',d:'forest resources other than wood, such as fruits, nuts and medicinal plants',p:'/nɒn ˈtɪmbə ˈfɒrɪst ˈprɒdʌkts/',pos:'n',vi:'lâm sản ngoài gỗ',e:'🍄',c:[['forest products','sản phẩm rừng'],['medicinal plants','cây thuốc'],['sustainable harvesting','khai thác bền vững']],r:[['timber','gỗ'],['forest resources','tài nguyên rừng'],['ecosystem','hệ sinh thái']],x:'Many communities depend on non-timber forest products for income.',xv:'Nhiều cộng đồng phụ thuộc vào lâm sản ngoài gỗ để kiếm sống.'},
-
 {w:'primary forest',d:'a natural forest that has never been significantly disturbed by humans',p:'/ˈpraɪməri ˈfɒrɪst/',pos:'n',vi:'rừng nguyên sinh',e:'🌳',c:[['tropical primary forest','rừng nguyên sinh nhiệt đới'],['forest conservation','bảo tồn rừng'],['virgin forest','rừng nguyên sinh']],r:[['ecosystem','hệ sinh thái'],['wilderness','vùng hoang dã'],['biodiversity','đa dạng sinh học']],x:'Primary forests are home to many rare species.',xv:'Rừng nguyên sinh là nơi sinh sống của nhiều loài quý hiếm.'},
-
 {w:'tracts of forest',d:'large areas of forest land',p:'/trækts əv ˈfɒrɪst/',pos:'n',vi:'những vùng rừng rộng lớn',e:'🌲',c:[['vast tracts of forest','những cánh rừng rộng lớn'],['forest region','khu vực rừng'],['protected forest','rừng được bảo vệ']],r:[['woodland','rừng cây'],['jungle','rừng rậm'],['rainforest','rừng mưa nhiệt đới']],x:'Large tracts of forest have remained untouched.',xv:'Những vùng rừng rộng lớn vẫn chưa bị tác động.'},
-
 {w:'subsistence',d:'the minimum resources needed for survival',p:'/səbˈsɪstəns/',pos:'n',vi:'sự tự cung tự cấp, sinh kế',e:'🏕️',c:[['subsistence farming','nông nghiệp tự cung tự cấp'],['subsistence lifestyle','lối sống tự cung tự cấp'],['means of subsistence','phương tiện sinh sống']],r:[['livelihood','sinh kế'],['survival','sự sinh tồn'],['income','thu nhập']],x:'The community relies on subsistence farming.',xv:'Cộng đồng này phụ thuộc vào nông nghiệp tự cung tự cấp.'},
-
 {w:'ecosystem',d:'a community of living organisms and their environment',p:'/ˈiːkəʊsɪstəm/',pos:'n',vi:'hệ sinh thái',e:'🌏',c:[['forest ecosystem','hệ sinh thái rừng'],['fragile ecosystem','hệ sinh thái mong manh'],['ecosystem services','dịch vụ hệ sinh thái']],r:[['ecology','sinh thái học'],['habitat','môi trường sống'],['biodiversity','đa dạng sinh học']],x:'Human activities can damage the ecosystem.',xv:'Các hoạt động của con người có thể làm tổn hại hệ sinh thái.'},
-
 {w:'tributary',d:'a smaller river or stream that flows into a larger river',p:'/ˈtrɪbjətəri/',pos:'n',vi:'phụ lưu, nhánh sông',e:'🏞️',c:[['river tributary','nhánh sông'],['water system','hệ thống sông ngòi'],['tributary stream','suối nhánh']],r:[['river','sông'],['stream','dòng suối'],['watershed','lưu vực']],x:'The tributary eventually joins the main river.',xv:'Nhánh sông này cuối cùng hợp lưu với dòng sông chính.'},
-
 {w:'succumb',d:'to stop resisting and give in to something',p:'/səˈkʌm/',pos:'v',vi:'đầu hàng, khuất phục',e:'🏳️',c:[['succumb to pressure','khuất phục trước áp lực'],['succumb to temptation','không cưỡng lại được cám dỗ'],['succumb to disease','chết vì bệnh']],r:[['yield','nhượng bộ'],['surrender','đầu hàng'],['give in','chịu thua']],x:'Many people succumb to the lure of easy money.',xv:'Nhiều người không cưỡng lại được sức hấp dẫn của việc kiếm tiền dễ dàng.'},
-
 {w:'pittance',d:'a very small amount of money',p:'/ˈpɪtəns/',pos:'n',vi:'số tiền rất ít',e:'💰',c:[['earn a pittance','kiếm được rất ít tiền'],['for a pittance','với giá rẻ mạt'],['meagre wage','mức lương ít ỏi']],r:[['small sum','khoản tiền nhỏ'],['wage','tiền lương'],['income','thu nhập']],x:'Workers were paid a pittance for their labor.',xv:'Người lao động được trả một khoản tiền rất ít cho công sức của họ.'},
-
 {w:'seminal',d:'highly influential and important',p:'/ˈsemɪnl/',pos:'adj',vi:'có tầm ảnh hưởng lớn, mang tính nền tảng',e:'📚',c:[['seminal work','công trình kinh điển'],['seminal study','nghiên cứu nền tảng'],['seminal paper','bài báo có ảnh hưởng lớn']],r:[['influential','có ảnh hưởng'],['groundbreaking','mang tính đột phá'],['important','quan trọng']],x:'The book became a seminal work in environmental science.',xv:'Cuốn sách trở thành một công trình nền tảng trong khoa học môi trường.'},
-
 {w:'wholesale',d:'completely and without careful selection',p:'/ˈhəʊlseɪl/',pos:'adv',vi:'hàng loạt, trên diện rộng',e:'📦',c:[['applied wholesale','áp dụng rập khuôn'],['wholesale change','thay đổi toàn diện'],['wholesale destruction','sự tàn phá hàng loạt']],r:[['completely','hoàn toàn'],['entirely','toàn bộ'],['indiscriminately','không chọn lọc']],x:'The policy was adopted wholesale without local adaptation.',xv:'Chính sách được áp dụng nguyên xi mà không điều chỉnh theo địa phương.'},
-
 {w:'exhaustive',d:'including every possible detail and leaving nothing out',p:'/ɪɡˈzɔːstɪv/',pos:'adj',vi:'thấu đáo, toàn diện',e:'📋',c:[['exhaustive study','nghiên cứu toàn diện'],['exhaustive review','xem xét kỹ lưỡng'],['exhaustive analysis','phân tích toàn diện']],r:[['comprehensive','toàn diện'],['thorough','kỹ lưỡng'],['detailed','chi tiết']],x:'The researchers conducted an exhaustive survey.',xv:'Các nhà nghiên cứu đã thực hiện một cuộc khảo sát rất toàn diện.'},
-
 {w:'illiterate',d:'unable to read or write',p:'/ɪˈlɪtərət/',pos:'adj',vi:'mù chữ',e:'📖',c:[['illiterate population','dân số mù chữ'],['functionally illiterate','mù chữ chức năng'],['literacy program','chương trình xóa mù chữ']],r:[['uneducated','ít học'],['literate','biết chữ'],['education','giáo dục']],x:'Some remote communities remain largely illiterate.',xv:'Một số cộng đồng vùng sâu vẫn còn tỷ lệ mù chữ cao.'},
-
 {w:'dignitary',d:'an important person with a high rank or position',p:'/ˈdɪɡnətəri/',pos:'n',vi:'quan chức cấp cao, nhân vật quan trọng',e:'🎖️',c:[['foreign dignitary','quan chức nước ngoài'],['government dignitary','quan chức chính phủ'],['visiting dignitary','khách quý']],r:[['official','quan chức'],['leader','lãnh đạo'],['delegate','đại biểu']],x:'Several dignitaries attended the ceremony.',xv:'Nhiều nhân vật quan trọng đã tham dự buổi lễ.'},
-
 {w:'anecdote',d:'a short interesting or amusing story about a real event',p:'/ˈænɪkdəʊt/',pos:'n',vi:'giai thoại, mẩu chuyện ngắn',e:'📖',c:[['personal anecdote','giai thoại cá nhân'],['tell an anecdote','kể một giai thoại'],['amusing anecdote','mẩu chuyện thú vị']],r:[['story','câu chuyện'],['narrative','lời tường thuật'],['account','lời kể']],x:'The speaker began with a humorous anecdote.',xv:'Người diễn giả mở đầu bằng một giai thoại hài hước.'},
-
     {w:'game theory',d:'the study of strategic decision-making where the outcome depends on the choices of others',p:'/ɡeɪm ˈθiəri/',pos:'n',vi:'lý thuyết trò chơi',e:'♟️',c:[['strategic decision-making','ra quyết định chiến lược'],['game theory model','mô hình lý thuyết trò chơi'],['competitive behavior','hành vi cạnh tranh']],r:[['economics','kinh tế học'],['strategy','chiến lược'],['equilibrium','trạng thái cân bằng']],x:'Game theory is widely used to analyze auctions and negotiations.',xv:'Lý thuyết trò chơi được sử dụng rộng rãi để phân tích đấu giá và đàm phán.'},
-
 {w:'simulation',d:'the imitation of a real-world process or system over time',p:'/ˌsɪmjuˈleɪʃən/',pos:'n',vi:'sự mô phỏng',e:'🖥️',c:[['computer simulation','mô phỏng bằng máy tính'],['simulation model','mô hình mô phỏng'],['run a simulation','chạy mô phỏng']],r:[['model','mô hình'],['experiment','thí nghiệm'],['simulate','mô phỏng']],x:'Researchers used a simulation to predict market behavior.',xv:'Các nhà nghiên cứu sử dụng mô phỏng để dự đoán hành vi thị trường.'},
-
 {w:'consortium',d:'a group of organizations working together on a shared project',p:'/kənˈsɔːtiəm/',pos:'n',vi:'liên danh, liên minh',e:'🤝',c:[['research consortium','liên minh nghiên cứu'],['international consortium','liên minh quốc tế'],['form a consortium','thành lập liên minh']],r:[['alliance','liên minh'],['partnership','đối tác'],['coalition','liên hiệp']],x:'A consortium of universities funded the project.',xv:'Một liên minh các trường đại học đã tài trợ dự án.'},
-
 {w:'bidder',d:'a person or company that offers a price in an auction',p:'/ˈbɪdə(r)/',pos:'n',vi:'người dự thầu, người trả giá',e:'💰',c:[['highest bidder','người trả giá cao nhất'],['successful bidder','người đấu giá thành công'],['bidder competition','sự cạnh tranh giữa các nhà thầu']],r:[['auction','đấu giá'],['bid','trả giá'],['buyer','người mua']],x:'The highest bidder won the license.',xv:'Người trả giá cao nhất đã giành được giấy phép.'},
-
 {w:'auction',d:'a public sale in which goods are sold to the highest bidder',p:'/ˈɔːkʃən/',pos:'n',vi:'cuộc đấu giá',e:'🔨',c:[['hold an auction','tổ chức đấu giá'],['auction house','nhà đấu giá'],['online auction','đấu giá trực tuyến']],r:[['bidder','người trả giá'],['bid','giá thầu'],['sale','buổi bán hàng']],x:'The artwork was sold at auction.',xv:'Tác phẩm nghệ thuật được bán thông qua đấu giá.'},
-
 {w:'equilibrium',d:'a state in which opposing forces are balanced',p:'/ˌiːkwɪˈlɪbriəm/',pos:'n',vi:'trạng thái cân bằng',e:'⚖️',c:[['market equilibrium','cân bằng thị trường'],['reach equilibrium','đạt trạng thái cân bằng'],['economic equilibrium','cân bằng kinh tế']],r:[['balance','sự cân bằng'],['stability','sự ổn định'],['harmony','sự hài hòa']],x:'Prices moved toward market equilibrium.',xv:'Giá cả dịch chuyển về trạng thái cân bằng của thị trường.'},
-
 {w:'mediation',d:'the process of helping two sides reach an agreement',p:'/ˌmiːdiˈeɪʃən/',pos:'n',vi:'sự hòa giải',e:'🤲',c:[['conflict mediation','hòa giải xung đột'],['mediate a dispute','hòa giải tranh chấp'],['mediation process','quá trình hòa giải']],r:[['negotiation','đàm phán'],['arbitration','trọng tài'],['settlement','dàn xếp']],x:'The conflict was resolved through mediation.',xv:'Cuộc xung đột được giải quyết thông qua hòa giải.'},
-
 {w:'leverage',d:'power or influence that helps achieve a desired result',p:'/ˈliːvərɪdʒ/',pos:'n',vi:'đòn bẩy, ưu thế đàm phán',e:'📈',c:[['gain leverage','có được lợi thế'],['political leverage','đòn bẩy chính trị'],['negotiating leverage','ưu thế đàm phán']],r:[['influence','ảnh hưởng'],['advantage','lợi thế'],['power','quyền lực']],x:'The company used its size as leverage in negotiations.',xv:'Công ty sử dụng quy mô của mình làm lợi thế trong đàm phán.'},
-
 {w:'radio-spectrum license',d:'official permission to use a specific range of radio frequencies',p:'/ˈreɪdiəʊ ˈspektrəm ˈlaɪsns/',pos:'n',vi:'giấy phép sử dụng phổ vô tuyến',e:'📡',c:[['spectrum license','giấy phép phổ tần'],['radio frequency','tần số vô tuyến'],['telecommunications license','giấy phép viễn thông']],r:[['broadcasting','phát sóng'],['frequency','tần số'],['telecoms','viễn thông']],x:'The operator purchased a radio-spectrum license through auction.',xv:'Nhà mạng đã mua giấy phép phổ vô tuyến thông qua đấu giá.'},
-
 {w:'bargaining power',d:'the ability to influence the terms of a negotiation',p:'/ˈbɑːɡənɪŋ ˈpaʊə(r)/',pos:'n',vi:'quyền lực thương lượng',e:'🤝',c:[['increase bargaining power','tăng sức mạnh đàm phán'],['strong bargaining position','vị thế thương lượng mạnh'],['collective bargaining power','sức mạnh thương lượng tập thể']],r:[['leverage','đòn bẩy'],['influence','ảnh hưởng'],['negotiation','đàm phán']],x:'Large firms often have greater bargaining power.',xv:'Các công ty lớn thường có quyền lực thương lượng cao hơn.'},
-
 {w:'outsmart',d:'to defeat someone by being more intelligent or clever',p:'/ˌaʊtˈsmɑːt/',pos:'v',vi:'vượt mặt, khôn hơn',e:'🧠',c:[['outsmart competitors','vượt mặt đối thủ'],['outsmart rivals','đánh bại đối thủ bằng trí tuệ'],['try to outsmart','cố vượt mặt']],r:[['outwit','qua mặt'],['defeat','đánh bại'],['trick','đánh lừa']],x:'The company outsmarted its rivals with a better strategy.',xv:'Công ty đã vượt mặt đối thủ bằng một chiến lược tốt hơn.'},
-
 {w:'lucrative',d:'producing a lot of profit or money',p:'/ˈluːkrətɪv/',pos:'adj',vi:'sinh lợi nhiều, béo bở',e:'💵',c:[['lucrative business','công việc sinh lợi'],['lucrative contract','hợp đồng béo bở'],['lucrative market','thị trường lợi nhuận cao']],r:[['profitable','có lợi nhuận'],['rewarding','đáng giá'],['gainful','sinh lời']],x:'The license became a lucrative investment.',xv:'Giấy phép đó trở thành một khoản đầu tư rất sinh lời.'},
-
 {w:'apprehensive',d:'worried or anxious about something in the future',p:'/ˌæprɪˈhensɪv/',pos:'adj',vi:'lo lắng, e ngại',e:'😟',c:[['feel apprehensive','cảm thấy lo lắng'],['apprehensive about the future','lo ngại về tương lai'],['apprehensive attitude','thái độ lo lắng']],r:[['anxious','lo âu'],['worried','lo lắng'],['concerned','quan ngại']],x:'Many investors were apprehensive about the outcome.',xv:'Nhiều nhà đầu tư lo ngại về kết quả cuối cùng.'},
-
 {w:'stifling',d:'preventing growth, creativity or freedom',p:'/ˈstaɪflɪŋ/',pos:'adj',vi:'ngột ngạt, kìm hãm',e:'🚫',c:[['stifling regulations','quy định kìm hãm'],['stifling environment','môi trường ngột ngạt'],['stifling innovation','kìm hãm đổi mới']],r:[['restrictive','mang tính hạn chế'],['oppressive','áp bức'],['limiting','giới hạn']],x:'Excessive bureaucracy can be stifling for businesses.',xv:'Bộ máy hành chính quá mức có thể kìm hãm doanh nghiệp.'},
-
 {w:'elaborate',d:'very detailed and complicated',p:'/ɪˈlæbərət/',pos:'adj',vi:'phức tạp, tinh vi, tỉ mỉ',e:'🧩',c:[['elaborate plan','kế hoạch chi tiết'],['elaborate system','hệ thống phức tạp'],['elaborate design','thiết kế tinh vi']],r:[['complex','phức tạp'],['detailed','chi tiết'],['sophisticated','tinh vi']],x:'The researchers developed an elaborate auction model.',xv:'Các nhà nghiên cứu đã xây dựng một mô hình đấu giá rất chi tiết.'},
-
 {w:'withhold',d:'to refuse to give or reveal something',p:'/wɪðˈhəʊld/',pos:'v',vi:'giấu kín, từ chối cung cấp',e:'🤐',c:[['withhold information','giấu thông tin'],['withhold payment','giữ lại khoản thanh toán'],['withhold evidence','che giấu bằng chứng']],r:[['conceal','che giấu'],['hide','ẩn giấu'],['suppress','kiềm chế']],x:'The company was accused of withholding important information.',xv:'Công ty bị cáo buộc che giấu những thông tin quan trọng.'},
-
 {w:'triumph',d:'a great success or achievement',p:'/ˈtraɪʌmf/',pos:'n',vi:'sự thành công lớn, chiến thắng',e:'🏆',c:[['major triumph','thành công lớn'],['triumph over','chiến thắng trước'],['celebrate a triumph','ăn mừng chiến thắng']],r:[['victory','chiến thắng'],['success','thành công'],['achievement','thành tựu']],x:'The project was regarded as a triumph of cooperation.',xv:'Dự án được xem là một thành công lớn của sự hợp tác.'},
-
 {w:'repercussion',d:'an indirect effect or consequence of an action',p:'/ˌriːpəˈkʌʃən/',pos:'n',vi:'hậu quả, hệ lụy',e:'🌊',c:[['negative repercussions','hệ lụy tiêu cực'],['economic repercussions','tác động kinh tế'],['face repercussions','đối mặt với hậu quả']],r:[['consequence','hậu quả'],['outcome','kết quả'],['effect','tác động']],x:'The policy had unexpected repercussions.',xv:'Chính sách đó gây ra những hệ lụy không ngờ tới.'},
-
     {w:'literary source',d:'a written work used as evidence or information in study or research',p:'/ˈlɪtərəri sɔːs/',pos:'n',vi:'nguồn tài liệu văn học, thư tịch',e:'📚',c:[['historical source','nguồn tư liệu lịch sử'],['primary source','nguồn tư liệu gốc'],['literary evidence','dẫn chứng văn học']],r:[['manuscript','bản thảo'],['archive','kho lưu trữ'],['document','tài liệu']],x:'Researchers examined literary sources from the medieval period.',xv:'Các nhà nghiên cứu đã xem xét các nguồn tư liệu văn học từ thời Trung Cổ.'},
-
 {w:'religious work',d:'a book or written text connected with religion or religious beliefs',p:'/rɪˈlɪdʒəs wɜːk/',pos:'n',vi:'tác phẩm tôn giáo',e:'⛪',c:[['religious text','văn bản tôn giáo'],['sacred work','tác phẩm thiêng liêng'],['religious manuscript','bản thảo tôn giáo']],r:[['scripture','kinh thánh'],['theology','thần học'],['monastery','tu viện']],x:'Many religious works were preserved in monasteries.',xv:'Nhiều tác phẩm tôn giáo đã được lưu giữ trong các tu viện.'},
-
 {w:'brooch',d:'a decorative piece of jewelry fastened to clothing with a pin',p:'/brəʊtʃ/',pos:'n',vi:'trâm cài áo, ghim cài',e:'📍',c:[['gold brooch','trâm cài bằng vàng'],['decorative brooch','trâm trang trí'],['wear a brooch','đeo trâm cài']],r:[['jewellery','trang sức'],['ornament','đồ trang trí'],['pin','ghim cài']],x:'The museum displayed an ancient silver brooch.',xv:'Bảo tàng trưng bày một chiếc trâm bạc cổ.'},
-
 {w:'archery',d:'the sport or skill of shooting arrows with a bow',p:'/ˈɑːtʃəri/',pos:'n',vi:'môn bắn cung',e:'🏹',c:[['archery competition','cuộc thi bắn cung'],['archery equipment','dụng cụ bắn cung'],['practice archery','luyện bắn cung']],r:[['bow','cung'],['arrow','mũi tên'],['shooting','bắn']],x:'Archery was an important military skill in the past.',xv:'Bắn cung từng là một kỹ năng quân sự quan trọng trong quá khứ.'},
-
 {w:'monastery',d:'a building where monks live and worship',p:'/ˈmɒnəstri/',pos:'n',vi:'tu viện',e:'🏛️',c:[['Buddhist monastery','tu viện Phật giáo'],['remote monastery','tu viện hẻo lánh'],['monastic life','đời sống tu hành']],r:[['monk','nhà sư'],['abbey','tu viện'],['temple','đền, chùa']],x:'The monastery preserved many historical documents.',xv:'Tu viện đã lưu giữ nhiều tài liệu lịch sử.'},
-
 {w:'indulgent',d:'allowing someone to have or do whatever they want',p:'/ɪnˈdʌldʒənt/',pos:'adj',vi:'khoan dung, nuông chiều',e:'😊',c:[['indulgent parent','cha mẹ nuông chiều'],['indulgent attitude','thái độ dễ dãi'],['overly indulgent','quá nuông chiều']],r:[['lenient','khoan dung'],['tolerant','bao dung'],['permissive','dễ dãi']],x:'The teacher was indulgent toward minor mistakes.',xv:'Giáo viên khá khoan dung với những lỗi nhỏ.'},
-
 {w:'resounding',d:'very great, clear and impressive',p:'/rɪˈzaʊndɪŋ/',pos:'adj',vi:'vang dội, dứt khoát',e:'📣',c:[['resounding victory','chiến thắng vang dội'],['resounding success','thành công lớn'],['resounding yes','sự đồng thuận mạnh mẽ']],r:[['decisive','mang tính quyết định'],['overwhelming','áp đảo'],['emphatic','dứt khoát']],x:'The proposal received a resounding approval.',xv:'Đề xuất đã nhận được sự chấp thuận áp đảo.'},
-
 {w:'controversial',d:'causing disagreement or public debate',p:'/ˌkɒntrəˈvɜːʃəl/',pos:'adj',vi:'gây tranh cãi',e:'⚡',c:[['controversial issue','vấn đề gây tranh cãi'],['controversial decision','quyết định gây tranh cãi'],['highly controversial','rất gây tranh cãi']],r:[['debatable','có thể tranh luận'],['contentious','gây bất đồng'],['disputed','bị tranh cãi']],x:'The theory remains controversial among historians.',xv:'Lý thuyết này vẫn gây tranh cãi giữa các nhà sử học.'},
-
 {w:'dispute',d:'to argue against or question something',p:'/dɪˈspjuːt/',pos:'v',vi:'tranh luận, bác bỏ, phản đối',e:'🗣️',c:[['dispute a claim','bác bỏ một tuyên bố'],['dispute findings','tranh luận về kết quả'],['widely disputed','bị tranh cãi rộng rãi']],r:[['challenge','thách thức'],['question','hoài nghi'],['contest','phản đối']],x:'Several scholars dispute the traditional interpretation.',xv:'Nhiều học giả phản đối cách giải thích truyền thống.'},
-
 {w:'plentiful',d:'existing in large amounts; abundant',p:'/ˈplentɪfəl/',pos:'adj',vi:'dồi dào, phong phú',e:'🌾',c:[['plentiful supply','nguồn cung dồi dào'],['plentiful resources','nguồn tài nguyên phong phú'],['plentiful evidence','nhiều bằng chứng']],r:[['abundant','dồi dào'],['ample','nhiều'],['copious','phong phú']],x:'Food was plentiful after the harvest season.',xv:'Thực phẩm rất dồi dào sau mùa thu hoạch.'},
-
 {w:'infancy',d:'the earliest stage of development',p:'/ˈɪnfənsi/',pos:'n',vi:'thời thơ ấu; giai đoạn sơ khai',e:'👶',c:[['in its infancy','ở giai đoạn sơ khai'],['early infancy','thời kỳ sơ sinh'],['industry infancy','giai đoạn hình thành ngành']],r:[['childhood','tuổi thơ'],['beginning','khởi đầu'],['development','sự phát triển']],x:'The technology was still in its infancy.',xv:'Công nghệ đó vẫn đang ở giai đoạn sơ khai.'},
-
 {w:'overthrow',d:'to remove a ruler or government from power by force',p:'/ˌəʊvəˈθrəʊ/',pos:'v',vi:'lật đổ',e:'👑',c:[['overthrow a government','lật đổ chính phủ'],['overthrow a ruler','lật đổ nhà cai trị'],['political overthrow','cuộc lật đổ chính trị']],r:[['depose','phế truất'],['remove','loại bỏ'],['revolt','nổi dậy']],x:'The rebels attempted to overthrow the regime.',xv:'Lực lượng nổi dậy cố gắng lật đổ chế độ đó.'},
-
 {w:'congregate',d:'to gather together in a group',p:'/ˈkɒŋɡrɪɡeɪt/',pos:'v',vi:'tụ tập, tập hợp',e:'👥',c:[['congregate in groups','tụ tập thành nhóm'],['congregate around','tụ tập quanh'],['people congregate','mọi người tụ tập']],r:[['gather','tập hợp'],['assemble','tụ họp'],['cluster','tụ lại']],x:'Pilgrims congregated outside the monastery.',xv:'Những người hành hương tụ tập bên ngoài tu viện.'},
-
 {w:'initiative',d:'the ability to act independently and make decisions',p:'/ɪˈnɪʃətɪv/',pos:'n',vi:'sáng kiến, sự chủ động',e:'🚀',c:[['take the initiative','chủ động hành động'],['show initiative','thể hiện sự chủ động'],['new initiative','sáng kiến mới']],r:[['leadership','khả năng lãnh đạo'],['innovation','đổi mới'],['enterprise','tính chủ động']],x:'Employees are encouraged to take the initiative.',xv:'Nhân viên được khuyến khích chủ động trong công việc.'},
-
 {w:'gravitate',d:'to be naturally attracted or drawn toward something',p:'/ˈɡrævɪteɪt/',pos:'v',vi:'bị thu hút, hướng về',e:'🧲',c:[['gravitate toward','bị thu hút về phía'],['gravitate to leadership','hướng tới vai trò lãnh đạo'],['naturally gravitate','tự nhiên bị thu hút']],r:[['attract','thu hút'],['drift toward','dần hướng tới'],['incline toward','ngả về phía']],x:'People often gravitate toward familiar ideas.',xv:'Mọi người thường bị thu hút bởi những ý tưởng quen thuộc.'},
-
 {w:'culminate',d:'to reach a final point or result after a series of events',p:'/ˈkʌlmɪneɪt/',pos:'v',vi:'lên đến đỉnh điểm, kết thúc bằng',e:'🏔️',c:[['culminate in','kết thúc bằng'],['culminate with','đạt đến đỉnh điểm với'],['culminate successfully','kết thúc thành công']],r:[['result in','dẫn đến'],['conclude','kết thúc'],['peak','đạt đỉnh']],x:'Years of research culminated in a groundbreaking discovery.',xv:'Nhiều năm nghiên cứu đã culminate bằng một khám phá đột phá.'},
-
 {w:'condescending',d:'showing an attitude of superiority toward others',p:'/ˌkɒndɪˈsendɪŋ/',pos:'adj',vi:'trịch thượng, hách dịch',e:'🙄',c:[['condescending tone','giọng điệu trịch thượng'],['condescending attitude','thái độ kẻ cả'],['sound condescending','nghe có vẻ trịch thượng']],r:[['patronizing','kẻ cả'],['arrogant','kiêu ngạo'],['superior','tự cho mình hơn người']],x:'His condescending manner annoyed the audience.',xv:'Thái độ trịch thượng của anh ta làm khán giả khó chịu.'},
-
 {w:'idiosyncrasy',d:'a distinctive habit, feature or characteristic unique to an individual or group',p:'/ˌɪdiəˈsɪŋkrəsi/',pos:'n',vi:'đặc tính riêng biệt, nét độc đáo',e:'🎭',c:[['personal idiosyncrasy','đặc điểm riêng cá nhân'],['cultural idiosyncrasy','nét độc đáo văn hóa'],['behavioural idiosyncrasy','đặc điểm hành vi riêng']],r:[['peculiarity','điểm đặc biệt'],['quirk','thói quen kỳ lạ'],['trait','đặc điểm']],x:'The artist was known for several creative idiosyncrasies.',xv:'Người nghệ sĩ nổi tiếng với nhiều nét sáng tạo rất riêng.'},
-
 {w:'albeit',d:'although; even though',p:'/ɔːlˈbiːɪt/',pos:'conj',vi:'mặc dù, dù cho',e:'🔄',c:[['albeit small','mặc dù nhỏ'],['albeit briefly','dù chỉ trong thời gian ngắn'],['albeit imperfect','dù chưa hoàn hảo']],r:[['although','mặc dù'],['though','dù rằng'],['even though','mặc dù']],x:'The project was successful, albeit expensive.',xv:'Dự án đã thành công mặc dù khá tốn kém.'},
-
 {w:'periphery',d:'the outer edge or boundary of an area',p:'/pəˈrɪfəri/',pos:'n',vi:'vùng ngoại vi, khu vực rìa',e:'⭕',c:[['urban periphery','vùng ngoại ô'],['on the periphery','ở vùng rìa'],['social periphery','bên lề xã hội']],r:[['edge','rìa'],['margin','vùng rìa'],['boundary','ranh giới']],x:'Small settlements developed on the periphery of the city.',xv:'Các khu định cư nhỏ phát triển ở vùng ngoại vi của thành phố.'},
-
 {w:'meshing',d:'fitting or working together smoothly and effectively',p:'/ˈmeʃɪŋ/',pos:'v',vi:'đan xen, hòa hợp chặt chẽ',e:'⚙️',c:[['mesh together','kết hợp ăn khớp'],['closely meshing','liên kết chặt chẽ'],['meshing systems','các hệ thống phối hợp']],r:[['integrate','tích hợp'],['combine','kết hợp'],['interlock','gắn kết']],x:'Traditional practices are meshing with modern technology.',xv:'Những tập quán truyền thống đang hòa hợp với công nghệ hiện đại.'},
-
 {w:'peculiarity',d:'a feature or quality that makes something unusual or distinctive',p:'/pɪˌkjuːliˈærəti/',pos:'n',vi:'nét đặc trưng, điểm độc đáo',e:'✨',c:[['cultural peculiarity','đặc trưng văn hóa'],['strange peculiarity','điểm khác lạ'],['unique peculiarity','nét độc đáo riêng']],r:[['distinctiveness','tính đặc trưng'],['characteristic','đặc điểm'],['idiosyncrasy','nét riêng biệt']],x:'One peculiarity of the language is its unusual word order.',xv:'Một nét đặc biệt của ngôn ngữ này là trật tự từ khác thường.'},
-
 {w:'distinctiveness',d:'the quality of being easily recognized as different',p:'/dɪˈstɪŋktɪvnəs/',pos:'n',vi:'tính đặc trưng, sự khác biệt rõ nét',e:'🌟',c:[['cultural distinctiveness','bản sắc văn hóa'],['maintain distinctiveness','duy trì bản sắc'],['regional distinctiveness','đặc trưng vùng miền']],r:[['uniqueness','tính độc đáo'],['identity','bản sắc'],['individuality','cá tính']],x:'The community values its cultural distinctiveness.',xv:'Cộng đồng đó coi trọng bản sắc văn hóa riêng của mình.'},
-
 {w:'linger',d:'to stay somewhere longer than necessary; to remain',p:'/ˈlɪŋɡə(r)/',pos:'v',vi:'nấn ná, còn lại, kéo dài',e:'⏳',c:[['linger on','còn kéo dài'],['linger in memory','đọng lại trong ký ức'],['linger around','nấn ná ở đâu đó']],r:[['remain','ở lại'],['stay','lưu lại'],['persist','kéo dài']],x:'The smell of smoke lingered in the room.',xv:'Mùi khói vẫn còn vương lại trong căn phòng.'},
-
     {w:'sand dune',d:'a hill or ridge of sand formed by the wind',p:'/sænd djuːn/',pos:'n',vi:'cồn cát',e:'🏜️',c:[['coastal sand dune','cồn cát ven biển'],['mobile sand dune','cồn cát di động'],['dune formation','sự hình thành cồn cát']],r:[['desert','sa mạc'],['dune crest','đỉnh cồn cát'],['sand drift','sự di chuyển của cát']],x:'Strong winds gradually reshape the sand dunes.',xv:'Những cơn gió mạnh dần dần thay đổi hình dạng các cồn cát.'},
-
 {w:'desertification',d:'the process by which fertile land becomes desert',p:'/dɪˌzɜːtɪfɪˈkeɪʃən/',pos:'n',vi:'sự sa mạc hóa',e:'🌵',c:[['combat desertification','chống sa mạc hóa'],['land degradation','suy thoái đất'],['desertification process','quá trình sa mạc hóa']],r:[['erosion','xói mòn'],['drought','hạn hán'],['deforestation','phá rừng']],x:'Climate change is accelerating desertification in many regions.',xv:'Biến đổi khí hậu đang đẩy nhanh quá trình sa mạc hóa ở nhiều khu vực.'},
-
 {w:'crescent dune',d:'a crescent-shaped sand dune formed by steady winds',p:'/ˈkresnt djuːn/',pos:'n',vi:'cồn cát hình lưỡi liềm',e:'🌙',c:[['barchan dune','cồn cát barchan'],['crescent shape','hình lưỡi liềm'],['wind-blown dune','cồn cát do gió tạo nên']],r:[['sand dune','cồn cát'],['windward side','sườn đón gió'],['slip face','sườn trượt']],x:'The desert contains many crescent dunes shaped by prevailing winds.',xv:'Sa mạc có nhiều cồn cát hình lưỡi liềm được tạo bởi gió chủ đạo.'},
-
 {w:'linear dune',d:'a long narrow dune formed parallel to the prevailing wind direction',p:'/ˈlɪniə djuːn/',pos:'n',vi:'cồn cát dạng tuyến',e:'📏',c:[['longitudinal dune','cồn cát dọc'],['dune field','bãi cồn cát'],['parallel ridges','các dãy song song']],r:[['sand dune','cồn cát'],['desert landscape','địa hình sa mạc'],['ridge','dãy đất cao']],x:'Linear dunes can extend for several kilometers.',xv:'Các cồn cát dạng tuyến có thể kéo dài hàng nhiều kilômét.'},
-
 {w:'dune crest',d:'the highest point of a sand dune',p:'/djuːn krest/',pos:'n',vi:'đỉnh cồn cát',e:'⛰️',c:[['reach the crest','lên đến đỉnh'],['dune ridge','sống cát'],['crest line','đường đỉnh']],r:[['sand dune','cồn cát'],['slip face','sườn trượt'],['peak','đỉnh']],x:'The wind is strongest at the dune crest.',xv:'Gió mạnh nhất ở đỉnh cồn cát.'},
-
 {w:'slip face',d:'the steep side of a dune where sand slides downward',p:'/slɪp feɪs/',pos:'n',vi:'sườn trượt',e:'📐',c:[['steep slope','sườn dốc'],['sand movement','sự dịch chuyển cát'],['dune formation','sự hình thành cồn cát']],r:[['windward side','sườn đón gió'],['dune crest','đỉnh cồn cát'],['erosion','xói mòn']],x:'Sand accumulates and then falls down the slip face.',xv:'Cát tích tụ rồi đổ xuống sườn trượt.'},
-
 {w:'windward side',d:'the side facing the direction from which the wind blows',p:'/ˈwɪndwəd saɪd/',pos:'n',vi:'sườn đón gió',e:'💨',c:[['prevailing wind','gió chủ đạo'],['windward slope','sườn đón gió'],['wind direction','hướng gió']],r:[['leeward side','sườn khuất gió'],['slip face','sườn trượt'],['airflow','luồng không khí']],x:'Sand is pushed upward on the windward side.',xv:'Cát được đẩy lên phía sườn đón gió.'},
-
 {w:'acoustic phenomenon',d:'an event or effect related to the production or transmission of sound',p:'/əˈkuːstɪk fəˈnɒmɪnən/',pos:'n',vi:'hiện tượng âm học',e:'🔊',c:[['sound wave','sóng âm'],['acoustic effect','hiệu ứng âm học'],['sound transmission','sự truyền âm']],r:[['resonance','cộng hưởng'],['frequency','tần số'],['vibration','dao động']],x:'Scientists investigated the acoustic phenomenon known as singing sands.',xv:'Các nhà khoa học nghiên cứu hiện tượng âm học được gọi là cát biết hát.'},
-
 {w:'synchronised frequency',d:'a frequency that matches another frequency and vibrates in unison',p:'/ˈsɪŋkrənaɪzd ˈfriːkwənsi/',pos:'n',vi:'tần số đồng bộ',e:'🎵',c:[['frequency match','sự khớp tần số'],['wave synchronization','đồng bộ sóng'],['resonant frequency','tần số cộng hưởng']],r:[['frequency','tần số'],['resonance','cộng hưởng'],['vibration','dao động']],x:'The sound occurs when grains move at a synchronised frequency.',xv:'Âm thanh xuất hiện khi các hạt chuyển động ở cùng một tần số đồng bộ.'},
-
 {w:'resonating body',d:'an object that amplifies sound through vibration',p:'/ˈrezəneɪtɪŋ ˈbɒdi/',pos:'n',vi:'vật thể cộng hưởng',e:'🎼',c:[['sound resonance','sự cộng hưởng âm thanh'],['vibrating body','vật thể dao động'],['acoustic system','hệ thống âm học']],r:[['resonance','cộng hưởng'],['acoustic phenomenon','hiện tượng âm học'],['frequency','tần số']],x:'A resonating body can greatly increase the volume of a sound.',xv:'Một vật thể cộng hưởng có thể làm tăng đáng kể âm lượng của âm thanh.'},
-
 {w:'barren',d:'unable to support plant or animal life',p:'/ˈbærən/',pos:'adj',vi:'khô cằn, cằn cỗi',e:'🏜️',c:[['barren land','vùng đất cằn cỗi'],['barren landscape','cảnh quan khô cằn'],['barren region','khu vực hoang hóa']],r:[['arid','khô hạn'],['desolate','hoang vu'],['infertile','không màu mỡ']],x:'The area was too barren to support agriculture.',xv:'Khu vực này quá cằn cỗi để canh tác nông nghiệp.'},
-
 {w:'relentlessly',d:'in a way that is continuous and does not stop',p:'/rɪˈlentləsli/',pos:'adv',vi:'một cách không ngừng nghỉ',e:'⚡',c:[['move relentlessly','di chuyển không ngừng'],['relentlessly pursue','theo đuổi bền bỉ'],['work relentlessly','làm việc không mệt mỏi']],r:[['persistently','kiên trì'],['continuously','liên tục'],['ceaselessly','không ngừng']],x:'The wind blew relentlessly across the desert.',xv:'Gió thổi liên tục không ngừng trên sa mạc.'},
-
 {w:'devour',d:'to consume or destroy something quickly and completely',p:'/dɪˈvaʊə(r)/',pos:'v',vi:'nuốt chửng, tàn phá',e:'🔥',c:[['devour vegetation','nuốt chửng thảm thực vật'],['devour resources','tiêu thụ tài nguyên'],['be devoured by','bị nuốt chửng bởi']],r:[['consume','tiêu thụ'],['destroy','phá hủy'],['engulf','nhấn chìm']],x:'The advancing dunes devoured entire fields.',xv:'Những cồn cát tiến tới đã nuốt chửng cả cánh đồng.'},
-
 {w:'unearthly',d:'strange, mysterious, or unlike anything in the ordinary world',p:'/ʌnˈɜːθli/',pos:'adj',vi:'kỳ quái, lạ lùng',e:'👻',c:[['unearthly sound','âm thanh kỳ lạ'],['unearthly noise','tiếng động khác thường'],['unearthly atmosphere','bầu không khí huyền bí']],r:[['eerie','ghê rợn'],['mysterious','bí ẩn'],['otherworldly','siêu thực']],x:'The dunes produced an unearthly humming sound.',xv:'Những cồn cát phát ra âm thanh ngân vang kỳ lạ.'},
-
 {w:'unnerving',d:'making someone feel nervous or frightened',p:'/ʌnˈnɜːvɪŋ/',pos:'adj',vi:'gây lo sợ, làm rụng rời',e:'😰',c:[['unnerving experience','trải nghiệm đáng sợ'],['unnerving silence','sự im lặng đáng ngại'],['deeply unnerving','rất đáng lo ngại']],r:[['disturbing','đáng lo'],['frightening','đáng sợ'],['alarming','đáng báo động']],x:'The strange sound was both fascinating and unnerving.',xv:'Âm thanh kỳ lạ đó vừa cuốn hút vừa khiến người ta bất an.'},
-
 {w:'delve into',d:'to investigate or examine something deeply',p:'/delv ˈɪntuː/',pos:'v',vi:'đào sâu, nghiên cứu kỹ',e:'🔍',c:[['delve into research','đào sâu nghiên cứu'],['delve into details','tìm hiểu chi tiết'],['delve into a topic','nghiên cứu một chủ đề']],r:[['explore','khám phá'],['investigate','điều tra'],['examine','xem xét']],x:'Scientists continue to delve into the mystery of singing dunes.',xv:'Các nhà khoa học tiếp tục nghiên cứu sâu về bí ẩn của những cồn cát biết hát.'},
-
 {w:'varnish',d:'a transparent protective coating applied to a surface',p:'/ˈvɑːnɪʃ/',pos:'n',vi:'lớp sơn bóng, lớp phủ bề mặt',e:'🪵',c:[['protective varnish','lớp phủ bảo vệ'],['apply varnish','sơn phủ'],['varnish coating','lớp véc-ni']],r:[['coating','lớp phủ'],['paint','sơn'],['finish','lớp hoàn thiện']],x:'The wood was covered with a thin layer of varnish.',xv:'Gỗ được phủ một lớp véc-ni mỏng.'},
-
 {w:'muted',d:'soft, quiet, or not very strong',p:'/ˈmjuːtɪd/',pos:'adj',vi:'bị bóp nghẹt, giảm âm, cấm lặng',e:'🔇',c:[['muted sound','âm thanh nhỏ'],['muted tone','tông màu trầm'],['muted response','phản ứng yếu']],r:[['subdued','dịu nhẹ'],['soft','nhẹ'],['faint','mờ nhạt']],x:'The sound became muted as the wind weakened.',xv:'Âm thanh trở nên nhỏ dần khi gió yếu đi.'},
     {w:'borough',d:'a self-governing district or administrative division within a city',p:'/ˈbʌrə/',pos:'n',vi:'quận, thành phố tự trị',e:'🏙️',c:[['London borough','quận của London'],['borough council','hội đồng quận'],['borough administration','chính quyền quận']],r:[['district','quận'],['municipality','đô thị'],['county','hạt']],x:'Brooklyn is one of the five boroughs of New York City.',xv:'Brooklyn là một trong năm quận của thành phố New York.'},
-
 {w:'affluent',d:'having a lot of money and a high standard of living',p:'/ˈæfluənt/',pos:'adj',vi:'giàu có, sung túc',e:'💎',c:[['affluent society','xã hội thịnh vượng'],['affluent area','khu vực giàu có'],['affluent household','hộ gia đình khá giả']],r:[['wealthy','giàu có'],['prosperous','thịnh vượng'],['well-off','khá giả']],x:'The area attracts many affluent residents.',xv:'Khu vực đó thu hút nhiều cư dân giàu có.'},
-
 {w:'intersection',d:'a point where two or more things meet or cross',p:'/ˌɪntəˈsekʃən/',pos:'n',vi:'giao điểm, điểm giao cắt',e:'➕',c:[['road intersection','ngã tư'],['point of intersection','điểm giao nhau'],['cultural intersection','giao thoa văn hóa']],r:[['junction','nút giao'],['crossroads','ngã tư'],['overlap','sự giao thoa']],x:'The research lies at the intersection of psychology and linguistics.',xv:'Nghiên cứu này nằm ở điểm giao thoa giữa tâm lý học và ngôn ngữ học.'},
-
 {w:'minimal',d:'very small in amount, degree or importance',p:'/ˈmɪnɪməl/',pos:'adj',vi:'tối thiểu, rất nhỏ',e:'📉',c:[['minimal impact','tác động tối thiểu'],['minimal effort','ít nỗ lực'],['minimal cost','chi phí thấp']],r:[['slight','nhỏ'],['limited','hạn chế'],['small','ít']],x:'The policy had only a minimal effect on prices.',xv:'Chính sách đó chỉ có tác động rất nhỏ đến giá cả.'},
-
 {w:'document',d:'to record information and provide evidence of something',p:'/ˈdɒkjʊment/',pos:'v',vi:'ghi chép lại, chứng minh bằng tài liệu',e:'📝',c:[['document findings','ghi lại kết quả nghiên cứu'],['well-documented','được ghi nhận đầy đủ'],['document evidence','ghi nhận bằng chứng']],r:[['record','ghi chép'],['archive','lưu trữ'],['report','báo cáo']],x:'Researchers documented changes in the local community.',xv:'Các nhà nghiên cứu đã ghi chép những thay đổi trong cộng đồng địa phương.'},
-
 {w:'psychopath',d:'a person with a severe personality disorder characterized by lack of empathy',p:'/ˈsaɪkəpæθ/',pos:'n',vi:'kẻ thái nhân cách',e:'🧠',c:[['psychopathic behaviour','hành vi thái nhân cách'],['clinical psychopath','người mắc chứng thái nhân cách'],['violent psychopath','kẻ thái nhân cách bạo lực']],r:[['personality disorder','rối loạn nhân cách'],['sociopath','người chống đối xã hội'],['disorder','rối loạn']],x:'The study examined the behavioral traits of psychopaths.',xv:'Nghiên cứu xem xét các đặc điểm hành vi của những người mắc chứng thái nhân cách.'},
-
 {w:'glossary',d:'an alphabetical list of terms with explanations or definitions',p:'/ˈɡlɒsəri/',pos:'n',vi:'bảng chú giải thuật ngữ',e:'📖',c:[['technical glossary','bảng thuật ngữ kỹ thuật'],['glossary entry','mục từ trong bảng chú giải'],['include a glossary','đính kèm bảng chú giải']],r:[['dictionary','từ điển'],['definition','định nghĩa'],['terminology','thuật ngữ']],x:'The textbook includes a glossary of key terms.',xv:'Cuốn sách giáo khoa có kèm bảng chú giải các thuật ngữ chính.'},
-
 {w:'convey',d:'to communicate or express an idea, feeling or meaning',p:'/kənˈveɪ/',pos:'v',vi:'truyền đạt, biểu lộ',e:'💬',c:[['convey a message','truyền đạt thông điệp'],['convey meaning','truyền tải ý nghĩa'],['convey emotions','thể hiện cảm xúc']],r:[['communicate','giao tiếp'],['express','biểu đạt'],['transmit','truyền tải']],x:'Facial expressions can convey emotions without words.',xv:'Biểu cảm khuôn mặt có thể truyền đạt cảm xúc mà không cần lời nói.'},
-
 {w:'misconception',d:'a belief or idea that is incorrect',p:'/ˌmɪskənˈsepʃən/',pos:'n',vi:'quan niệm sai lầm, hiểu lầm',e:'❌',c:[['common misconception','quan niệm sai phổ biến'],['clear up a misconception','xóa bỏ hiểu lầm'],['misconception about','hiểu lầm về']],r:[['misunderstanding','sự hiểu lầm'],['myth','ngộ nhận'],['false belief','niềm tin sai lệch']],x:'There is a common misconception that intelligence never changes.',xv:'Có một quan niệm sai lầm phổ biến rằng trí thông minh không bao giờ thay đổi.'},
-
 {w:'involuntary',d:'done without conscious control or intention',p:'/ɪnˈvɒləntri/',pos:'adj',vi:'vô thức, không tự nguyện',e:'⚡',c:[['involuntary reaction','phản ứng vô thức'],['involuntary movement','cử động không chủ ý'],['involuntary behaviour','hành vi không tự nguyện']],r:[['automatic','tự động'],['unconscious','vô thức'],['reflexive','mang tính phản xạ']],x:'Smiling can sometimes be an involuntary reaction.',xv:'Mỉm cười đôi khi là một phản ứng vô thức.'},
-
 {w:'exert',d:'to use effort, force, influence or power',p:'/ɪɡˈzɜːt/',pos:'v',vi:'dùng áp dụng sức mạnh, nỗ lực',e:'💪',c:[['exert influence','gây ảnh hưởng'],['exert pressure','gây áp lực'],['exert effort','nỗ lực hết sức']],r:[['apply','áp dụng'],['exercise','thực thi'],['use','sử dụng']],x:'Parents often exert a strong influence on children.',xv:'Cha mẹ thường có ảnh hưởng lớn đến con cái.'},
-
 {w:'minuscule',d:'extremely small',p:'/ˈmɪnəskjuːl/',pos:'adj',vi:'rất nhỏ, cực kỳ bé',e:'🔬',c:[['minuscule amount','lượng cực nhỏ'],['minuscule detail','chi tiết rất nhỏ'],['minuscule change','thay đổi không đáng kể']],r:[['tiny','tí hon'],['minute','rất nhỏ'],['microscopic','nhỏ như kính hiển vi']],x:'Researchers detected only a minuscule difference.',xv:'Các nhà nghiên cứu chỉ phát hiện một khác biệt cực nhỏ.'},
-
 {w:'contempt',d:'a feeling that someone or something is unworthy of respect',p:'/kənˈtempt/',pos:'n',vi:'sự khinh miệt, coi thường',e:'😒',c:[['show contempt','thể hiện sự khinh thường'],['treat with contempt','coi thường'],['public contempt','sự khinh miệt từ công chúng']],r:[['disdain','sự khinh bỉ'],['scorn','sự chế giễu'],['disrespect','sự thiếu tôn trọng']],x:'The statement was met with widespread contempt.',xv:'Tuyên bố đó vấp phải sự khinh miệt rộng rãi.'},
-
 {w:'preliminary',d:'coming before something more important or detailed',p:'/prɪˈlɪmɪnəri/',pos:'adj',vi:'sơ bộ, ban đầu',e:'📋',c:[['preliminary findings','kết quả sơ bộ'],['preliminary study','nghiên cứu ban đầu'],['preliminary report','báo cáo sơ bộ']],r:[['initial','ban đầu'],['early','sớm'],['introductory','mở đầu']],x:'The preliminary results appear promising.',xv:'Kết quả sơ bộ có vẻ đầy hứa hẹn.'},
-
 {w:'dispersed',d:'spread over a wide area',p:'/dɪˈspɜːst/',pos:'adj',vi:'bị phân tán, rải rác',e:'🌍',c:[['widely dispersed','phân bố rộng'],['dispersed population','dân cư phân tán'],['dispersed settlement','khu dân cư rải rác']],r:[['scattered','rải rác'],['spread out','phân tán'],['distributed','phân bố']],x:'The villages were dispersed throughout the valley.',xv:'Các ngôi làng phân bố rải rác khắp thung lũng.'},
-
 {w:'novice',d:'a person who is new and lacks experience in a field',p:'/ˈnɒvɪs/',pos:'n',vi:'người mới bắt đầu',e:'🔰',c:[['complete novice','người hoàn toàn mới'],['novice learner','người học mới'],['novice user','người dùng mới']],r:[['beginner','người mới'],['learner','người học'],['amateur','người nghiệp dư']],x:'The course is suitable for both novices and experts.',xv:'Khóa học phù hợp cho cả người mới lẫn chuyên gia.'},
-
 /*đoạn cắt*/
-
 {w:'fiction',d:'literature consisting of imaginary stories and characters',p:'/ˈfɪkʃən/',pos:'n',vi:'tiểu thuyết, văn xuôi hư cấu',e:'📖',c:[['science fiction','khoa học viễn tưởng'],['historical fiction','tiểu thuyết lịch sử'],['work of fiction','tác phẩm hư cấu']],r:[['novel','tiểu thuyết'],['literature','văn học'],['narrative','truyện kể']],x:'The book combines fiction with historical facts.',xv:'Cuốn sách kết hợp yếu tố hư cấu với sự kiện lịch sử.'},
-
 /*đoạn cắt*/
-
     {w:'acquire',d:'to gain or obtain knowledge, skills or possessions',p:'/əˈkwaɪə(r)/',pos:'v',vi:'tiếp thu, lĩnh hội',e:'📚',c:[['acquire knowledge','tiếp thu kiến thức'],['acquire skills','học kỹ năng'],['acquire experience','tích lũy kinh nghiệm']],r:[['gain','đạt được'],['obtain','có được'],['learn','học']],x:'Children acquire language naturally through interaction.',xv:'Trẻ em tiếp thu ngôn ngữ một cách tự nhiên thông qua tương tác.'},
-
 {w:'empathy',d:'the ability to understand and share the feelings of others',p:'/ˈempəθi/',pos:'n',vi:'sự đồng cảm',e:'❤️',c:[['show empathy','thể hiện sự đồng cảm'],['develop empathy','phát triển sự đồng cảm'],['empathy skills','kỹ năng đồng cảm']],r:[['compassion','lòng trắc ẩn'],['understanding','sự thấu hiểu'],['sympathy','sự cảm thông']],x:'Reading literature can help develop empathy.',xv:'Đọc văn học có thể giúp phát triển sự đồng cảm.'},
-
 {w:'advocate',d:'a person who publicly supports a cause or policy',p:'/ˈædvəkeɪt/',pos:'n',vi:'người ủng hộ, người biện hộ',e:'📢',c:[['advocate for change','ủng hộ thay đổi'],['human rights advocate','người bảo vệ nhân quyền'],['leading advocate','người ủng hộ nổi bật']],r:[['supporter','người ủng hộ'],['champion','người bảo vệ'],['proponent','người đề xuất']],x:'She is an advocate of inclusive education.',xv:'Cô ấy là người ủng hộ giáo dục hòa nhập.'},
-
 {w:'articulate',d:'to express ideas or feelings clearly and effectively',p:'/ɑːˈtɪkjuleɪt/',pos:'v',vi:'diễn đạt rõ ràng',e:'🗣️',c:[['articulate ideas','diễn đạt ý tưởng'],['articulate clearly','trình bày rõ ràng'],['articulate concerns','bày tỏ quan ngại']],r:[['express','biểu đạt'],['communicate','giao tiếp'],['convey','truyền đạt']],x:'The speaker articulated complex ideas with ease.',xv:'Diễn giả trình bày những ý tưởng phức tạp một cách dễ dàng.'},
-
 {w:'cognitive',d:'related to thinking, understanding and mental processes',p:'/ˈkɒɡnətɪv/',pos:'adj',vi:'thuộc về nhận thức, tư duy',e:'🧠',c:[['cognitive ability','khả năng nhận thức'],['cognitive skills','kỹ năng tư duy'],['cognitive development','sự phát triển nhận thức']],r:[['mental','thuộc tâm trí'],['intellectual','trí tuệ'],['psychological','tâm lý']],x:'Language learning improves cognitive skills.',xv:'Việc học ngôn ngữ cải thiện kỹ năng tư duy.'},
-
 {w:'standardized',d:'made consistent according to an agreed standard',p:'/ˈstændədaɪzd/',pos:'adj',vi:'được tiêu chuẩn hóa',e:'📏',c:[['standardized test','bài kiểm tra chuẩn hóa'],['standardized procedure','quy trình chuẩn'],['standardized assessment','đánh giá chuẩn hóa']],r:[['uniform','đồng nhất'],['consistent','nhất quán'],['regulated','được quy định']],x:'The assessment uses standardized criteria.',xv:'Bài đánh giá sử dụng các tiêu chí tiêu chuẩn hóa.'},
-
 {w:'foundational',d:'forming the basis of something important',p:'/faʊnˈdeɪʃənəl/',pos:'adj',vi:'mang tính nền tảng',e:'🏛️',c:[['foundational skill','kỹ năng nền tảng'],['foundational knowledge','kiến thức nền tảng'],['foundational principle','nguyên tắc cốt lõi']],r:[['fundamental','cơ bản'],['essential','thiết yếu'],['core','cốt lõi']],x:'Reading is a foundational skill for learning.',xv:'Đọc là kỹ năng nền tảng cho học tập.'},
-
 {w:'contagion response',d:'an automatic reaction in which an action or behaviour is unconsciously copied from others',p:'/kənˈteɪdʒən rɪˈspɒns/',pos:'n',vi:'phản ứng lây nhiễm',e:'😮',c:[['behavioural contagion','sự lây lan hành vi'],['social contagion','lây lan xã hội'],['contagion effect','hiệu ứng lây lan']],r:[['mimicry','bắt chước'],['imitation','mô phỏng'],['empathy','đồng cảm']],x:'Yawning is often explained as a contagion response.',xv:'Ngáp thường được giải thích là một phản ứng lây nhiễm.'},
-
 {w:'ethology',d:'the scientific study of animal behaviour in natural conditions',p:'/iːˈθɒlədʒi/',pos:'n',vi:'tập tính học',e:'🦁',c:[['animal behaviour','hành vi động vật'],['ethological study','nghiên cứu tập tính'],['behavioural observation','quan sát hành vi']],r:[['zoology','động vật học'],['biology','sinh học'],['ecology','sinh thái học']],x:'Ethology helps explain why animals yawn.',xv:'Tập tính học giúp giải thích vì sao động vật ngáp.'},
-
 {w:'nostril',d:'either of the two external openings of the nose',p:'/ˈnɒstrəl/',pos:'n',vi:'lỗ mũi',e:'👃',c:[['flared nostrils','lỗ mũi phập phồng'],['through the nostrils','qua lỗ mũi'],['nasal passage','đường mũi']],r:[['nose','mũi'],['nasal cavity','khoang mũi'],['respiratory tract','đường hô hấp']],x:'Air enters the body through the nostrils.',xv:'Không khí đi vào cơ thể qua lỗ mũi.'},
-
 {w:'respiratory',d:'related to breathing or the organs used for breathing',p:'/rɪˈspɪrətri/',pos:'adj',vi:'thuộc hô hấp',e:'🫁',c:[['respiratory system','hệ hô hấp'],['respiratory disease','bệnh hô hấp'],['respiratory function','chức năng hô hấp']],r:[['breathing','hô hấp'],['lung','phổi'],['oxygen','oxy']],x:'Yawning may be linked to respiratory function.',xv:'Ngáp có thể liên quan đến chức năng hô hấp.'},
-
 {w:'foetus',d:'an unborn developing baby before birth',p:'/ˈfiːtəs/',pos:'n',vi:'thai nhi',e:'👶',c:[['foetal development','sự phát triển của thai nhi'],['healthy foetus','thai nhi khỏe mạnh'],['human foetus','thai nhi người']],r:[['embryo','phôi thai'],['pregnancy','thai kỳ'],['birth','sinh nở']],x:'Researchers observed yawning behaviour in foetuses.',xv:'Các nhà nghiên cứu quan sát hành vi ngáp ở thai nhi.'},
-
 {w:'quirky',d:'unusual in an interesting and appealing way',p:'/ˈkwɜːki/',pos:'adj',vi:'kỳ quặc nhưng thú vị',e:'🎨',c:[['quirky personality','tính cách độc đáo'],['quirky habit','thói quen kỳ lạ'],['quirky behaviour','hành vi khác thường']],r:[['eccentric','lập dị'],['unusual','khác thường'],['distinctive','độc đáo']],x:'Yawning remains one of the quirkiest human behaviours.',xv:'Ngáp vẫn là một trong những hành vi kỳ lạ nhất của con người.'},
-
 {w:'gape',d:'to open the mouth wide, especially in surprise or while yawning',p:'/ɡeɪp/',pos:'v',vi:'há hốc miệng',e:'😲',c:[['gape widely','há miệng thật to'],['gape in surprise','há hốc vì ngạc nhiên'],['mouth gaping open','miệng mở rộng']],r:[['yawn','ngáp'],['stare','nhìn chằm chằm'],['open wide','mở rộng']],x:'People often gape before a full yawn occurs.',xv:'Mọi người thường há miệng rộng trước khi ngáp hoàn toàn.'},
     /*từ mới*/
-   
-
 {w:'invariant',d:'remaining unchanged over time or under different conditions',p:'/ɪnˈveəriənt/',pos:'adj',vi:'không thay đổi, cố định',e:'♾️',c:[['remain invariant','vẫn không thay đổi'],['invariant feature','đặc điểm không đổi'],['invariant value','giá trị bất biến']],r:[['constant','không đổi'],['stable','ổn định'],['fixed','cố định']],x:'Despite the market fluctuations, one principle remained invariant.',xv:'Bất chấp sự biến động của thị trường, một nguyên tắc vẫn không thay đổi.'},
-
 {w:'inevitability',d:'the fact that something is certain to happen',p:'/ɪnˌevɪtəˈbɪləti/',pos:'n',vi:'sự tất yếu, không thể tránh khỏi',e:'⏳',c:[['sense of inevitability','cảm giác tất yếu'],['historical inevitability','sự tất yếu của lịch sử'],['accept the inevitability of','chấp nhận tính tất yếu của']],r:[['certainty','sự chắc chắn'],['destiny','định mệnh'],['necessity','sự cần thiết']],x:'There was a feeling of inevitability about the outcome.',xv:'Có một cảm giác rằng kết quả đó là điều không thể tránh khỏi.'},
-
 {w:'stifle',d:'to prevent something from developing or being expressed',p:'/ˈstaɪfl/',pos:'v',vi:'kìm nén, đè nén',e:'🤐',c:[['stifle creativity','kìm hãm sự sáng tạo'],['stifle a laugh','nén cười'],['stifle growth','kìm hãm sự phát triển']],r:[['suppress','đàn áp'],['restrain','kiềm chế'],['inhibit','ức chế']],x:'Strict rules can sometimes stifle creativity.',xv:'Những quy định quá nghiêm ngặt đôi khi có thể kìm hãm sự sáng tạo.'},
-
 {w:'bout',d:'a short period of intense activity or illness',p:'/baʊt/',pos:'n',vi:'cơn, đợt (bệnh, ho, cười...)',e:'🤒',c:[['a bout of flu','một đợt cúm'],['a coughing bout','cơn ho'],['a bout of laughter','tràng cười']],r:[['episode','giai đoạn'],['spell','đợt'],['attack','cơn']],x:'He missed school because of a bout of flu.',xv:'Anh ấy nghỉ học vì một đợt cúm.'},
-
 {w:'clench',d:'to close something tightly, especially teeth or fists',p:'/klentʃ/',pos:'v',vi:'nghiến chặt, nắm chặt',e:'✊',c:[['clench your fists','nắm chặt tay'],['clench your teeth','nghiến răng'],['jaw clenched','hàm nghiến chặt']],r:[['grip','nắm'],['squeeze','bóp chặt'],['tighten','siết chặt']],x:'She clenched her teeth and continued working.',xv:'Cô ấy nghiến răng và tiếp tục làm việc.'},
-
 {w:'therapeutic',d:'helping to heal or improve health and well-being',p:'/ˌθerəˈpjuːtɪk/',pos:'adj',vi:'có tính trị liệu',e:'🌿',c:[['therapeutic effect','tác dụng trị liệu'],['therapeutic value','giá trị trị liệu'],['therapeutic activity','hoạt động mang tính trị liệu']],r:[['healing','chữa lành'],['beneficial','có lợi'],['restorative','phục hồi']],x:'Walking in nature can be highly therapeutic.',xv:'Đi dạo trong thiên nhiên có thể mang lại tác dụng chữa lành lớn.'},
-
 {w:'deterioration',d:'the process of becoming worse',p:'/dɪˌtɪəriəˈreɪʃn/',pos:'n',vi:'sự suy giảm, xuống cấp',e:'📉',c:[['mental deterioration','sự suy giảm tinh thần'],['rapid deterioration','sự xuống cấp nhanh chóng'],['prevent deterioration','ngăn chặn sự suy giảm']],r:[['decline','sự suy giảm'],['damage','tổn hại'],['degradation','sự xuống cấp']],x:'The deterioration of his health worried everyone.',xv:'Sự suy giảm sức khỏe của anh ấy khiến mọi người lo lắng.'},
-
 {w:'veneer',d:'an attractive appearance that hides the true nature of something',p:'/vəˈnɪr/',pos:'n',vi:'lớp ngụy trang, vẻ bọc ngoài',e:'🎭',c:[['thin veneer','lớp vỏ mỏng manh'],['veneer of confidence','vẻ ngoài tự tin'],['maintain a veneer','duy trì vẻ bề ngoài']],r:[['facade','vỏ bọc'],['appearance','bề ngoài'],['mask','mặt nạ']],x:'Behind his calm veneer, he was extremely anxious.',xv:'Đằng sau vẻ bình tĩnh, anh ấy cực kỳ lo lắng.'},
-
 {w:'lurk',d:'to wait or move in a hidden way',p:'/lɜːrk/',pos:'v',vi:'ẩn nấp, lẩn khuất',e:'🌑',c:[['lurk in the shadows','ẩn trong bóng tối'],['danger lurks','nguy hiểm rình rập'],['lurk beneath the surface','ẩn dưới bề mặt']],r:[['hide','ẩn náu'],['linger','lảng vảng'],['hover','ẩn hiện']],x:'Problems may lurk beneath the surface.',xv:'Những vấn đề có thể đang ẩn dưới bề mặt.'},
-
 /*từ mới*/
 {w:'self-evident',d:'obvious and not needing proof or explanation',p:'/ˌself ˈevɪdənt/',pos:'adj',vi:'hiển nhiên, rõ ràng không cần chứng minh',e:'💡',c:[['self-evident truth','sự thật hiển nhiên'],['self-evident fact','sự thật rõ ràng'],['seem self-evident','có vẻ hiển nhiên']],r:[['obvious','rõ ràng'],['apparent','hiển nhiên'],['clear','rõ ràng']],x:'It may seem self-evident now, but it was controversial at the time.',xv:'Điều đó có vẻ hiển nhiên bây giờ, nhưng từng gây tranh cãi vào thời điểm đó.'},
-
 {w:'neutrality',d:'the state of not supporting either side in a conflict or debate',p:'/njuːˈtræləti/',pos:'n',vi:'sự trung lập',e:'⚖️',c:[['maintain neutrality','giữ sự trung lập'],['political neutrality','trung lập chính trị'],['strict neutrality','trung lập tuyệt đối']],r:[['objectivity','tính khách quan'],['impartiality','sự công bằng'],['fairness','sự công bằng']],x:'Journalists are expected to maintain neutrality.',xv:'Các nhà báo được kỳ vọng giữ sự trung lập.'},
-
 {w:'flawed',d:'having faults or weaknesses',p:'/flɔːd/',pos:'adj',vi:'có thiếu sót, có lỗi',e:'⚠️',c:[['flawed argument','lập luận sai sót'],['flawed logic','logic thiếu chặt chẽ'],['fundamentally flawed','sai từ gốc']],r:[['faulty','lỗi'],['weak','yếu'],['imperfect','không hoàn hảo']],x:'The report was based on flawed assumptions.',xv:'Báo cáo được xây dựng trên những giả định sai sót.'},
-
 {w:'uniform',d:'the same in all parts or situations',p:'/ˈjuːnɪfɔːrm/',pos:'adj',vi:'đồng nhất, giống hệt nhau',e:'🟦',c:[['uniform standards','tiêu chuẩn đồng nhất'],['uniform appearance','diện mạo đồng nhất'],['relatively uniform','tương đối đồng nhất']],r:[['consistent','nhất quán'],['standardized','được chuẩn hóa'],['identical','giống hệt']],x:'The results were surprisingly uniform across all groups.',xv:'Kết quả đồng nhất một cách đáng ngạc nhiên giữa các nhóm.'},
-
 {w:'multi-faceted',d:'having many different aspects or features',p:'/ˌmʌlti ˈfæsɪtɪd/',pos:'adj',vi:'đa chiều, nhiều mặt',e:'💎',c:[['multi-faceted issue','vấn đề đa chiều'],['multi-faceted approach','cách tiếp cận đa chiều'],['multi-faceted personality','tính cách đa diện']],r:[['complex','phức tạp'],['diverse','đa dạng'],['layered','nhiều lớp']],x:'Climate change is a multi-faceted issue.',xv:'Biến đổi khí hậu là một vấn đề đa chiều.'},
-
 {w:'prominence',d:'the state of being important, well-known or noticeable',p:'/ˈprɒmɪnəns/',pos:'n',vi:'sự nổi bật, tầm quan trọng',e:'⭐',c:[['gain prominence','trở nên nổi bật'],['rise to prominence','vươn lên nổi bật'],['public prominence','sự nổi tiếng công khai']],r:[['importance','tầm quan trọng'],['recognition','sự công nhận'],['visibility','sự nổi bật']],x:'The topic has gained prominence in recent years.',xv:'Chủ đề này trở nên nổi bật trong những năm gần đây.'},
-
 {w:'ambiguity',d:'the quality of having more than one possible meaning',p:'/ˌæmbɪˈɡjuːəti/',pos:'n',vi:'sự mơ hồ, đa nghĩa',e:'❓',c:[['ambiguity in language','sự mơ hồ trong ngôn ngữ'],['avoid ambiguity','tránh sự mơ hồ'],['source of ambiguity','nguồn gốc sự mơ hồ']],r:[['uncertainty','sự không chắc chắn'],['vagueness','sự mơ hồ'],['confusion','sự nhầm lẫn']],x:'The ambiguity of the statement caused confusion.',xv:'Sự mơ hồ của phát biểu đó gây ra nhầm lẫn.'},
-
 {w:'credibility',d:'the quality of being trusted and believed',p:'/ˌkredəˈbɪləti/',pos:'n',vi:'sự đáng tin cậy',e:'✅',c:[['establish credibility','xây dựng uy tín'],['lose credibility','mất uy tín'],['source credibility','độ tin cậy của nguồn']],r:[['trustworthiness','sự đáng tin'],['reliability','độ tin cậy'],['authority','uy tín']],x:'The scientist’s credibility was strengthened by the evidence.',xv:'Uy tín của nhà khoa học được củng cố nhờ bằng chứng.'},
-
 {w:'mystique',d:'an air of mystery that makes someone or something fascinating',p:'/mɪˈstiːk/',pos:'n',vi:'sự bí ẩn, vẻ huyền bí',e:'🌙',c:[['sense of mystique','vẻ huyền bí'],['maintain mystique','giữ sự bí ẩn'],['mystique surrounding','vẻ bí ẩn xoay quanh']],r:[['mystery','điều bí ẩn'],['fascination','sự hấp dẫn'],['allure','sức hút']],x:'The old castle has an air of mystique.',xv:'Lâu đài cổ mang một vẻ huyền bí hấp dẫn.'},
-
 {w:'devalue',d:'to make something seem less important or worthy',p:'/ˌdiːˈvæljuː/',pos:'v',vi:'làm giảm giá trị',e:'📉',c:[['devalue someone’s efforts','xem nhẹ nỗ lực của ai'],['devalue a skill','làm giảm giá trị kỹ năng'],['devalue achievements','coi nhẹ thành tích']],r:[['undermine','làm suy yếu'],['diminish','giảm bớt'],['downgrade','hạ thấp']],x:'We should not devalue the importance of experience.',xv:'Chúng ta không nên xem nhẹ tầm quan trọng của kinh nghiệm.'},
-
 {w:'absurd',d:'ridiculously unreasonable or illogical',p:'/əbˈsɜːrd/',pos:'adj',vi:'vô lý, ngớ ngẩn',e:'🤯',c:[['absurd idea','ý tưởng vô lý'],['absurd situation','tình huống ngớ ngẩn'],['sound absurd','nghe thật vô lý']],r:[['ridiculous','lố bịch'],['illogical','phi logic'],['nonsensical','vô nghĩa']],x:'The suggestion sounded completely absurd.',xv:'Đề xuất đó nghe hoàn toàn vô lý.'},    
-    
 /*từ mới*/
 {w:'automaker',d:'a company that manufactures automobiles',p:'/ˈɔːtəʊˌmeɪkər/',pos:'n',vi:'nhà sản xuất ô tô',e:'🚗',c:[['major automaker','hãng xe lớn'],['global automaker','hãng xe toàn cầu'],['leading automaker','nhà sản xuất ô tô hàng đầu']],r:[['manufacturer','nhà sản xuất'],['carmaker','hãng xe'],['automobile industry','ngành công nghiệp ô tô']],x:'The automaker unveiled its latest electric vehicle.',xv:'Hãng xe đã ra mắt mẫu xe điện mới nhất của mình.'},
-
 {w:'sport utility vehicle (SUV)',d:'a large vehicle designed for both passenger transport and rough roads',p:'/ˌspɔːrt juːˈtɪləti ˈviːəkl/',pos:'n',vi:'xe thể thao đa dụng',e:'🚙',c:[['compact SUV','SUV cỡ nhỏ'],['electric SUV','SUV điện'],['luxury SUV','SUV hạng sang']],r:[['vehicle','phương tiện'],['crossover','xe crossover'],['pickup truck','xe bán tải']],x:'SUVs remain popular among families.',xv:'Xe SUV vẫn rất phổ biến đối với các gia đình.'},
-
 {w:'powertrain',d:'the system that generates and delivers power to a vehicle',p:'/ˈpaʊərtreɪn/',pos:'n',vi:'hệ thống truyền động',e:'⚙️',c:[['electric powertrain','hệ truyền động điện'],['hybrid powertrain','hệ truyền động hybrid'],['powertrain technology','công nghệ truyền động']],r:[['engine','động cơ'],['transmission','hộp số'],['drivetrain','hệ dẫn động']],x:'The new model features an upgraded powertrain.',xv:'Mẫu xe mới được trang bị hệ thống truyền động nâng cấp.'},
-
 {w:'lithium battery',d:'a rechargeable battery using lithium as a key component',p:'/ˈlɪθiəm ˈbætəri/',pos:'n',vi:'pin lithium',e:'🔋',c:[['lithium battery pack','bộ pin lithium'],['recharge a lithium battery','sạc pin lithium'],['battery lifespan','tuổi thọ pin']],r:[['energy storage','lưu trữ năng lượng'],['battery cell','tế bào pin'],['electric vehicle','xe điện']],x:'The vehicle uses a high-capacity lithium battery.',xv:'Chiếc xe sử dụng pin lithium dung lượng cao.'},
-
 {w:'fleet usage',d:'the operation and management of a group of vehicles',p:'/fliːt ˈjuːsɪdʒ/',pos:'n',vi:'sử dụng làm xe dịch vụ, đội xe vận tải',e:'🚚',c:[['fleet usage data','dữ liệu đội xe'],['commercial fleet usage','sử dụng cho đội xe thương mại'],['optimize fleet usage','tối ưu hóa đội xe']],r:[['transportation','vận tải'],['logistics','hậu cần'],['fleet management','quản lý đội xe']],x:'Fleet usage increased significantly last year.',xv:'Việc sử dụng đội xe đã tăng đáng kể trong năm ngoái.'},
-
 {w:'lucrative',d:'producing a lot of profit or money',p:'/ˈluːkrətɪv/',pos:'adj',vi:'sinh lợi, béo bở',e:'💰',c:[['lucrative market','thị trường béo bở'],['lucrative business','doanh nghiệp sinh lợi'],['highly lucrative','rất sinh lợi']],r:[['profitable','có lợi nhuận'],['rewarding','mang lại lợi ích'],['valuable','có giá trị']],x:'The company entered a lucrative market segment.',xv:'Công ty đã thâm nhập vào một phân khúc thị trường sinh lợi.'},
-
 {w:'pander (to)',d:'to do or provide what someone wants in order to gain approval',p:'/ˈpændər/',pos:'v',vi:'chiều chuộng, hùa theo',e:'🎭',c:[['pander to public opinion','chiều theo dư luận'],['pander to customers','chiều theo khách hàng'],['pander to demands','chiều theo các yêu cầu']],r:[['appease','xoa dịu'],['indulge','nuông chiều'],['cater to','đáp ứng quá mức']],x:'Some brands pander to trends rather than innovate.',xv:'Một số thương hiệu chiều theo xu hướng thay vì đổi mới.'},
-
 {w:'scrutiny',d:'careful and critical examination of something',p:'/ˈskruːtəni/',pos:'n',vi:'sự giám sát, xem xét kỹ lưỡng',e:'🔍',c:[['under scrutiny','bị xem xét kỹ'],['face scrutiny','đối mặt với sự giám sát'],['public scrutiny','sự giám sát của công chúng']],r:[['inspection','kiểm tra'],['examination','xem xét'],['investigation','điều tra']],x:'The project came under intense public scrutiny.',xv:'Dự án đã chịu sự giám sát chặt chẽ của công chúng.'},
-
 {w:'neuter',d:'to make something less effective, powerful, or influential',p:'/ˈnuːtər/',pos:'v',vi:'làm vô hiệu hóa, làm suy yếu',e:'✂️',c:[['neuter opposition','làm suy yếu phe đối lập'],['neuter criticism','vô hiệu hóa chỉ trích'],['effectively neuter','vô hiệu hóa hiệu quả']],r:[['weaken','làm yếu đi'],['disable','vô hiệu hóa'],['undermine','làm suy yếu']],x:'The new rules effectively neutered the proposal.',xv:'Những quy định mới đã vô hiệu hóa đề xuất đó.'},
-
 {w:'repossession',d:'the act of taking back property due to unpaid debt',p:'/ˌriːpəˈzeʃn/',pos:'n',vi:'sự thu hồi tài sản do không trả nợ',e:'🏦',c:[['vehicle repossession','thu hồi xe'],['face repossession','đối mặt với việc bị tịch thu tài sản'],['repossession order','lệnh thu hồi tài sản']],r:[['debt','nợ'],['foreclosure','tịch biên'],['seizure','tịch thu']],x:'Missed payments eventually led to repossession.',xv:'Việc chậm thanh toán cuối cùng dẫn đến thu hồi tài sản.'},
-
 {w:'dwindling',d:'becoming gradually smaller or less',p:'/ˈdwɪndlɪŋ/',pos:'adj',vi:'suy giảm, ngày càng teo tóp',e:'📉',c:[['dwindling resources','nguồn lực suy giảm'],['dwindling demand','nhu cầu giảm dần'],['dwindling population','dân số suy giảm']],r:[['declining','suy giảm'],['shrinking','thu hẹp'],['decreasing','giảm xuống']],x:'The company is facing dwindling sales.',xv:'Công ty đang phải đối mặt với doanh số suy giảm.'},
-
 {w:'fluctuation',d:'an irregular rise and fall in numbers or levels',p:'/ˌflʌktʃuˈeɪʃn/',pos:'n',vi:'sự biến động',e:'📊',c:[['price fluctuation','biến động giá'],['market fluctuation','biến động thị trường'],['seasonal fluctuation','biến động theo mùa']],r:[['variation','sự thay đổi'],['instability','sự bất ổn'],['change','sự biến đổi']],x:'Investors are concerned about market fluctuations.',xv:'Các nhà đầu tư lo ngại về những biến động của thị trường.'},
-
 {w:'catalyst',d:'something that causes significant change or action',p:'/ˈkætəlɪst/',pos:'n',vi:'chất xúc tác, nhân tố thúc đẩy',e:'🚀',c:[['catalyst for change','chất xúc tác cho sự thay đổi'],['economic catalyst','động lực kinh tế'],['serve as a catalyst','đóng vai trò chất xúc tác']],r:[['driver','động lực'],['trigger','tác nhân'],['stimulus','sự thúc đẩy']],x:'The innovation acted as a catalyst for growth.',xv:'Sự đổi mới đóng vai trò là chất xúc tác cho tăng trưởng.'},
-
 {w:'mandate',d:'an official order or requirement that must be obeyed',p:'/ˈmændeɪt/',pos:'n',vi:'lệnh, quy định bắt buộc',e:'📜',c:[['government mandate','quy định của chính phủ'],['legal mandate','quy định pháp lý'],['mandate compliance','tuân thủ quy định']],r:[['directive','chỉ thị'],['requirement','yêu cầu'],['order','mệnh lệnh']],x:'The new mandate requires stricter safety standards.',xv:'Quy định mới yêu cầu các tiêu chuẩn an toàn nghiêm ngặt hơn.'},
-    
 /*từ mới*/
 {w:'bottleneck',d:'a point where progress or flow is slowed down because of a restriction',p:'/ˈbɒtlnek/',pos:'n',vi:'nút thắt cổ chai, điểm tắc nghẽn',e:'🚧',c:[['major bottleneck','nút thắt lớn'],['create a bottleneck','gây ra điểm tắc nghẽn'],['identify a bottleneck','xác định nút thắt']],r:[['obstacle','trở ngại'],['barrier','rào cản'],['constraint','sự hạn chế']],x:'The approval process became a bottleneck for the entire project.',xv:'Quy trình phê duyệt trở thành nút thắt của toàn bộ dự án.'},
-
 {w:'visual cortex',d:'the part of the brain responsible for processing visual information',p:'/ˈvɪʒuəl ˈkɔːrteks/',pos:'n',vi:'vỏ não thị giác',e:'🧠',c:[['visual cortex activity','hoạt động của vỏ não thị giác'],['stimulate the visual cortex','kích thích vỏ não thị giác'],['damage to the visual cortex','tổn thương vỏ não thị giác']],r:[['brain','não bộ'],['neuron','tế bào thần kinh'],['perception','nhận thức']],x:'Researchers studied how the visual cortex responds to movement.',xv:'Các nhà nghiên cứu đã nghiên cứu cách vỏ não thị giác phản ứng với chuyển động.'},
-
 {w:'stimulus',d:'something that causes a reaction or response',p:'/ˈstɪmjələs/',pos:'n',vi:'tác nhân kích thích',e:'⚡',c:[['external stimulus','tác nhân bên ngoài'],['visual stimulus','kích thích thị giác'],['respond to a stimulus','phản ứng với kích thích']],r:[['trigger','tác nhân'],['signal','tín hiệu'],['input','đầu vào']],x:'The brain quickly reacts to visual stimuli.',xv:'Bộ não phản ứng rất nhanh với các kích thích thị giác.'},
-
 {w:'flummoxed',d:'completely confused and unable to understand or decide',p:'/ˈflʌməkst/',pos:'adj',vi:'bối rối, lúng túng',e:'😵',c:[['feel flummoxed','cảm thấy bối rối'],['completely flummoxed','vô cùng bối rối'],['look flummoxed','trông đầy lúng túng']],r:[['confused','bối rối'],['bewildered','hoang mang'],['perplexed','băn khoăn']],x:'I was completely flummoxed by the instructions.',xv:'Tôi hoàn toàn bối rối trước những hướng dẫn đó.'},
-
 {w:'elicit',d:'to draw out or bring forth a response, reaction, or information',p:'/ɪˈlɪsɪt/',pos:'v',vi:'gợi ra, khơi ra',e:'💬',c:[['elicit a response','gợi ra phản hồi'],['elicit information','khai thác thông tin'],['elicit emotions','khơi gợi cảm xúc']],r:[['evoke','khơi gợi'],['prompt','thúc đẩy'],['induce','gây ra']],x:'The question was designed to elicit honest answers.',xv:'Câu hỏi được thiết kế để khơi gợi những câu trả lời trung thực.'},
-
 {w:'dearth',d:'a scarcity or lack of something',p:'/dɜːrθ/',pos:'n',vi:'sự thiếu thốn, khan hiếm',e:'📉',c:[['a dearth of evidence','sự thiếu hụt bằng chứng'],['dearth of talent','thiếu nhân tài'],['dearth of opportunities','thiếu cơ hội']],r:[['shortage','sự thiếu hụt'],['scarcity','sự khan hiếm'],['lack','sự thiếu']],x:'There is a dearth of reliable information on the topic.',xv:'Có rất ít thông tin đáng tin cậy về chủ đề này.'},
-
 {w:'execute',d:'to carry out or perform a task, plan, or action',p:'/ˈeksɪkjuːt/',pos:'v',vi:'thực hiện, thi hành',e:'✅',c:[['execute a plan','thực hiện kế hoạch'],['execute a task','thực hiện nhiệm vụ'],['successfully execute','thực hiện thành công']],r:[['perform','thực hiện'],['carry out','tiến hành'],['implement','triển khai']],x:'The team executed the strategy flawlessly.',xv:'Nhóm đã thực hiện chiến lược một cách hoàn hảo.'},
-
 {w:'precipitous',d:'extremely steep or happening very suddenly',p:'/prɪˈsɪpɪtəs/',pos:'adj',vi:'đột ngột, lao dốc nhanh',e:'📉',c:[['precipitous decline','sự suy giảm đột ngột'],['precipitous drop','sự sụt giảm mạnh'],['precipitous fall','đà giảm nhanh']],r:[['dramatic','mạnh mẽ'],['sudden','đột ngột'],['rapid','nhanh chóng']],x:'The company experienced a precipitous decline in sales.',xv:'Công ty trải qua sự sụt giảm doanh số rất đột ngột.'},
-
 {w:'sobering',d:'making you feel serious and thoughtful',p:'/ˈsoʊbərɪŋ/',pos:'adj',vi:'đáng suy ngẫm, làm cho tỉnh ngộ',e:'🤔',c:[['sobering reality','thực tế đáng suy ngẫm'],['sobering experience','trải nghiệm khiến tỉnh ngộ'],['sobering reminder','lời nhắc đáng suy ngẫm']],r:[['thought-provoking','gợi suy nghĩ'],['serious','nghiêm túc'],['revealing','đáng suy ngẫm']],x:'The statistics provided a sobering reminder of the problem.',xv:'Những số liệu đó là lời nhắc nhở đáng suy ngẫm về vấn đề này.'},
-
 {w:'crippling',d:'causing severe damage or making something unable to function properly',p:'/ˈkrɪplɪŋ/',pos:'adj',vi:'gây tê liệt, gây tổn hại nặng nề',e:'💥',c:[['crippling debt','khoản nợ khổng lồ'],['crippling anxiety','sự lo âu tê liệt'],['crippling effect','tác động nghiêm trọng']],r:[['devastating','tàn khốc'],['severe','nghiêm trọng'],['paralyzing','gây tê liệt']],x:'Many students suffer from crippling exam anxiety.',xv:'Nhiều học sinh phải chịu đựng sự lo âu thi cử nghiêm trọng.'},
-
 {w:'congested',d:'overcrowded or blocked so movement becomes difficult',p:'/kənˈdʒestɪd/',pos:'adj',vi:'tắc nghẽn, đông đúc',e:'🚦',c:[['heavily congested','tắc nghẽn nghiêm trọng'],['congested area','khu vực đông đúc'],['traffic congestion','ùn tắc giao thông']],r:[['crowded','đông đúc'],['blocked','bị chặn'],['jammed','ùn tắc']],x:'The roads were heavily congested during rush hour.',xv:'Các tuyến đường bị tắc nghẽn nghiêm trọng vào giờ cao điểm.'},
-
 {w:'simultaneously',d:'at the same time',p:'/ˌsaɪmlˈteɪniəsli/',pos:'adv',vi:'đồng thời, cùng lúc',e:'⏱️',c:[['occur simultaneously','xảy ra đồng thời'],['work simultaneously','hoạt động cùng lúc'],['process simultaneously','xử lý đồng thời']],r:[['concurrently','đồng thời'],['at once','cùng lúc'],['together','cùng nhau']],x:'Several systems were updated simultaneously.',xv:'Nhiều hệ thống đã được cập nhật cùng lúc.'},
-    
 /*từ mới*/
 {w:'absolute pitch (AP)',d:'the ability to identify or reproduce a musical note without a reference tone',p:'/ˈæbsəluːt pɪtʃ/',pos:'n',vi:'khả năng thẩm âm tuyệt đối',e:'🎵',c:[['have absolute pitch','có khả năng thẩm âm tuyệt đối'],['develop absolute pitch','phát triển khả năng thẩm âm'],['rare absolute pitch','khả năng thẩm âm hiếm gặp']],r:[['perfect pitch','thẩm âm tuyệt đối'],['musicianship','khả năng âm nhạc'],['tone recognition','nhận biết cao độ']],x:'Only a small percentage of musicians possess absolute pitch.',xv:'Chỉ một tỷ lệ nhỏ nhạc sĩ sở hữu khả năng thẩm âm tuyệt đối.'},
-
 {w:'motor movement',d:'physical movement produced by muscles and controlled by the nervous system',p:'/ˈmoʊtər ˈmuːvmənt/',pos:'n',vi:'cử động, chuyển động vận động',e:'🏃',c:[['motor movement control','kiểm soát vận động'],['fine motor movement','vận động tinh'],['voluntary motor movement','chuyển động có chủ ý']],r:[['coordination','sự phối hợp'],['motion','chuyển động'],['movement','sự vận động']],x:'The study examined the relationship between music and motor movement.',xv:'Nghiên cứu xem xét mối liên hệ giữa âm nhạc và chuyển động vận động.'},
-
 {w:'symphony',d:'a long and complex musical composition for an orchestra',p:'/ˈsɪmfəni/',pos:'n',vi:'bản giao hưởng',e:'🎼',c:[['perform a symphony','trình diễn bản giao hưởng'],['classical symphony','giao hưởng cổ điển'],['symphony orchestra','dàn nhạc giao hưởng']],r:[['orchestra','dàn nhạc'],['concerto','bản concerto'],['composition','tác phẩm âm nhạc']],x:'The orchestra performed Beethoven’s Fifth Symphony.',xv:'Dàn nhạc đã trình diễn Bản giao hưởng số 5 của Beethoven.'},
-
 {w:'endowed (with)',d:'naturally provided with a quality, ability, or talent',p:'/ɪnˈdaʊd/',pos:'adj',vi:'được trời phú cho',e:'🌟',c:[['endowed with talent','được trời phú tài năng'],['endowed with intelligence','được trời phú trí tuệ'],['richly endowed','được ưu ái đặc biệt']],r:[['gifted','có năng khiếu'],['talented','tài năng'],['blessed','được ban tặng']],x:'She was endowed with an exceptional musical ear.',xv:'Cô ấy được trời phú cho khả năng cảm thụ âm nhạc đặc biệt.'},
-
 {w:'innate',d:'existing naturally from birth rather than learned',p:'/ɪˈneɪt/',pos:'adj',vi:'bẩm sinh',e:'🧬',c:[['innate ability','khả năng bẩm sinh'],['innate talent','tài năng thiên bẩm'],['innate tendency','xu hướng bẩm sinh']],r:[['inborn','bẩm sinh'],['natural','tự nhiên'],['instinctive','bản năng']],x:'Some researchers believe musical ability is partly innate.',xv:'Một số nhà nghiên cứu tin rằng khả năng âm nhạc có phần là bẩm sinh.'},
-
 {w:'propensity',d:'a natural tendency to behave in a particular way',p:'/prəˈpensəti/',pos:'n',vi:'thiên hướng, xu hướng tự nhiên',e:'📈',c:[['propensity for learning','thiên hướng học hỏi'],['natural propensity','xu hướng tự nhiên'],['show a propensity to','có xu hướng']],r:[['inclination','khuynh hướng'],['tendency','xu hướng'],['predisposition','thiên hướng']],x:'Children often show a propensity for language acquisition.',xv:'Trẻ em thường thể hiện thiên hướng tiếp thu ngôn ngữ.'},
-
 {w:'irrespective of',d:'without considering a particular factor or condition',p:'/ˌɪrɪˈspektɪv əv/',pos:'prep',vi:'bất kể, không phân biệt',e:'🔄',c:[['irrespective of age','bất kể tuổi tác'],['irrespective of background','bất kể xuất thân'],['irrespective of outcome','bất kể kết quả']],r:[['regardless of','bất kể'],['despite','mặc dù'],['regardless','không quan tâm đến']],x:'The policy applies to everyone irrespective of income.',xv:'Chính sách áp dụng cho tất cả mọi người bất kể thu nhập.'},
-
 {w:'assimilate',d:'to absorb and understand information or ideas',p:'/əˈsɪməleɪt/',pos:'v',vi:'tiếp thu, đồng hóa',e:'📚',c:[['assimilate information','tiếp thu thông tin'],['assimilate knowledge','hấp thụ kiến thức'],['quickly assimilate','tiếp thu nhanh chóng']],r:[['absorb','tiếp thu'],['learn','học hỏi'],['internalize','thấm nhuần']],x:'Students need time to assimilate new concepts.',xv:'Sinh viên cần thời gian để tiếp thu những khái niệm mới.'},
-
 {w:'consolidate',d:'to strengthen or make something more secure',p:'/kənˈsɒlɪdeɪt/',pos:'v',vi:'củng cố, làm vững chắc',e:'🧱',c:[['consolidate knowledge','củng cố kiến thức'],['consolidate gains','củng cố thành quả'],['consolidate learning','củng cố việc học']],r:[['strengthen','tăng cường'],['reinforce','củng cố'],['stabilize','ổn định']],x:'Practice helps consolidate what you have learned.',xv:'Luyện tập giúp củng cố những gì bạn đã học.'},
-
 {w:'riposte',d:'a quick and clever reply to criticism or an insult',p:'/rɪˈpoʊst/',pos:'n',vi:'lời đáp trả sắc bén',e:'🗯️',c:[['sharp riposte','màn đáp trả sắc bén'],['witty riposte','lời đáp thông minh'],['deliver a riposte','đưa ra lời đáp trả']],r:[['retort','lời bật lại'],['comeback','câu đáp trả'],['rebuttal','sự phản bác']],x:'The politician responded with a clever riposte.',xv:'Chính trị gia đã đáp lại bằng một lời phản công thông minh.'},
-
 {w:'acclaim',d:'strong praise or public approval',p:'/əˈkleɪm/',pos:'n',vi:'sự hoan nghênh, lời ca ngợi công khai',e:'👏',c:[['critical acclaim','được giới phê bình ca ngợi'],['receive acclaim','nhận được sự tán dương'],['international acclaim','sự công nhận quốc tế']],r:[['praise','lời khen'],['recognition','sự công nhận'],['approval','sự tán thành']],x:'The film received widespread critical acclaim.',xv:'Bộ phim nhận được sự hoan nghênh rộng rãi từ giới phê bình.'},
-
 {w:'stern',d:'serious, strict, and unwilling to be lenient',p:'/stɜːrn/',pos:'adj',vi:'nghiêm khắc, cứng rắn',e:'⚖️',c:[['stern warning','lời cảnh báo nghiêm khắc'],['stern look','ánh nhìn nghiêm nghị'],['stern measures','biện pháp cứng rắn']],r:[['strict','nghiêm khắc'],['firm','kiên quyết'],['severe','nghiêm nghị']],x:'The teacher gave the class a stern warning.',xv:'Giáo viên đưa ra lời cảnh báo nghiêm khắc cho cả lớp.'},
-
 {w:'taskmaster',d:'a person who demands a lot of work and discipline from others',p:'/ˈtæskˌmæstər/',pos:'n',vi:'người giao việc nghiêm khắc',e:'📋',c:[['strict taskmaster','người quản lý rất nghiêm khắc'],['demanding taskmaster','người giao việc khó tính'],['known as a taskmaster','được biết đến là người nghiêm khắc']],r:[['supervisor','người giám sát'],['manager','người quản lý'],['authority figure','người có quyền hạn']],x:'His coach was a demanding taskmaster.',xv:'Huấn luyện viên của anh ấy là một người cực kỳ nghiêm khắc.'},
 /*từ mới*/
-
 {w:'dissection',d:'the detailed analysis or examination of something by breaking it into parts',p:'/daɪˈsekʃn/',pos:'n',vi:'sự mổ xẻ, phân tích chi tiết',e:'🔬',c:[['careful dissection','sự phân tích kỹ lưỡng'],['dissection of an argument','mổ xẻ một lập luận'],['detailed dissection','phân tích chi tiết']],r:[['analysis','phân tích'],['examination','xem xét'],['breakdown','sự phân tách']],x:'The article offered a detailed dissection of the issue.',xv:'Bài viết đưa ra một sự phân tích rất chi tiết về vấn đề đó.'},
-
 {w:'antiquity',d:'ancient times or the distant past',p:'/ænˈtɪkwəti/',pos:'n',vi:'thời cổ đại, thời xưa',e:'🏛️',c:[['in antiquity','vào thời cổ đại'],['classical antiquity','thời cổ điển cổ đại'],['from antiquity','từ thời cổ đại']],r:[['ancient times','thời cổ đại'],['history','lịch sử'],['civilization','nền văn minh']],x:'Many myths originated in antiquity.',xv:'Nhiều câu chuyện thần thoại bắt nguồn từ thời cổ đại.'},
-
 {w:'predisposition',d:'a natural tendency or inclination toward something',p:'/ˌpriːdɪspəˈzɪʃn/',pos:'n',vi:'khuynh hướng, bẩm tính',e:'🧬',c:[['genetic predisposition','khuynh hướng di truyền'],['predisposition to disease','xu hướng mắc bệnh'],['show a predisposition','thể hiện thiên hướng']],r:[['propensity','xu hướng'],['inclination','khuynh hướng'],['tendency','xu hướng']],x:'Some people have a genetic predisposition to certain illnesses.',xv:'Một số người có khuynh hướng di truyền đối với một số bệnh nhất định.'},
-
 {w:'cling (to)',d:'to continue believing in or holding onto something strongly',p:'/klɪŋ/',pos:'v',vi:'bám chặt vào, giữ khư khư',e:'🤲',c:[['cling to hope','bám víu vào hy vọng'],['cling to beliefs','bám vào niềm tin'],['cling to the past','bám vào quá khứ']],r:[['hold onto','giữ chặt'],['retain','giữ lại'],['adhere to','bám theo']],x:'Many people cling to familiar routines during difficult times.',xv:'Nhiều người bám vào những thói quen quen thuộc trong thời điểm khó khăn.'},
-
 {w:'mould',d:'to shape or influence the development of something or someone',p:'/moʊld/',pos:'v',vi:'nhào nặn, uốn nắn, hình thành',e:'🧱',c:[['mould character','uốn nắn tính cách'],['mould young minds','định hình tư duy trẻ'],['mould into','nhào nặn thành']],r:[['shape','định hình'],['form','hình thành'],['influence','ảnh hưởng']],x:'Teachers help mould the future generations.',xv:'Giáo viên góp phần định hình các thế hệ tương lai.'},
-
 /*từ mới*/
-    
 {w:'epistemology',d:'the branch of philosophy concerned with the nature, origin, and limits of knowledge',p:'/ɪˌpɪstəˈmɒlədʒi/',pos:'n',vi:'nhận thức luận',e:'🧠',c:[['study epistemology','nghiên cứu nhận thức luận'],['epistemological question','câu hỏi nhận thức luận'],['epistemology of science','nhận thức luận khoa học']],r:[['philosophy','triết học'],['knowledge','tri thức'],['reasoning','lập luận']],x:'Epistemology explores how we know what we know.',xv:'Nhận thức luận nghiên cứu cách con người biết được những điều mình biết.'},
-
 {w:'analytic rigour',d:'the quality of being extremely thorough and precise in analysis',p:'/ˌænəˈlɪtɪk ˈrɪɡər/',pos:'n',vi:'sự chặt chẽ, khắt khe trong phân tích',e:'🔍',c:[['demonstrate analytic rigour','thể hiện sự phân tích chặt chẽ'],['lack analytic rigour','thiếu sự chặt chẽ trong phân tích'],['academic rigour','tính học thuật nghiêm ngặt']],r:[['precision','độ chính xác'],['thoroughness','sự kỹ lưỡng'],['critical thinking','tư duy phản biện']],x:'The research was praised for its analytic rigour.',xv:'Nghiên cứu được khen ngợi nhờ tính chặt chẽ trong phân tích.'},
-
 {w:'succinctly',d:'in a brief and clearly expressed manner',p:'/səkˈsɪŋktli/',pos:'adv',vi:'một cách ngắn gọn, súc tích',e:'✍️',c:[['express succinctly','diễn đạt súc tích'],['state succinctly','trình bày ngắn gọn'],['summarize succinctly','tóm tắt súc tích']],r:[['briefly','ngắn gọn'],['concisely','súc tích'],['clearly','rõ ràng']],x:'She explained the concept succinctly and effectively.',xv:'Cô ấy giải thích khái niệm một cách ngắn gọn và hiệu quả.'},
-
 {w:'poring over',d:'studying or examining something very carefully for a long time',p:'/ˈpɔːrɪŋ ˈoʊvər/',pos:'phrasal verb',vi:'nghiên cứu kỹ lưỡng, nghiền ngẫm',e:'📖',c:[['pore over documents','nghiên cứu tài liệu'],['pore over data','xem xét dữ liệu kỹ lưỡng'],['pore over reports','đọc kỹ báo cáo']],r:[['analyze','phân tích'],['examine','xem xét'],['scrutinize','nghiên cứu kỹ']],x:'The team spent hours poring over the results.',xv:'Nhóm đã dành hàng giờ nghiên cứu kỹ lưỡng các kết quả.'},
-
 {w:'utterance',d:'a spoken word, statement, or phrase',p:'/ˈʌtərəns/',pos:'n',vi:'lời nói, phát ngôn',e:'🗣️',c:[['brief utterance','phát ngôn ngắn'],['verbal utterance','lời phát biểu'],['an utterance of surprise','lời thốt lên ngạc nhiên']],r:[['remark','nhận xét'],['statement','phát biểu'],['speech','lời nói']],x:'His final utterance became widely quoted.',xv:'Câu nói cuối cùng của ông được trích dẫn rộng rãi.'},
-
 {w:'revere',d:'to deeply respect and admire someone or something',p:'/rɪˈvɪr/',pos:'v',vi:'tôn kính, kính trọng sâu sắc',e:'🙏',c:[['revere a leader','kính trọng một nhà lãnh đạo'],['deeply revere','vô cùng kính trọng'],['widely revered','được kính trọng rộng rãi']],r:[['admire','ngưỡng mộ'],['respect','tôn trọng'],['venerate','sùng kính']],x:'The scientist is revered for revolutionary discoveries.',xv:'Nhà khoa học được kính trọng vì những khám phá mang tính cách mạng.'},
-
 {w:'scrupulously',d:'in a way that shows great care, attention, and honesty',p:'/ˈskruːpjələsli/',pos:'adv',vi:'một cách tỉ mỉ, cực kỳ cẩn thận',e:'🔬',c:[['scrupulously honest','cực kỳ trung thực'],['scrupulously follow rules','tuân thủ quy tắc nghiêm ngặt'],['scrupulously detailed','cực kỳ chi tiết']],r:[['carefully','cẩn thận'],['meticulously','tỉ mỉ'],['conscientiously','có trách nhiệm']],x:'The data were scrupulously checked before publication.',xv:'Dữ liệu được kiểm tra cực kỳ cẩn thận trước khi công bố.'},
-
 {w:'ingenuity',d:'the ability to invent clever and original solutions',p:'/ˌɪndʒəˈnuːəti/',pos:'n',vi:'sự khéo léo, tính sáng tạo thông minh',e:'💡',c:[['human ingenuity','sự khéo léo của con người'],['remarkable ingenuity','sự sáng tạo đáng kinh ngạc'],['show ingenuity','thể hiện sự sáng tạo']],r:[['creativity','sự sáng tạo'],['innovation','sự đổi mới'],['resourcefulness','sự tháo vát']],x:'The solution demonstrated remarkable ingenuity.',xv:'Giải pháp đó thể hiện sự sáng tạo đáng kinh ngạc.'},
-
 {w:'elucidate',d:'to make something clear by explaining it in detail',p:'/ɪˈluːsɪdeɪt/',pos:'v',vi:'làm sáng tỏ, giải thích rõ',e:'💡',c:[['elucidate a concept','làm rõ một khái niệm'],['elucidate findings','giải thích kết quả'],['help elucidate','giúp làm sáng tỏ']],r:[['clarify','làm rõ'],['explain','giải thích'],['illuminate','làm sáng tỏ']],x:'The professor elucidated the theory with examples.',xv:'Giáo sư làm sáng tỏ lý thuyết bằng những ví dụ cụ thể.'},
-
 {w:'intrinsic',d:'belonging naturally; existing as an essential part of something',p:'/ɪnˈtrɪnzɪk/',pos:'adj',vi:'mang tính bản chất, nội tại',e:'⚙️',c:[['intrinsic value','giá trị nội tại'],['intrinsic motivation','động lực nội tại'],['intrinsic quality','đặc tính vốn có']],r:[['inherent','vốn có'],['fundamental','cơ bản'],['essential','thiết yếu']],x:'Curiosity is an intrinsic part of scientific inquiry.',xv:'Sự tò mò là một phần bản chất của quá trình nghiên cứu khoa học.'},
-
 /*từ mới*/
-
 {w:'developmental psychologist',d:'a psychologist who studies how people grow and change throughout life',p:'/dɪˌveləpˈmentl saɪˈkɒlədʒɪst/',pos:'n',vi:'nhà tâm lý học phát triển',e:'🧠',c:[['developmental psychologist study','nghiên cứu của nhà tâm lý học phát triển'],['leading developmental psychologist','nhà tâm lý học phát triển hàng đầu'],['child developmental psychologist','nhà tâm lý học phát triển trẻ em']],r:[['psychologist','nhà tâm lý học'],['researcher','nhà nghiên cứu'],['cognitive scientist','nhà khoa học nhận thức']],x:'The developmental psychologist examined language acquisition in children.',xv:'Nhà tâm lý học phát triển nghiên cứu quá trình tiếp thu ngôn ngữ ở trẻ em.'},
-
 {w:'habituated',d:'having become accustomed to something through repeated exposure',p:'/həˈbɪtʃueɪtɪd/',pos:'adj',vi:'quen thuộc, nhờn với kích thích',e:'🔄',c:[['be habituated to','quen với'],['become habituated','trở nên quen thuộc'],['habituated response','phản ứng quen thuộc']],r:[['accustomed','quen thuộc'],['desensitized','chai lì'],['adapted','thích nghi']],x:'Participants became habituated to the repeated sound.',xv:'Những người tham gia đã trở nên quen thuộc với âm thanh lặp đi lặp lại.'},
-
 {w:'object permanence',d:'the understanding that objects continue to exist even when not visible',p:'/ˈɒbdʒɪkt ˈpɜːmənəns/',pos:'n',vi:'sự tồn tại vĩnh cửu của vật thể',e:'🧸',c:[['develop object permanence','phát triển nhận thức về sự tồn tại của vật thể'],['object permanence task','bài kiểm tra object permanence'],['lack object permanence','chưa có nhận thức này']],r:[['cognitive development','phát triển nhận thức'],['infancy','thời thơ ấu'],['perception','nhận thức']],x:'Object permanence is an important milestone in child development.',xv:'Nhận thức về sự tồn tại của vật thể là một cột mốc quan trọng trong sự phát triển của trẻ.'},
-
 {w:'constructivist',d:'relating to the theory that knowledge is built through experience and interaction',p:'/kənˈstrʌktɪvɪst/',pos:'adj/n',vi:'thuộc thuyết kiến tạo',e:'🧩',c:[['constructivist approach','cách tiếp cận kiến tạo'],['constructivist theory','lý thuyết kiến tạo'],['constructivist learning','học tập theo kiến tạo']],r:[['educational theory','lý thuyết giáo dục'],['learning theory','lý thuyết học tập'],['constructivism','thuyết kiến tạo']],x:'The teacher adopted a constructivist approach to learning.',xv:'Giáo viên áp dụng cách tiếp cận kiến tạo trong giảng dạy.'},
-
 {w:'nativist',d:'relating to the theory that some abilities or knowledge are innate',p:'/ˈneɪtɪvɪst/',pos:'adj/n',vi:'thuộc thuyết bẩm sinh',e:'🧬',c:[['nativist theory','thuyết bẩm sinh'],['nativist perspective','quan điểm bẩm sinh'],['nativist argument','lập luận bẩm sinh']],r:[['innate','bẩm sinh'],['nature','bản chất sinh học'],['cognitive development','phát triển nhận thức']],x:'Nativist theories suggest that language ability is partly inborn.',xv:'Các lý thuyết bẩm sinh cho rằng khả năng ngôn ngữ có phần là do thiên bẩm.'},
-
 {w:'solace',d:'comfort or consolation in a time of distress',p:'/ˈsɒləs/',pos:'n',vi:'sự an ủi, niềm khuây khỏa',e:'🤗',c:[['find solace in','tìm thấy sự an ủi nơi'],['source of solace','nguồn an ủi'],['take solace in','tìm niềm khuây khỏa từ']],r:[['comfort','sự an ủi'],['consolation','sự khuây khỏa'],['relief','sự nhẹ nhõm']],x:'She found solace in music during difficult times.',xv:'Cô ấy tìm thấy sự an ủi trong âm nhạc vào những lúc khó khăn.'},
-
 {w:'chortling',d:'laughing quietly in a pleased or amused way',p:'/ˈtʃɔːrtlɪŋ/',pos:'n/v',vi:'cười khúc khích, cười nắc nẻ thích thú',e:'😆',c:[['burst into chortling','bật cười thích thú'],['soft chortling','tiếng cười khúc khích'],['chortling with delight','cười khoái chí']],r:[['chuckling','cười khúc khích'],['giggling','cười rúc rích'],['laughing','cười']],x:'The audience responded with quiet chortling.',xv:'Khán giả đáp lại bằng những tiếng cười thích thú.'},
-
 {w:'rudimentary',d:'basic and not highly developed',p:'/ˌruːdɪˈmentri/',pos:'adj',vi:'sơ đẳng, thô sơ',e:'🪨',c:[['rudimentary knowledge','kiến thức sơ đẳng'],['rudimentary system','hệ thống thô sơ'],['rudimentary understanding','sự hiểu biết cơ bản']],r:[['basic','cơ bản'],['elementary','sơ cấp'],['primitive','nguyên thủy']],x:'Early computers had only rudimentary capabilities.',xv:'Những chiếc máy tính đời đầu chỉ có các khả năng rất sơ đẳng.'},
-
 {w:'replicable',d:'able to be repeated and produce similar results',p:'/rɪˈplɪkəbl/',pos:'adj',vi:'có thể lặp lại, có thể tái tạo',e:'🔁',c:[['replicable results','kết quả có thể lặp lại'],['replicable experiment','thí nghiệm có thể tái hiện'],['scientifically replicable','có thể tái lập về mặt khoa học']],r:[['repeatable','có thể lặp lại'],['reproducible','có thể tái tạo'],['consistent','nhất quán']],x:'The findings must be replicable to be scientifically reliable.',xv:'Kết quả phải có thể lặp lại được để được xem là đáng tin cậy về mặt khoa học.'},
-
 {w:'precocious',d:'showing unusually advanced abilities at a young age',p:'/prɪˈkoʊʃəs/',pos:'adj',vi:'sớm phát triển, già dặn trước tuổi',e:'🌟',c:[['precocious child','đứa trẻ phát triển sớm'],['precocious talent','tài năng sớm nở'],['intellectually precocious','phát triển trí tuệ sớm']],r:[['gifted','có năng khiếu'],['advanced','phát triển vượt trội'],['mature','trưởng thành sớm']],x:'She was a precocious reader before starting school.',xv:'Cô bé đã biết đọc rất sớm trước khi đi học.'},
-
 {w:'arousal',d:'a state of alertness, activation, or heightened attention',p:'/əˈraʊzl/',pos:'n',vi:'trạng thái kích thích, khơi dậy chú ý',e:'⚡',c:[['emotional arousal','sự kích thích cảm xúc'],['state of arousal','trạng thái hưng phấn'],['high arousal','mức kích thích cao']],r:[['stimulation','sự kích thích'],['activation','sự kích hoạt'],['alertness','sự tỉnh táo']],x:'The sudden noise caused a state of arousal in participants.',xv:'Âm thanh bất ngờ gây ra trạng thái kích thích ở những người tham gia.'},
-
 {w:'contiguity',d:'the state of being close together in space or time',p:'/ˌkɒntɪˈɡjuːəti/',pos:'n',vi:'tính liên tục, sự cận kề',e:'🔗',c:[['spatial contiguity','sự liền kề trong không gian'],['temporal contiguity','sự liền kề về thời gian'],['principle of contiguity','nguyên lý liền kề']],r:[['proximity','sự gần gũi'],['closeness','sự cận kề'],['adjacency','sự liền kề']],x:'Learning is often influenced by temporal contiguity.',xv:'Việc học tập thường chịu ảnh hưởng bởi tính liên tục về thời gian.'},
-
 {w:'laborious',d:'requiring a lot of effort, time, and hard work',p:'/ləˈbɔːriəs/',pos:'adj',vi:'gian khổ, tốn nhiều công sức',e:'⛏️',c:[['laborious process','quá trình gian nan'],['laborious task','nhiệm vụ tốn công sức'],['laborious work','công việc vất vả']],r:[['arduous','gian khổ'],['strenuous','nặng nhọc'],['demanding','đòi hỏi nhiều nỗ lực']],x:'Writing the report was a laborious process.',xv:'Việc viết báo cáo là một quá trình rất vất vả.'},
-
 {w:'furrow',d:'a deep line or wrinkle, especially on the forehead',p:'/ˈfɜːroʊ/',pos:'n',vi:'nếp nhăn, vết hằn',e:'😐',c:[['furrowed brow','trán nhăn lại'],['deep furrow','nếp nhăn sâu'],['furrow in the forehead','vết hằn trên trán']],r:[['wrinkle','nếp nhăn'],['crease','vết gấp'],['line','đường hằn']],x:'A deep furrow appeared on his forehead while thinking.',xv:'Một nếp nhăn sâu xuất hiện trên trán khi anh ấy suy nghĩ.'},
-
 {w:'crumple',d:'to crush or wrinkle something into folds',p:'/ˈkrʌmpl/',pos:'v',vi:'làm nhàu nát, làm nhăn nhúm',e:'📄',c:[['crumple a piece of paper','vò nát tờ giấy'],['crumple into a ball','vo thành cục'],['badly crumpled','nhàu nát nghiêm trọng']],r:[['wrinkle','làm nhăn'],['crush','nghiền, ép'],['crease','làm gấp nếp']],x:'He crumpled the note and threw it away.',xv:'Anh ấy vò nát mảnh giấy ghi chú rồi ném đi.'},
-
 /*từ mới*/
 {w:'almighty',d:'extremely powerful, immense, or overwhelming in strength or intensity',p:'/ɔːlˈmaɪti/',pos:'adj',vi:'cực kỳ lớn, dữ dội',e:'💥',c:[['almighty crash','tiếng va chạm cực lớn'],['almighty roar','tiếng gầm dữ dội'],['almighty effort','nỗ lực rất lớn']],r:[['immense','khổng lồ'],['massive','to lớn'],['tremendous','to lớn']],x:'An almighty crash echoed through the building.',xv:'Một tiếng va chạm cực lớn vang vọng khắp tòa nhà.'},
-
 {w:'preloaded',d:'already installed or built into something before use',p:'/ˌpriːˈloʊdɪd/',pos:'adj',vi:'bẩm sinh, có sẵn từ lúc lọt lòng',e:'🧬',c:[['preloaded ability','khả năng có sẵn'],['preloaded knowledge','kiến thức có sẵn'],['preloaded instinct','bản năng có sẵn']],r:[['innate','bẩm sinh'],['built-in','có sẵn'],['hardwired','ăn sâu, cố định']],x:'Some researchers argue that language learning is partly preloaded.',xv:'Một số nhà nghiên cứu cho rằng khả năng học ngôn ngữ có phần là bẩm sinh.'},
-
 {w:'buffer',d:'a temporary storage area or protective cushion that absorbs impact',p:'/ˈbʌfər/',pos:'n',vi:'vùng lưu trữ tạm thời của não bộ',e:'🧠',c:[['memory buffer','bộ nhớ đệm'],['mental buffer','vùng lưu trữ tạm thời của não'],['buffer capacity','dung lượng bộ đệm']],r:[['working memory','trí nhớ làm việc'],['storage','lưu trữ'],['processing','xử lý']],x:'Information remains in a short-term buffer before further processing.',xv:'Thông tin được giữ trong vùng lưu trữ tạm thời trước khi được xử lý thêm.'},
 /*từ mới*/
     {w:'surveying',d:'the measuring and mapping of land, its shape and boundaries',p:'/səˈveɪɪŋ/',pos:'n',vi:'việc đo đạc, khảo sát địa hình/bản đồ',e:'📐',c:[['land surveying','đo đạc đất đai'],['surveying equipment','thiết bị đo đạc'],['a surveying team','đội khảo sát']],r:[['mapping','vẽ bản đồ'],['terrain','địa hình'],['expedition','chuyến thám hiểm']],x:'He trained in surveying before joining the expedition.',xv:'Anh ấy được đào tạo về đo đạc trước khi tham gia chuyến thám hiểm.'},
-
 /*từ mới*/
    {w:'memoirs',d:'a written account of your own life and experiences',p:'/ˈmɛmwɑːz/',pos:'n',vi:'hồi ký (syn: autobiography, reminiscences)',e:'📖',c:[['write his memoirs','viết hồi ký'],['publish memoirs','xuất bản hồi ký'],['political memoirs','hồi ký chính trị']],r:[['autobiography','tự truyện'],['reminiscences','hồi tưởng'],['biography','tiểu sử']],x:'The explorer published his memoirs in later life.',xv:'Nhà thám hiểm xuất bản hồi ký khi về già.'},
 {w:'crevasse',d:'a deep crack in a glacier or ice sheet',p:'/krɪˈvæs/',pos:'n',vi:'vết nứt sâu (trên sông băng, tảng băng)',e:'🧊',c:[['fall into a crevasse','rơi xuống vết nứt băng'],['a deep crevasse','vết nứt sâu'],['cross a crevasse','vượt qua vết nứt băng']],r:[['glacier','sông băng'],['ice sheet','tảng băng'],['fissure','khe nứt']],x:'One of the climbers slipped into a crevasse.',xv:'Một trong những người leo núi trượt chân rơi vào vết nứt băng.'},
@@ -773,7 +532,6 @@ const T=[
 {w:'chain',d:'a group of shops or businesses owned by the same company',p:'/tʃeɪn/',pos:'n',vi:'chuỗi cửa hàng, hệ thống kinh doanh (food chain: chuỗi cửa hàng thực phẩm); nghĩa cũ: sợi xích, dây chuyền (syn: network, franchise)',e:'⛓️',c:[['a supermarket chain','chuỗi siêu thị'],['a hotel chain','chuỗi khách sạn'],['a food chain','chuỗi cửa hàng thực phẩm']],r:[['network','mạng lưới'],['franchise','nhượng quyền'],['brand','thương hiệu']],x:'The food chain opened fifty new stores.',xv:'Chuỗi cửa hàng thực phẩm đã mở thêm năm mươi cửa hàng mới.'},
 {w:'pattern',d:'a structure of data or marks that can be recognised by a machine',p:'/ˈpætən/',pos:'n',vi:'mô hình, cấu trúc mã hóa dữ liệu (identifying patterns: các cấu trúc nhận diện); nghĩa cũ: hoa văn, họa tiết (syn: configuration, design)',e:'🔳',c:[['identify patterns','nhận diện các cấu trúc'],['a repeating pattern','mẫu lặp lại'],['pattern recognition','nhận dạng mẫu']],r:[['configuration','cấu hình'],['design','thiết kế'],['structure','cấu trúc']],x:'The scanner is good at identifying patterns.',xv:'Máy quét rất giỏi nhận diện các cấu trúc mã.'},
 /*từ mới*/
-
     {w:'medium',d:'a means or channel through which something is expressed',p:'/ˈmiːdiəm/',pos:'n',vi:'phương thức, vật trung gian biểu đạt (through the medium of...); nghĩa cũ: trung bình, truyền thông (syn: means, vehicle, channel)',e:'📡',c:[['through the medium of','thông qua phương tiện'],['a medium of expression','phương tiện biểu đạt'],['artistic medium','chất liệu nghệ thuật']],r:[['means','phương tiện'],['channel','kênh'],['vehicle','phương tiện truyền tải']],x:'Information is passed on through the medium of print.',xv:'Thông tin được truyền đi qua phương tiện in ấn.'},
 {w:'angle',d:'the direction or position from which something is scanned or viewed',p:'/ˈæŋɡl/',pos:'n',vi:'góc độ quét, hướng tiếp cận (readable from almost any angle); nghĩa cũ: góc trong hình học',e:'📐',c:[['from any angle','từ mọi góc độ'],['a sharp angle','góc nhọn'],['a different angle','góc nhìn khác']],r:[['direction','hướng'],['perspective','góc nhìn'],['approach','cách tiếp cận']],x:'The code is readable from almost any angle.',xv:'Mã này đọc được từ gần như mọi góc độ.'},
 {w:'vest',d:'a numbered top worn by a marathon runner',p:'/vɛst/',pos:'n',vi:'áo số thi đấu của vận động viên chạy marathon (bar codes on their vests); nghĩa cũ: áo may ô, áo ghi-lê (syn: jersey, singlet)',e:'🏃',c:[['a running vest','áo số chạy'],['a bullet-proof vest','áo chống đạn'],['bar codes on vests','mã vạch trên áo số']],r:[['jersey','áo thi đấu'],['singlet','áo ba lỗ'],['marathon','chạy marathon']],x:'Runners wear bar codes on their vests.',xv:'Các vận động viên chạy mang mã vạch trên áo số.'},
@@ -950,14 +708,6 @@ const T=[
 {w:'dust',d:'to cover a surface lightly with a thin layer of powder',p:'/dʌst/',pos:'v',vi:'rắc / phủ một lớp bột mỏng lên bề mặt chống dính (dust the gum base pellets); nghĩa cũ: bụi bẩn (C1; syn: sprinkle, powder, coat)',e:'🌫️',c:[['dust with flour','rắc bột'],['dust the pellets','phủ bột lên viên'],['dust lightly','rắc nhẹ']],r:[['sprinkle','rắc'],['powder','phủ bột'],['coat','phủ']],x:'Talc is used to dust the gum base pellets.',xv:'Talc được dùng để phủ lớp bột lên các viên nền kẹo cao su.'},
 {w:'platey',d:'having a flat, thin, plate-like structure (a crystal property of minerals)',p:'/ˈpleɪti/',pos:'adj',vi:'dạng phiến mỏng, cấu trúc dẹt, đặc tính tinh thể của khoáng chất (flat, platey structure); nghĩa cũ: cái đĩa ăn (C2)',e:'🪨',c:[['a platey structure','cấu trúc dạng phiến'],['platey particles','hạt dạng phiến'],['flat and platey','dẹt và dạng phiến']],r:[['flat','phẳng'],['flaky','dạng vảy'],['crystal','tinh thể']],x:'Talc has a flat, platey structure.',xv:'Talc có cấu trúc dẹt dạng phiến mỏng.'}
   ]},
-
-
-
-
-
-
-
-
 {name:'Nha khoa',icon:'🦷',words:[
 {w:'cavity',d:'a hole in a tooth caused by decay',p:'/ˈkævəti/',pos:'n',vi:'sâu răng',e:'🦷',c:[['fill a cavity','trám răng sâu'],['get a cavity','bị sâu răng'],['prevent cavities','phòng ngừa sâu răng']],r:[['decay','sự mục, sâu'],['toothache','đau răng'],['filling','miếng trám']],x:'The dentist found a small cavity in my molar.',xv:'Nha sĩ tìm thấy một lỗ sâu nhỏ ở răng hàm của tôi.'},
 {w:'braces',d:'wires and brackets fixed to the teeth to straighten them',p:'/ˈbreɪsɪz/',pos:'n',vi:'niềng răng',e:'😁',c:[['wear braces','đeo niềng'],['get braces off','tháo niềng'],['metal braces','niềng mắc cài kim loại']],r:[['retainer','hàm duy trì'],['aligner','khay niềng trong suốt'],['orthodontist','bác sĩ chỉnh nha']],x:'She has worn braces for two years.',xv:'Cô ấy đeo niềng răng được hai năm rồi.'},
@@ -966,258 +716,129 @@ const T=[
 /* ✏️ THÊM TỪ MỚI VÀO CHỦ ĐỀ "NHA KHOA": thêm dấu phẩy sau dấu } ở dòng trên, rồi dán từ mới vào đây */
 ]},
 {name:'Ôn thi',icon:'📚',words:[
-
 {w:'study',d:'to spend time learning about a subject',p:'/ˈstʌdi/',pos:'v',vi:'học',e:'📚',c:[['study for an exam','học để thi'],['study hard','học chăm chỉ'],['study regularly','học đều đặn']],r:[['learn','học'],['revise','ôn tập'],['practice','luyện tập']],x:'I studied for three hours but still felt unprepared.',xv:'Tôi học ba tiếng rồi mà vẫn cảm thấy chưa sẵn sàng.'},
-
 {w:'review',d:'to look again at something you have learned',p:'/rɪˈvjuː/',pos:'v',vi:'ôn lại',e:'🔄',c:[['review notes','xem lại ghi chú'],['review lessons','ôn lại bài học'],['review key concepts','ôn lại các khái niệm chính']],r:[['revise','ôn tập'],['revisit','xem lại'],['study','học']],x:'I spent the evening reviewing my notes from class.',xv:'Tôi dành cả buổi tối để xem lại ghi chú trên lớp.'},
-
 {w:'revision',d:'the process of studying before an exam',p:'/rɪˈvɪʒn/',pos:'n',vi:'việc ôn thi',e:'📝',c:[['do revision','ôn tập'],['revision schedule','lịch ôn thi'],['revision session','buổi ôn tập']],r:[['review','ôn lại'],['preparation','chuẩn bị'],['study','học tập']],x:'My revision plan completely fell apart this week.',xv:'Kế hoạch ôn thi của tôi hoàn toàn đổ vỡ trong tuần này.'},
-
 {w:'memorize',d:'to learn something so that you remember it exactly',p:'/ˈmeməraɪz/',pos:'v',vi:'ghi nhớ',e:'🧠',c:[['memorize vocabulary','học thuộc từ vựng'],['memorize formulas','ghi nhớ công thức'],['memorize information','ghi nhớ thông tin']],r:[['remember','nhớ'],['retain','ghi nhớ'],['learn','học']],x:'I can memorize formulas, but I struggle to apply them.',xv:'Tôi có thể ghi nhớ công thức nhưng lại khó áp dụng chúng.'},
-
 {w:'take notes',d:'to write down important information',p:'/teɪk noʊts/',pos:'v',vi:'ghi chép',e:'✍️',c:[['take notes in class','ghi chép trên lớp'],['detailed notes','ghi chú chi tiết'],['organized notes','ghi chú có hệ thống']],r:[['write down','ghi lại'],['record','ghi nhận'],['summarize','tóm tắt']],x:'Taking notes helps me stay focused during lessons.',xv:'Việc ghi chép giúp tôi tập trung hơn trong giờ học.'},
-
 {w:'practice',d:'to do something repeatedly to improve your skill',p:'/ˈpræktɪs/',pos:'v',vi:'luyện tập',e:'🎯',c:[['practice daily','luyện tập mỗi ngày'],['practice questions','luyện đề'],['practice regularly','luyện tập thường xuyên']],r:[['train','rèn luyện'],['exercise','thực hành'],['prepare','chuẩn bị']],x:'The more practice papers I do, the more confident I feel.',xv:'Tôi càng làm nhiều đề luyện thì càng tự tin hơn.'},
-
 {w:'mock exam',d:'a practice examination before a real test',p:'/mɒk ɪɡˈzæm/',pos:'n',vi:'thi thử',e:'🧪',c:[['take a mock exam','tham gia thi thử'],['mock exam results','kết quả thi thử'],['online mock exam','thi thử trực tuyến']],r:[['practice test','bài thi thử'],['assessment','đánh giá'],['exam','kỳ thi']],x:'My mock exam score was lower than expected.',xv:'Điểm thi thử của tôi thấp hơn mong đợi.'},
-
 {w:'score',d:'the number of points achieved in a test',p:'/skɔːr/',pos:'n',vi:'điểm số',e:'📈',c:[['achieve a score','đạt điểm'],['high score','điểm cao'],['improve your score','cải thiện điểm số']],r:[['grade','điểm'],['result','kết quả'],['mark','điểm số']],x:'I need at least a 7.0 score to apply for that program.',xv:'Tôi cần ít nhất 7.0 để đăng ký chương trình đó.'},
-
 {w:'cram',d:'to study intensively in a short period',p:'/kræm/',pos:'v',vi:'học nhồi nhét',e:'⏰',c:[['cram for an exam','học nhồi nhét để thi'],['cram overnight','học cấp tốc qua đêm'],['cram everything','nhồi toàn bộ kiến thức']],r:[['memorize','học thuộc'],['study','học'],['revise','ôn tập']],x:'I had to cram an entire semester of content in three days.',xv:'Tôi phải học nhồi cả học kỳ chỉ trong ba ngày.'},
-
 {w:'pull an all-nighter',d:'to stay awake all night studying or working',p:'/pʊl ən ɔːl ˈnaɪtər/',pos:'v',vi:'thức trắng đêm học bài',e:'🌙',c:[['pull an all-nighter before an exam','thức trắng đêm trước kỳ thi'],['avoid all-nighters','tránh thức trắng đêm'],['frequent all-nighters','thường xuyên thức khuya']],r:[['stay up late','thức khuya'],['cram','học nhồi'],['exhaustion','kiệt sức']],x:'I pulled an all-nighter before the chemistry exam.',xv:'Tôi đã thức trắng đêm trước kỳ thi hóa học.'},
-
 {w:'fall behind',d:'to fail to keep up with a schedule or group',p:'/fɔːl bɪˈhaɪnd/',pos:'v',vi:'tụt lại phía sau',e:'📉',c:[['fall behind in class','tụt lại trong lớp'],['fall behind schedule','chậm tiến độ'],['avoid falling behind','tránh tụt lại']],r:[['lag behind','tụt hậu'],['miss lessons','bỏ lỡ bài học'],['catch up','bắt kịp']],x:'I fell behind after missing a week of classes.',xv:'Tôi bị tụt lại sau khi nghỉ học một tuần.'},
-
 {w:'catch up',d:'to reach the same level as others after falling behind',p:'/kætʃ ʌp/',pos:'v',vi:'bắt kịp',e:'🏃',c:[['catch up on lessons','học bù bài'],['catch up with classmates','bắt kịp bạn bè'],['catch up quickly','bắt kịp nhanh chóng']],r:[['recover','phục hồi'],['improve','cải thiện'],['progress','tiến bộ']],x:'It took me two weeks to catch up with my classmates.',xv:'Tôi mất hai tuần để bắt kịp các bạn trong lớp.'},
-
 {w:'stay focused',d:'to keep your attention on a task',p:'/steɪ ˈfoʊkəst/',pos:'v',vi:'giữ tập trung',e:'🎯',c:[['stay focused on studying','tập trung học tập'],['stay focused despite distractions','giữ tập trung dù bị phân tâm'],['stay fully focused','tập trung hoàn toàn']],r:[['concentrate','tập trung'],['pay attention','chú ý'],['engage','tập trung tham gia']],x:'It is hard to stay focused with my phone beside me.',xv:'Thật khó để tập trung khi điện thoại ở ngay bên cạnh.'},
-
 {w:'distracted',d:'unable to concentrate because something takes your attention away',p:'/dɪˈstræktɪd/',pos:'adj',vi:'mất tập trung',e:'📱',c:[['feel distracted','cảm thấy mất tập trung'],['easily distracted','dễ bị phân tâm'],['get distracted by social media','bị mạng xã hội làm phân tâm']],r:[['unfocused','thiếu tập trung'],['absent-minded','lơ đãng'],['inattentive','không chú ý']],x:'I keep getting distracted by social media.',xv:'Tôi liên tục bị mạng xã hội làm phân tâm.'},
-
 {w:'deadline',d:'the latest time something must be completed',p:'/ˈdedlaɪn/',pos:'n',vi:'hạn chót',e:'⏳',c:[['meet a deadline','đúng hạn'],['miss a deadline','trễ hạn'],['tight deadline','hạn gấp']],r:[['due date','ngày đến hạn'],['schedule','lịch trình'],['urgency','sự gấp rút']],x:'The deadline is tomorrow and I have barely started.',xv:'Hạn nộp là ngày mai mà tôi gần như chưa bắt đầu.'},
-
 {w:'time management',d:'the ability to use your time effectively',p:'/taɪm ˈmænɪdʒmənt/',pos:'n',vi:'quản lý thời gian',e:'⌚',c:[['good time management','quản lý thời gian tốt'],['time management skills','kỹ năng quản lý thời gian'],['improve time management','cải thiện quản lý thời gian']],r:[['planning','lập kế hoạch'],['organization','sự tổ chức'],['schedule','lịch trình']],x:'Good time management is more important than studying longer.',xv:'Quản lý thời gian tốt còn quan trọng hơn học nhiều giờ.'},
-
 {w:'procrastinate',d:'to delay doing something important',p:'/prəˈkræstɪneɪt/',pos:'v',vi:'trì hoãn',e:'😅',c:[['procrastinate on studying','trì hoãn việc học'],['stop procrastinating','ngừng trì hoãn'],['habit of procrastination','thói quen trì hoãn']],r:[['delay','trì hoãn'],['postpone','hoãn lại'],['avoid','né tránh']],x:'I always procrastinate until the pressure becomes unbearable.',xv:'Tôi luôn trì hoãn cho đến khi áp lực trở nên quá sức chịu đựng.'},
-
 {w:'overwhelmed',d:'feeling unable to cope because there is too much to do',p:'/ˌoʊvərˈwelmd/',pos:'adj',vi:'quá tải',e:'🌊',c:[['feel overwhelmed','cảm thấy quá tải'],['overwhelmed by workload','quá tải vì khối lượng học tập'],['emotionally overwhelmed','quá tải cảm xúc']],r:[['stressed','căng thẳng'],['anxious','lo lắng'],['exhausted','kiệt sức']],x:'I felt overwhelmed by the amount of material I needed to review.',xv:'Tôi cảm thấy quá tải trước lượng kiến thức cần ôn.'},
-
 {w:'burnout',d:'extreme exhaustion caused by prolonged stress',p:'/ˈbɜːrnaʊt/',pos:'n',vi:'kiệt sức vì học tập',e:'🔥',c:[['academic burnout','kiệt sức học tập'],['suffer from burnout','bị kiệt sức'],['prevent burnout','tránh kiệt sức']],r:[['fatigue','mệt mỏi'],['stress','căng thẳng'],['exhaustion','kiệt quệ']],x:'After months of nonstop studying, I experienced burnout.',xv:'Sau nhiều tháng học liên tục, tôi rơi vào trạng thái kiệt sức.'},
-
 {w:'exam anxiety',d:'intense worry before or during an exam',p:'/ɪɡˈzæm æŋˈzaɪəti/',pos:'n',vi:'lo âu thi cử',e:'😰',c:[['suffer from exam anxiety','bị lo âu thi cử'],['reduce exam anxiety','giảm lo âu thi cử'],['severe exam anxiety','lo âu nghiêm trọng']],r:[['stress','căng thẳng'],['nervousness','hồi hộp'],['worry','lo lắng']],x:'I could not sleep last night because of my exam anxiety.',xv:'Tôi không thể ngủ tối qua vì lo âu thi cử.'},
-
 {w:'self-discipline',d:'the ability to control yourself and work consistently',p:'/ˌself ˈdɪsəplɪn/',pos:'n',vi:'tính kỷ luật',e:'📅',c:[['build self-discipline','rèn tính kỷ luật'],['strong self-discipline','kỷ luật cao'],['lack self-discipline','thiếu kỷ luật']],r:[['commitment','cam kết'],['focus','sự tập trung'],['consistency','sự đều đặn']],x:'Self-discipline helped me stick to my study plan.',xv:'Tính kỷ luật giúp tôi bám sát kế hoạch học tập.'},
-
 {w:'motivation',d:'the reason or desire to do something',p:'/ˌmoʊtɪˈveɪʃn/',pos:'n',vi:'động lực',e:'🚀',c:[['stay motivated','duy trì động lực'],['lose motivation','mất động lực'],['boost motivation','tăng động lực']],r:[['drive','động lực'],['ambition','tham vọng'],['determination','quyết tâm']],x:'I lost motivation after getting a disappointing score.',xv:'Tôi mất động lực sau khi nhận điểm số đáng thất vọng.'},
-
 {w:'consistency',d:'the quality of doing something regularly',p:'/kənˈsɪstənsi/',pos:'n',vi:'sự đều đặn',e:'📈',c:[['study with consistency','học đều đặn'],['maintain consistency','duy trì sự đều đặn'],['consistency matters','sự đều đặn rất quan trọng']],r:[['discipline','kỷ luật'],['routine','thói quen'],['commitment','cam kết']],x:'Consistency matters more than studying ten hours in one day.',xv:'Sự đều đặn quan trọng hơn việc học mười tiếng trong một ngày.'},
-
 {w:'productive',d:'achieving a lot of useful work',p:'/prəˈdʌktɪv/',pos:'adj',vi:'hiệu quả',e:'⚡',c:[['productive study session','buổi học hiệu quả'],['highly productive','rất hiệu quả'],['stay productive','duy trì hiệu quả']],r:[['efficient','hiệu suất cao'],['effective','hiệu quả'],['focused','tập trung']],x:'Today was surprisingly productive because I followed my schedule.',xv:'Hôm nay hiệu quả ngoài mong đợi vì tôi làm theo lịch trình.'},
-
 {w:'doomscrolling',d:'spending too much time scrolling through social media',p:'/ˈduːmˌskroʊlɪŋ/',pos:'n',vi:'lướt mạng vô thức',e:'📱',c:[['doomscroll for hours','lướt mạng hàng giờ'],['avoid doomscrolling','tránh lướt mạng vô thức'],['doomscrolling habit','thói quen lướt mạng']],r:[['distraction','sự phân tâm'],['social media','mạng xã hội'],['procrastination','sự trì hoãn']],x:'I wasted two hours doomscrolling instead of studying.',xv:'Tôi lãng phí hai tiếng lướt mạng vô thức thay vì học.'},
-
 {w:'study slump',d:'a period when you lose motivation to study',p:'/ˈstʌdi slʌmp/',pos:'n',vi:'giai đoạn chững lại trong việc học',e:'📉',c:[['go through a study slump','trải qua giai đoạn chững lại'],['get out of a study slump','thoát khỏi tình trạng chững lại'],['deep study slump','giai đoạn mất động lực nghiêm trọng']],r:[['burnout','kiệt sức'],['demotivation','mất động lực'],['fatigue','mệt mỏi']],x:'I am going through a study slump and cannot focus on anything.',xv:'Tôi đang trải qua giai đoạn chững lại trong việc học và không thể tập trung.'},
-
 {w:'comparison trap',d:'constantly comparing yourself to others in an unhealthy way',p:'/kəmˈpærɪsn træp/',pos:'n',vi:'cái bẫy so sánh bản thân',e:'🪤',c:[['fall into the comparison trap','rơi vào bẫy so sánh'],['avoid the comparison trap','tránh bẫy so sánh'],['social media comparison trap','bẫy so sánh trên mạng xã hội']],r:[['peer pressure','áp lực đồng trang lứa'],['self-doubt','nghi ngờ bản thân'],['insecurity','thiếu tự tin']],x:'Seeing other students succeed pushed me into the comparison trap.',xv:'Nhìn thấy người khác thành công khiến tôi rơi vào cái bẫy so sánh.'},
-
 {w:'imposter syndrome',d:'the feeling that your success is undeserved',p:'/ɪmˈpɒstər ˌsɪndroʊm/',pos:'n',vi:'hội chứng kẻ mạo danh',e:'🎭',c:[['experience imposter syndrome','gặp hội chứng kẻ mạo danh'],['academic imposter syndrome','hội chứng trong học tập'],['overcome imposter syndrome','vượt qua hội chứng']],r:[['self-doubt','nghi ngờ bản thân'],['insecurity','thiếu tự tin'],['anxiety','lo âu']],x:'Even after getting good grades, I still struggle with imposter syndrome.',xv:'Ngay cả khi đạt điểm cao, tôi vẫn vật lộn với hội chứng kẻ mạo danh.'},
-
 {w:'growth mindset',d:'the belief that skills can improve through effort',p:'/ɡroʊθ ˈmaɪndset/',pos:'n',vi:'tư duy phát triển',e:'🌱',c:[['develop a growth mindset','phát triển tư duy phát triển'],['growth mindset approach','cách tiếp cận tích cực'],['adopt a growth mindset','xây dựng tư duy phát triển']],r:[['self-improvement','phát triển bản thân'],['learning','học hỏi'],['resilience','sự bền bỉ']],x:'A growth mindset helped me see mistakes as learning opportunities.',xv:'Tư duy phát triển giúp tôi xem sai lầm là cơ hội để học hỏi.'},
-  
-
 ]},
-
-
  {name:'Chiến thuật làm bài',icon:'🎯',words:[
 {w:'read carefully',d:'to read something with a lot of attention',p:'/riːd ˈkerfəli/',pos:'v',vi:'đọc kỹ',e:'👀',c:[['read carefully before answering','đọc kỹ trước khi trả lời'],['read the question carefully','đọc kỹ câu hỏi'],['carefully read the instructions','đọc kỹ hướng dẫn']],r:[['examine','xem xét'],['analyze','phân tích'],['focus','tập trung']],x:'Always read the question carefully before choosing an answer.',xv:'Luôn đọc kỹ câu hỏi trước khi chọn đáp án.'},
-
 {w:'highlight',d:'to mark important information',p:'/ˈhaɪlaɪt/',pos:'v',vi:'đánh dấu ý quan trọng',e:'🖍️',c:[['highlight keywords','đánh dấu từ khóa'],['highlight important details','đánh dấu chi tiết quan trọng'],['highlight evidence','đánh dấu dữ kiện']],r:[['underline','gạch chân'],['mark','đánh dấu'],['note','ghi chú']],x:'I highlighted all the keywords in the reading passage.',xv:'Tôi đánh dấu tất cả từ khóa trong bài đọc.'},
-
 {w:'keyword',d:'an important word that helps understand a question',p:'/ˈkiːwɜːrd/',pos:'n',vi:'từ khóa',e:'🔑',c:[['identify keywords','xác định từ khóa'],['circle keywords','khoanh từ khóa'],['search for keywords','tìm từ khóa']],r:[['clue','manh mối'],['term','thuật ngữ'],['hint','gợi ý']],x:'The keyword helped me find the correct answer quickly.',xv:'Từ khóa giúp tôi tìm đúng đáp án nhanh hơn.'},
-
 {w:'manage your time',d:'to use your time effectively',p:'/ˈmænɪdʒ jɔːr taɪm/',pos:'v',vi:'quản lý thời gian',e:'⏰',c:[['manage your time wisely','quản lý thời gian hợp lý'],['time management skills','kỹ năng quản lý thời gian'],['poor time management','quản lý thời gian kém']],r:[['schedule','lịch trình'],['deadline','hạn chót'],['planning','lập kế hoạch']],x:'Good candidates know how to manage their time during exams.',xv:'Những thí sinh giỏi biết cách quản lý thời gian khi làm bài.'},
-
 {w:'skim',d:'to read quickly to get the main idea',p:'/skɪm/',pos:'v',vi:'đọc lướt',e:'⚡',c:[['skim the text','đọc lướt văn bản'],['skim for the main idea','đọc lấy ý chính'],['skim quickly','đọc lướt nhanh']],r:[['scan','đọc quét'],['read','đọc'],['overview','tổng quan']],x:'I skimmed the article before answering the questions.',xv:'Tôi đọc lướt bài viết trước khi trả lời câu hỏi.'},
-
 {w:'scan',d:'to look for specific information quickly',p:'/skæn/',pos:'v',vi:'đọc quét tìm thông tin',e:'🔍',c:[['scan for details','quét tìm chi tiết'],['scan for names','tìm tên riêng'],['scan the passage','đọc quét bài đọc']],r:[['skim','đọc lướt'],['search','tìm kiếm'],['locate','xác định vị trí']],x:'I scanned the passage for dates and numbers.',xv:'Tôi quét bài đọc để tìm ngày tháng và số liệu.'},
-
 {w:'eliminate',d:'to remove unlikely answers',p:'/ɪˈlɪmɪneɪt/',pos:'v',vi:'loại đáp án',e:'❎',c:[['eliminate wrong answers','loại đáp án sai'],['eliminate options','loại phương án'],['process of elimination','phương pháp loại trừ']],r:[['reject','loại bỏ'],['exclude','loại trừ'],['rule out','gạch bỏ']],x:'I eliminated two wrong answers before making a choice.',xv:'Tôi loại hai đáp án sai trước khi chọn.'},
-
 {w:'educated guess',d:'a guess based on some knowledge',p:'/ˌedʒukeɪtɪd ɡes/',pos:'n',vi:'phỏng đoán có cơ sở',e:'🤔',c:[['make an educated guess','đưa ra phỏng đoán có cơ sở'],['educated guess strategy','chiến thuật suy đoán'],['best educated guess','phỏng đoán hợp lý nhất']],r:[['estimate','ước lượng'],['prediction','dự đoán'],['assumption','giả định']],x:'I was not sure, so I made an educated guess.',xv:'Tôi không chắc nên đã đưa ra một phỏng đoán có cơ sở.'},
-
 {w:'double-check',d:'to check again for mistakes',p:'/ˌdʌbl ˈtʃek/',pos:'v',vi:'kiểm tra lại',e:'✅',c:[['double-check answers','kiểm tra lại đáp án'],['double-check calculations','kiểm tra phép tính'],['double-check spelling','kiểm tra chính tả']],r:[['review','xem lại'],['verify','xác minh'],['inspect','kiểm tra']],x:'I always double-check my answers before submission.',xv:'Tôi luôn kiểm tra lại đáp án trước khi nộp bài.'},
-
 {w:'pace yourself',d:'to work at a steady speed',p:'/peɪs jɔːrˈself/',pos:'v',vi:'giữ nhịp độ làm bài',e:'🏃',c:[['pace yourself throughout the exam','giữ nhịp độ xuyên suốt bài thi'],['proper pacing','phân bổ tốc độ hợp lý'],['maintain your pace','duy trì nhịp độ']],r:[['timing','căn thời gian'],['endurance','sự bền bỉ'],['balance','sự cân bằng']],x:'Do not spend too much time on one question. Pace yourself.',xv:'Đừng dành quá nhiều thời gian cho một câu hỏi. Hãy giữ nhịp độ làm bài.'},
-
 {w:'prioritize',d:'to deal with the most important things first',p:'/praɪˈɔːrətaɪz/',pos:'v',vi:'ưu tiên',e:'🎯',c:[['prioritize easy questions','ưu tiên câu dễ'],['prioritize tasks','ưu tiên nhiệm vụ'],['prioritize effectively','ưu tiên hiệu quả']],r:[['focus on','tập trung vào'],['rank','xếp hạng'],['organize','sắp xếp']],x:'I prioritized the easier questions first.',xv:'Tôi ưu tiên làm những câu dễ trước.'},
-
 {w:'second-guess',d:'to doubt your original answer',p:'/ˌsekənd ˈɡes/',pos:'v',vi:'nghi ngờ đáp án ban đầu',e:'😵',c:[['second-guess yourself','tự nghi ngờ bản thân'],['avoid second-guessing','tránh đổi đáp án liên tục'],['keep second-guessing','liên tục nghi ngờ']],r:[['doubt','nghi ngờ'],['hesitate','do dự'],['uncertainty','sự không chắc chắn']],x:'Many students lose marks because they keep second-guessing themselves.',xv:'Nhiều học sinh mất điểm vì liên tục nghi ngờ bản thân.'},
-
 {w:'overthink',d:'to think about something too much',p:'/ˌoʊvərˈθɪŋk/',pos:'v',vi:'suy nghĩ quá mức',e:'🌀',c:[['overthink a question','suy nghĩ quá nhiều về một câu hỏi'],['stop overthinking','ngừng suy diễn'],['overthink simple questions','phức tạp hóa câu hỏi đơn giản']],r:[['analyze','phân tích'],['worry','lo lắng'],['hesitate','chần chừ']],x:'The answer was simple, but I overthought it.',xv:'Đáp án rất đơn giản nhưng tôi lại nghĩ quá nhiều.'},
-
 {w:'trust your instincts',d:'to rely on your first judgment',p:'/trʌst jɔːr ˈɪnstɪŋkts/',pos:'v',vi:'tin vào trực giác của mình',e:'🧠',c:[['trust your instincts','tin vào trực giác'],['follow your instincts','làm theo trực giác'],['instinctive answer','câu trả lời theo trực giác']],r:[['confidence','sự tự tin'],['judgment','phán đoán'],['intuition','trực giác']],x:'If you are prepared, trust your instincts.',xv:'Nếu đã chuẩn bị kỹ, hãy tin vào trực giác của mình.'}
-
 ]},
-
 {name:'Tâm lý mùa thi',icon:'😰',words:[
-
 {w:'nervous',d:'feeling worried or slightly afraid about something',p:'/ˈnɜːrvəs/',pos:'adj',vi:'hồi hộp, lo lắng',e:'😬',c:[['feel nervous','cảm thấy hồi hộp'],['extremely nervous','cực kỳ hồi hộp'],['nervous before an exam','hồi hộp trước kỳ thi']],r:[['worried','lo lắng'],['anxious','lo âu'],['tense','căng thẳng']],x:'I felt nervous as soon as I entered the exam room.',xv:'Tôi cảm thấy hồi hộp ngay khi bước vào phòng thi.'},
-
 {w:'stress',d:'mental pressure caused by difficult situations',p:'/stres/',pos:'n',vi:'căng thẳng',e:'😖',c:[['exam stress','căng thẳng thi cử'],['reduce stress','giảm căng thẳng'],['cope with stress','đối phó với căng thẳng']],r:[['pressure','áp lực'],['tension','sự căng thẳng'],['anxiety','lo âu']],x:'Exam stress affects my sleep every semester.',xv:'Căng thẳng thi cử ảnh hưởng đến giấc ngủ của tôi mỗi học kỳ.'},
-
 {w:'pressure',d:'the feeling that you must succeed',p:'/ˈpreʃər/',pos:'n',vi:'áp lực',e:'💨',c:[['academic pressure','áp lực học tập'],['parental pressure','áp lực từ cha mẹ'],['feel pressure','cảm thấy áp lực']],r:[['expectation','kỳ vọng'],['stress','căng thẳng'],['burden','gánh nặng']],x:'Many students feel pressure to get top grades.',xv:'Nhiều học sinh cảm thấy áp lực phải đạt điểm cao.'},
-
 {w:'confidence',d:'belief in your own abilities',p:'/ˈkɒnfɪdəns/',pos:'n',vi:'sự tự tin',e:'💪',c:[['build confidence','xây dựng sự tự tin'],['lose confidence','mất tự tin'],['boost confidence','tăng tự tin']],r:[['belief','niềm tin'],['self-esteem','lòng tự trọng'],['assurance','sự tự tin']],x:'Doing mock tests helped build my confidence.',xv:'Làm đề thi thử giúp tôi xây dựng sự tự tin.'},
-
 {w:'panic',d:'a sudden feeling of fear that makes it hard to think',p:'/ˈpænɪk/',pos:'v/n',vi:'hoảng loạn',e:'😱',c:[['panic during an exam','hoảng loạn trong lúc thi'],['panic attack','cơn hoảng loạn'],['start to panic','bắt đầu hoảng']],r:[['fear','sợ hãi'],['anxiety','lo âu'],['confusion','hoang mang']],x:'I panicked when I saw the first question.',xv:'Tôi hoảng loạn khi nhìn thấy câu hỏi đầu tiên.'},
-
 {w:'exam anxiety',d:'strong feelings of worry related to exams',p:'/ɪɡˈzæm æŋˈzaɪəti/',pos:'n',vi:'lo âu thi cử',e:'😰',c:[['suffer from exam anxiety','bị lo âu thi cử'],['reduce exam anxiety','giảm lo âu'],['severe exam anxiety','lo âu nghiêm trọng']],r:[['stress','căng thẳng'],['nervousness','hồi hộp'],['fear','nỗi sợ']],x:'My exam anxiety gets worse the night before the test.',xv:'Lo âu thi cử của tôi tệ hơn vào đêm trước kỳ thi.'},
-
 {w:'overwhelmed',d:'feeling unable to handle everything',p:'/ˌoʊvərˈwelmd/',pos:'adj',vi:'quá tải',e:'🌊',c:[['feel overwhelmed','cảm thấy quá tải'],['overwhelmed by workload','quá tải vì bài vở'],['emotionally overwhelmed','quá tải cảm xúc']],r:[['stressed','căng thẳng'],['exhausted','kiệt sức'],['anxious','lo âu']],x:'I felt overwhelmed by the number of topics I had to review.',xv:'Tôi cảm thấy quá tải trước số lượng chủ đề cần ôn tập.'},
-
 {w:'self-doubt',d:'a lack of confidence in yourself',p:'/ˌself ˈdaʊt/',pos:'n',vi:'nghi ngờ bản thân',e:'🤔',c:[['experience self-doubt','nghi ngờ bản thân'],['overcome self-doubt','vượt qua sự tự ti'],['constant self-doubt','sự nghi ngờ kéo dài']],r:[['insecurity','thiếu tự tin'],['uncertainty','không chắc chắn'],['imposter syndrome','hội chứng kẻ mạo danh']],x:'Self-doubt often appears before important exams.',xv:'Sự nghi ngờ bản thân thường xuất hiện trước các kỳ thi quan trọng.'},
-
 {w:'procrastinate',d:'to delay doing something important',p:'/prəˈkræstɪneɪt/',pos:'v',vi:'trì hoãn',e:'😅',c:[['procrastinate on studying','trì hoãn việc học'],['stop procrastinating','ngừng trì hoãn'],['habit of procrastination','thói quen trì hoãn']],r:[['delay','trì hoãn'],['avoid','né tránh'],['postpone','hoãn lại']],x:'I procrastinated all week and now the exam is tomorrow.',xv:'Tôi trì hoãn cả tuần và giờ ngày mai đã thi rồi.'},
-
 {w:'burnout',d:'extreme tiredness caused by long periods of stress',p:'/ˈbɜːrnaʊt/',pos:'n',vi:'kiệt sức',e:'🔥',c:[['academic burnout','kiệt sức vì học'],['suffer from burnout','bị kiệt sức'],['prevent burnout','ngăn ngừa kiệt sức']],r:[['fatigue','mệt mỏi'],['exhaustion','kiệt quệ'],['stress','căng thẳng']],x:'Months of studying without breaks led to burnout.',xv:'Nhiều tháng học liên tục không nghỉ đã dẫn đến kiệt sức.'},
-
 {w:'study slump',d:'a period when you lose motivation to study',p:'/ˈstʌdi slʌmp/',pos:'n',vi:'giai đoạn chững lại trong học tập',e:'📉',c:[['go through a study slump','trải qua giai đoạn chững lại'],['get out of a slump','thoát khỏi trạng thái trì trệ'],['study slump period','giai đoạn mất động lực']],r:[['burnout','kiệt sức'],['demotivation','mất động lực'],['fatigue','mệt mỏi']],x:'I am in a study slump and cannot focus lately.',xv:'Dạo này tôi đang chững lại trong việc học và không thể tập trung.'},
-
 {w:'comparison trap',d:'constantly comparing yourself with others',p:'/kəmˈpærɪsn træp/',pos:'n',vi:'bẫy so sánh bản thân',e:'📱',c:[['fall into the comparison trap','rơi vào bẫy so sánh'],['avoid the comparison trap','tránh bẫy so sánh'],['social media comparison trap','bẫy so sánh trên mạng xã hội']],r:[['peer pressure','áp lực bạn bè'],['self-doubt','nghi ngờ bản thân'],['insecurity','thiếu tự tin']],x:'Seeing everyone post their scores pushed me into the comparison trap.',xv:'Việc thấy mọi người đăng điểm số khiến tôi rơi vào bẫy so sánh.'},
-
 {w:'peer pressure',d:'pressure from people of your age group',p:'/pɪr ˈpreʃər/',pos:'n',vi:'áp lực đồng trang lứa',e:'👥',c:[['face peer pressure','đối mặt áp lực bạn bè'],['academic peer pressure','áp lực học tập từ bạn bè'],['resist peer pressure','chống lại áp lực']],r:[['comparison','so sánh'],['expectation','kỳ vọng'],['competition','cạnh tranh']],x:'Peer pressure can make students feel inadequate.',xv:'Áp lực đồng trang lứa có thể khiến học sinh cảm thấy mình kém cỏi.'},
-
 {w:'imposter syndrome',d:'feeling that you do not deserve your achievements',p:'/ɪmˈpɒstər ˌsɪndroʊm/',pos:'n',vi:'hội chứng kẻ mạo danh',e:'🎭',c:[['experience imposter syndrome','trải qua hội chứng kẻ mạo danh'],['academic imposter syndrome','hội chứng trong học tập'],['overcome imposter syndrome','vượt qua hội chứng']],r:[['self-doubt','nghi ngờ bản thân'],['insecurity','thiếu tự tin'],['anxiety','lo âu']],x:'Even top students can struggle with imposter syndrome.',xv:'Ngay cả những học sinh giỏi nhất cũng có thể gặp hội chứng kẻ mạo danh.'},
-
 {w:'mental resilience',d:'the ability to recover from difficulties',p:'/ˈmentl rɪˈzɪliəns/',pos:'n',vi:'sự bền bỉ tinh thần',e:'🌱',c:[['build mental resilience','rèn luyện sự bền bỉ tinh thần'],['strong mental resilience','tinh thần vững vàng'],['develop resilience','phát triển khả năng phục hồi']],r:[['perseverance','sự kiên trì'],['strength','sức mạnh tinh thần'],['adaptability','khả năng thích nghi']],x:'Mental resilience helps you bounce back after a bad test.',xv:'Sự bền bỉ tinh thần giúp bạn đứng dậy sau một bài thi không tốt.'},
-
 {w:'growth mindset',d:'the belief that abilities can improve through effort',p:'/ɡroʊθ ˈmaɪndset/',pos:'n',vi:'tư duy phát triển',e:'🧠',c:[['develop a growth mindset','phát triển tư duy phát triển'],['growth mindset approach','cách tiếp cận tích cực'],['adopt a growth mindset','xây dựng tư duy phát triển']],r:[['self-improvement','phát triển bản thân'],['learning','học hỏi'],['resilience','sự bền bỉ']],x:'A growth mindset helped me see mistakes as opportunities to learn.',xv:'Tư duy phát triển giúp tôi xem sai lầm là cơ hội để học hỏi.'}
-
 ]},
-
 {name:'Gian lận thi cử',icon:'🚫',words:[
-
 {w:'cheat',d:'to behave dishonestly in an examination',p:'/tʃiːt/',pos:'v',vi:'gian lận thi cử',e:'🚫',c:[['cheat on a test','gian lận trong bài kiểm tra'],['cheat in an exam','gian lận trong kỳ thi'],['get caught cheating','bị bắt gian lận']],r:[['dishonesty','sự không trung thực'],['misconduct','hành vi sai phạm'],['deception','sự lừa dối']],x:'Several students were caught cheating during the exam.',xv:'Một số học sinh đã bị bắt quả tang gian lận trong kỳ thi.'},
-
 {w:'copy',d:'to use someone else’s answers as your own',p:'/ˈkɒpi/',pos:'v',vi:'chép bài',e:'📄',c:[['copy answers','chép đáp án'],['copy from someone','chép bài của ai'],['copy during an exam','chép bài trong lúc thi']],r:[['imitate','bắt chước'],['cheat','gian lận'],['plagiarize','đạo văn']],x:'He copied answers from the student sitting next to him.',xv:'Anh ấy chép đáp án từ học sinh ngồi bên cạnh.'},
-
 {w:'cheat sheet',d:'hidden notes used dishonestly in an exam',p:'/ˈtʃiːt ʃiːt/',pos:'n',vi:'phao thi',e:'📑',c:[['bring a cheat sheet','mang phao thi'],['hide a cheat sheet','giấu phao thi'],['find a cheat sheet','phát hiện phao thi']],r:[['notes','ghi chú'],['cheating','gian lận'],['misconduct','vi phạm']],x:'The invigilator found a cheat sheet inside his pencil case.',xv:'Giám thị phát hiện một tờ phao trong hộp bút của anh ấy.'},
-
 {w:'whisper',d:'to speak very quietly to someone',p:'/ˈwɪspər/',pos:'v',vi:'thì thầm trao đổi bài',e:'🗣️',c:[['whisper answers','thì thầm đáp án'],['whisper to a classmate','thì thầm với bạn cùng lớp'],['stop whispering','ngừng thì thầm']],r:[['talk','nói chuyện'],['communicate','giao tiếp'],['signal','ra hiệu']],x:'Two students were warned for whispering during the test.',xv:'Hai học sinh bị nhắc nhở vì thì thầm trong khi làm bài.'},
-
 {w:'unauthorized materials',d:'materials not allowed during an examination',p:'/ʌnˈɔːθəraɪzd məˈtɪriəlz/',pos:'n',vi:'tài liệu không được phép',e:'📚',c:[['bring unauthorized materials','mang tài liệu trái phép'],['possess unauthorized materials','sở hữu tài liệu cấm'],['unauthorized materials policy','quy định về tài liệu cấm']],r:[['notes','ghi chú'],['textbook','sách giáo khoa'],['cheat sheet','phao thi']],x:'Candidates must not bring unauthorized materials into the exam room.',xv:'Thí sinh không được mang tài liệu trái phép vào phòng thi.'},
-
 {w:'plagiarism',d:'using someone else’s work without giving credit',p:'/ˈpleɪdʒərɪzəm/',pos:'n',vi:'đạo văn',e:'📄',c:[['commit plagiarism','đạo văn'],['plagiarism detection','phát hiện đạo văn'],['avoid plagiarism','tránh đạo văn']],r:[['copying','sao chép'],['dishonesty','không trung thực'],['citation','trích dẫn']],x:'The essay was rejected because of plagiarism.',xv:'Bài luận bị từ chối vì đạo văn.'},
-
 {w:'academic dishonesty',d:'unethical behavior in academic settings',p:'/ˌækəˈdemɪk dɪsˈɒnəsti/',pos:'n',vi:'hành vi thiếu trung thực học thuật',e:'⚠️',c:[['academic dishonesty case','vụ việc gian lận học thuật'],['prevent academic dishonesty','ngăn chặn gian lận'],['academic dishonesty policy','quy định chống gian lận']],r:[['cheating','gian lận'],['plagiarism','đạo văn'],['misconduct','sai phạm']],x:'The university has strict rules against academic dishonesty.',xv:'Trường đại học có các quy định nghiêm ngặt chống lại hành vi thiếu trung thực học thuật.'},
-
 {w:'academic pressure',d:'pressure to achieve high academic results',p:'/ˌækəˈdemɪk ˈpreʃər/',pos:'n',vi:'áp lực học tập',e:'📚',c:[['academic pressure from parents','áp lực từ phụ huynh'],['handle academic pressure','đối phó áp lực học tập'],['high academic pressure','áp lực học tập lớn']],r:[['stress','căng thẳng'],['expectation','kỳ vọng'],['competition','cạnh tranh']],x:'Academic pressure can push some students toward cheating.',xv:'Áp lực học tập có thể đẩy một số học sinh đến việc gian lận.'},
-
 {w:'peer pressure',d:'influence from people of the same age group',p:'/pɪr ˈpreʃər/',pos:'n',vi:'áp lực bạn bè đồng trang lứa',e:'👥',c:[['face peer pressure','đối mặt áp lực bạn bè'],['negative peer pressure','áp lực tiêu cực'],['resist peer pressure','chống lại áp lực']],r:[['comparison','so sánh'],['competition','cạnh tranh'],['expectation','kỳ vọng']],x:'Peer pressure sometimes encourages students to make poor decisions.',xv:'Áp lực bạn bè đôi khi khiến học sinh đưa ra những quyết định sai lầm.'},
-
 {w:'fear of failure',d:'an intense worry about failing',p:'/fɪr əv ˈfeɪljər/',pos:'n',vi:'nỗi sợ thất bại',e:'😨',c:[['overcome fear of failure','vượt qua nỗi sợ thất bại'],['fear of failure mindset','tâm lý sợ thất bại'],['driven by fear of failure','bị chi phối bởi nỗi sợ thất bại']],r:[['anxiety','lo âu'],['stress','căng thẳng'],['insecurity','thiếu tự tin']],x:'Fear of failure often causes students to panic before exams.',xv:'Nỗi sợ thất bại thường khiến học sinh hoảng loạn trước kỳ thi.'},
-
 {w:'integrity',d:'the quality of being honest and having strong moral principles',p:'/ɪnˈteɡrəti/',pos:'n',vi:'sự chính trực',e:'🤝',c:[['academic integrity','chính trực học thuật'],['act with integrity','hành động chính trực'],['integrity matters','sự chính trực rất quan trọng']],r:[['honesty','trung thực'],['ethics','đạo đức'],['fairness','công bằng']],x:'Integrity is more important than getting a perfect score.',xv:'Sự chính trực quan trọng hơn việc đạt điểm tuyệt đối.'},
-
 {w:'fairness',d:'the quality of treating people equally and justly',p:'/ˈfernəs/',pos:'n',vi:'sự công bằng',e:'⚖️',c:[['promote fairness','thúc đẩy sự công bằng'],['maintain fairness','duy trì công bằng'],['fairness in exams','sự công bằng trong thi cử']],r:[['justice','công lý'],['equality','bình đẳng'],['integrity','chính trực']],x:'Exam rules exist to ensure fairness for everyone.',xv:'Các quy định thi cử tồn tại để đảm bảo công bằng cho mọi người.'},
-
 {w:'accountability',d:'the willingness to accept responsibility for your actions',p:'/əˌkaʊntəˈbɪləti/',pos:'n',vi:'tinh thần chịu trách nhiệm',e:'🧾',c:[['take accountability','chịu trách nhiệm'],['personal accountability','trách nhiệm cá nhân'],['promote accountability','khuyến khích trách nhiệm']],r:[['responsibility','trách nhiệm'],['ownership','sự tự chịu trách nhiệm'],['integrity','chính trực']],x:'Students should learn accountability instead of looking for shortcuts.',xv:'Học sinh nên học cách chịu trách nhiệm thay vì tìm đường tắt.'},
-
 {w:'ethical decision',d:'a choice based on moral principles',p:'/ˈeθɪkl dɪˈsɪʒn/',pos:'n',vi:'quyết định đúng đắn về mặt đạo đức',e:'🧠',c:[['make an ethical decision','đưa ra quyết định đúng đắn'],['ethical behavior','hành vi có đạo đức'],['ethical standards','chuẩn mực đạo đức']],r:[['integrity','chính trực'],['honesty','trung thực'],['responsibility','trách nhiệm']],x:'Refusing to cheat was an ethical decision.',xv:'Từ chối gian lận là một quyết định đúng đắn về mặt đạo đức.'},
 {w:'peek',d:'to secretly look at someone else’s work',p:'/piːk/',pos:'v',vi:'liếc trộm bài người khác',e:'👀',c:[['peek at answers','liếc đáp án'],['peek at someone’s paper','liếc bài người khác'],['secretly peek','lén nhìn']],r:[['glance','liếc nhìn'],['copy','chép bài'],['spy','nhìn trộm']],x:'The invigilator noticed him peeking at another student’s paper.',xv:'Giám thị nhận thấy anh ấy đang liếc bài của một học sinh khác.'},
-
 {w:'exchange answers',d:'to secretly share answers during an exam',p:'/ɪksˈtʃeɪndʒ ˈænsərz/',pos:'v',vi:'trao đổi đáp án',e:'🔄',c:[['exchange answers during an exam','trao đổi đáp án khi thi'],['caught exchanging answers','bị bắt trao đổi đáp án'],['secretly exchange answers','lén trao đổi đáp án']],r:[['collude','thông đồng'],['communicate','trao đổi'],['cheat','gian lận']],x:'Several students were caught exchanging answers.',xv:'Một số học sinh bị bắt quả tang trao đổi đáp án.'},
-
 {w:'collusion',d:'secret cooperation to gain an unfair advantage',p:'/kəˈluːʒən/',pos:'n',vi:'thông đồng gian lận',e:'🤝',c:[['student collusion','sự thông đồng của học sinh'],['evidence of collusion','bằng chứng thông đồng'],['collusion case','vụ thông đồng']],r:[['conspiracy','sự thông đồng'],['cooperation','hợp tác'],['misconduct','sai phạm']],x:'The school investigated possible collusion among the candidates.',xv:'Nhà trường đã điều tra nghi ngờ thông đồng giữa các thí sinh.'},
-
 {w:'impersonation',d:'pretending to be another candidate in an examination',p:'/ɪmˌpɜːrsəˈneɪʃn/',pos:'n',vi:'thi hộ',e:'🎭',c:[['exam impersonation','thi hộ'],['impersonation fraud','mạo danh gian lận'],['identity impersonation','mạo danh danh tính']],r:[['fraud','gian lận'],['deception','lừa dối'],['identity theft','đánh cắp danh tính']],x:'Exam impersonation can lead to immediate disqualification.',xv:'Thi hộ có thể dẫn đến việc bị đình chỉ kết quả thi ngay lập tức.'},
-
 {w:'loophole',d:'a weakness in a system that can be exploited',p:'/ˈluːphoʊl/',pos:'n',vi:'kẽ hở, lỗ hổng',e:'🕳️',c:[['find a loophole','tìm ra kẽ hở'],['exploit a loophole','lợi dụng kẽ hở'],['system loophole','lỗ hổng hệ thống']],r:[['weakness','điểm yếu'],['gap','lỗ hổng'],['flaw','sai sót']],x:'Some students try to find loopholes in online testing systems.',xv:'Một số sinh viên cố tìm kẽ hở trong hệ thống thi trực tuyến.'},
-
 {w:'exploit',d:'to take unfair advantage of something',p:'/ɪkˈsplɔɪt/',pos:'v',vi:'lợi dụng',e:'🎯',c:[['exploit a loophole','lợi dụng kẽ hở'],['exploit the system','lợi dụng hệ thống'],['exploit weaknesses','lợi dụng điểm yếu']],r:[['abuse','lạm dụng'],['manipulate','thao túng'],['misuse','sử dụng sai']],x:'A few candidates exploited weaknesses in the online exam platform.',xv:'Một số thí sinh đã lợi dụng điểm yếu của nền tảng thi trực tuyến.'},
-
 {w:'shortcut',d:'an easier but often dishonest way to achieve something',p:'/ˈʃɔːrtkʌt/',pos:'n',vi:'đường tắt',e:'🚪',c:[['look for shortcuts','tìm đường tắt'],['take a shortcut','đi đường tắt'],['academic shortcut','đường tắt trong học tập']],r:[['easy way','cách dễ dàng'],['corner-cutting','làm đối phó'],['cheating','gian lận']],x:'Some students look for shortcuts instead of putting in the effort.',xv:'Một số học sinh tìm đường tắt thay vì bỏ công sức học tập.'},
-
 {w:'corner-cutting',d:'doing something poorly to save time or effort',p:'/ˈkɔːrnər kʌtɪŋ/',pos:'n',vi:'làm đối phó, làm cho có',e:'✂️',c:[['academic corner-cutting','đối phó trong học tập'],['avoid corner-cutting','tránh làm đối phó'],['corner-cutting behavior','hành vi làm qua loa']],r:[['shortcut','đường tắt'],['carelessness','cẩu thả'],['laziness','lười biếng']],x:'Cheating often begins with small acts of corner-cutting.',xv:'Gian lận thường bắt đầu từ những hành vi đối phó nhỏ.'},
-
 {w:'honor code',d:'a set of rules promoting honesty and integrity',p:'/ˈɒnər koʊd/',pos:'n',vi:'quy tắc danh dự',e:'📜',c:[['follow the honor code','tuân thủ quy tắc danh dự'],['school honor code','quy tắc của nhà trường'],['violate the honor code','vi phạm quy tắc danh dự']],r:[['integrity','chính trực'],['ethics','đạo đức'],['honesty','trung thực']],x:'Students are expected to follow the honor code at all times.',xv:'Sinh viên được kỳ vọng tuân thủ quy tắc danh dự mọi lúc.'},
-
 {w:'zero tolerance',d:'a policy of strict punishment for all violations',p:'/ˈzɪroʊ ˈtɒlərəns/',pos:'n',vi:'chính sách không khoan nhượng',e:'⛔',c:[['zero tolerance for cheating','không khoan nhượng với gian lận'],['zero tolerance policy','chính sách nghiêm khắc'],['strict enforcement','thực thi nghiêm ngặt']],r:[['discipline','kỷ luật'],['penalty','hình phạt'],['regulation','quy định']],x:'The school has a zero-tolerance policy on exam cheating.',xv:'Nhà trường áp dụng chính sách không khoan nhượng với hành vi gian lận thi cử.'},
-
 {w:'report',d:'to officially inform someone about wrongdoing',p:'/rɪˈpɔːrt/',pos:'v',vi:'báo cáo, tố giác',e:'📢',c:[['report cheating','báo cáo gian lận'],['report a violation','báo cáo vi phạm'],['anonymous report','báo cáo ẩn danh']],r:[['inform','thông báo'],['complain','khiếu nại'],['expose','phanh phui']],x:'A student reported the cheating incident to the teacher.',xv:'Một học sinh đã báo cáo vụ gian lận cho giáo viên.'},
-
 {w:'proctoring software',d:'software used to monitor candidates during online exams',p:'/ˈprɒktərɪŋ ˈsɒftwer/',pos:'n',vi:'phần mềm giám sát thi trực tuyến',e:'💻',c:[['online proctoring software','phần mềm giám sát trực tuyến'],['AI proctoring','giám sát bằng AI'],['remote proctoring','giám sát từ xa']],r:[['monitoring','giám sát'],['surveillance','theo dõi'],['online exam','thi trực tuyến']],x:'Many universities now use proctoring software during online exams.',xv:'Nhiều trường đại học hiện sử dụng phần mềm giám sát trong các kỳ thi trực tuyến.'},
 {w:'bribery',d:'the act of giving money or gifts to gain an unfair advantage',p:'/ˈbraɪbəri/',pos:'n',vi:'hối lộ, đút lót',e:'💰',c:[['exam bribery','hối lộ trong thi cử'],['accept a bribe','nhận hối lộ'],['bribery scandal','bê bối hối lộ']],r:[['corruption','tham nhũng'],['fraud','gian lận'],['favoritism','thiên vị']],x:'The school was involved in an exam bribery scandal.',xv:'Ngôi trường dính vào một vụ bê bối hối lộ trong thi cử.'},
-
 {w:'backdoor admission',d:'gaining access through unofficial influence rather than merit',p:'/ˈbækdɔːr ədˈmɪʃn/',pos:'n',vi:'đi cửa sau, vào bằng quan hệ',e:'🚪',c:[['backdoor admission case','trường hợp đi cửa sau'],['gain admission through connections','vào trường nhờ quan hệ'],['backdoor entry','vào bằng đường không chính thức']],r:[['nepotism','chủ nghĩa thân hữu'],['privilege','đặc quyền'],['favoritism','thiên vị']],x:'Many people complained about backdoor admissions at elite schools.',xv:'Nhiều người phàn nàn về việc đi cửa sau vào các trường danh tiếng.'},
-
 {w:'nepotism',d:'favoring relatives or family members unfairly',p:'/ˈnepətɪzəm/',pos:'n',vi:'ưu ái người thân, con ông cháu cha',e:'👪',c:[['accusations of nepotism','cáo buộc thiên vị người thân'],['benefit from nepotism','hưởng lợi từ quan hệ gia đình'],['nepotism in education','chủ nghĩa thân hữu trong giáo dục']],r:[['favoritism','thiên vị'],['privilege','đặc quyền'],['connection','mối quan hệ']],x:'Students criticized the system for encouraging nepotism.',xv:'Học sinh chỉ trích hệ thống vì khuyến khích tình trạng con ông cháu cha.'},
-
 {w:'favoritism',d:'unfair treatment that favors one person over others',p:'/ˈfeɪvərɪtɪzəm/',pos:'n',vi:'thiên vị',e:'⚖️',c:[['show favoritism','thể hiện sự thiên vị'],['teacher favoritism','sự thiên vị của giáo viên'],['accused of favoritism','bị tố thiên vị']],r:[['bias','thành kiến'],['nepotism','thân hữu'],['unfairness','sự không công bằng']],x:'Parents accused the school of favoritism.',xv:'Phụ huynh cáo buộc nhà trường thiên vị.'},
-
 {w:'privilege',d:'an advantage available only to a particular group',p:'/ˈprɪvəlɪdʒ/',pos:'n',vi:'đặc quyền',e:'👑',c:[['social privilege','đặc quyền xã hội'],['educational privilege','đặc quyền giáo dục'],['born with privilege','sinh ra đã có lợi thế']],r:[['advantage','lợi thế'],['status','địa vị'],['wealth','sự giàu có']],x:'Some students benefit from privileges that others do not have.',xv:'Một số học sinh hưởng những đặc quyền mà người khác không có.'},
-
 {w:'bias',d:'unfair preference for or against someone',p:'/ˈbaɪəs/',pos:'n',vi:'thiên kiến',e:'🎯',c:[['grading bias','thiên kiến khi chấm điểm'],['unconscious bias','thiên kiến vô thức'],['reduce bias','giảm thiên kiến']],r:[['prejudice','định kiến'],['favoritism','thiên vị'],['discrimination','phân biệt đối xử']],x:'Examiners are trained to reduce personal bias.',xv:'Giám khảo được đào tạo để giảm thiểu thiên kiến cá nhân.'},
-
 {w:'grade inflation',d:'the practice of giving higher grades than deserved',p:'/ˈɡreɪd ɪnˈfleɪʃn/',pos:'n',vi:'lạm phát điểm số',e:'📈',c:[['grade inflation problem','vấn đề lạm phát điểm'],['artificially high grades','điểm số cao bất thường'],['concerns about grade inflation','lo ngại về lạm phát điểm']],r:[['assessment','đánh giá'],['grading','chấm điểm'],['performance','thành tích']],x:'Universities are concerned about grade inflation.',xv:'Các trường đại học lo ngại về tình trạng lạm phát điểm số.'},
-
 {w:'achievement pressure',d:'pressure to constantly achieve high results',p:'/əˈtʃiːvmənt ˈpreʃər/',pos:'n',vi:'áp lực thành tích',e:'🏆',c:[['academic achievement pressure','áp lực thành tích học tập'],['face achievement pressure','đối mặt áp lực thành tích'],['achievement-oriented culture','văn hóa chạy theo thành tích']],r:[['competition','cạnh tranh'],['expectation','kỳ vọng'],['academic pressure','áp lực học tập']],x:'Achievement pressure can negatively affect mental health.',xv:'Áp lực thành tích có thể ảnh hưởng tiêu cực đến sức khỏe tinh thần.'},
-
 {w:'credentialism',d:'overemphasizing degrees and certificates rather than ability',p:'/krəˈdenʃəlɪzəm/',pos:'n',vi:'chủ nghĩa bằng cấp',e:'🎓',c:[['educational credentialism','chủ nghĩa bằng cấp trong giáo dục'],['criticize credentialism','chỉ trích chủ nghĩa bằng cấp'],['credentialism culture','văn hóa sính bằng cấp']],r:[['qualification','bằng cấp'],['degree','học vị'],['achievement','thành tích']],x:'Many employers are moving away from strict credentialism.',xv:'Nhiều nhà tuyển dụng đang dần rời bỏ tư duy quá coi trọng bằng cấp.'},
-
 {w:'meritocracy',d:'a system where success depends on ability and effort',p:'/ˌmerɪˈtɒkrəsi/',pos:'n',vi:'chế độ trọng năng lực',e:'🌟',c:[['promote meritocracy','thúc đẩy chế độ trọng năng lực'],['true meritocracy','một hệ thống công bằng thực sự'],['meritocratic system','hệ thống dựa trên năng lực']],r:[['fairness','công bằng'],['equality','bình đẳng'],['opportunity','cơ hội']],x:'Many people believe education should be based on meritocracy.',xv:'Nhiều người tin rằng giáo dục nên dựa trên năng lực thực sự.'},
-
 {w:'inequality',d:'a situation in which people do not have equal opportunities',p:'/ˌɪnɪˈkwɒləti/',pos:'n',vi:'bất bình đẳng',e:'📊',c:[['educational inequality','bất bình đẳng giáo dục'],['reduce inequality','giảm bất bình đẳng'],['social inequality','bất bình đẳng xã hội']],r:[['disadvantage','bất lợi'],['gap','khoảng cách'],['fairness','công bằng']],x:'Educational inequality affects exam outcomes.',xv:'Bất bình đẳng giáo dục ảnh hưởng đến kết quả thi cử.'},
-
 {w:'pull strings',d:'to use influence to get special treatment',p:'/pʊl strɪŋz/',pos:'v',vi:'dùng quan hệ để chạy chọt',e:'🕴️',c:[['pull strings for someone','chạy chọt cho ai'],['political connections','quan hệ quyền lực'],['family influence','ảnh hưởng gia đình']],r:[['connection','quan hệ'],['nepotism','thân hữu'],['influence','ảnh hưởng']],x:'Some wealthy parents try to pull strings for their children.',xv:'Một số phụ huynh giàu có tìm cách dùng quan hệ để giúp con mình.'}
-
 ]},
-
-
-
-
 {name:'Kết quả thi',icon:'📊',words:[
-
 {w:'result',d:'the outcome of an exam or test',p:'/rɪˈzʌlt/',pos:'n',vi:'kết quả thi',e:'📋',c:[['exam results','kết quả thi'],['receive results','nhận kết quả'],['announce results','công bố kết quả']],r:[['score','điểm số'],['outcome','kết quả'],['performance','thành tích']],x:'The exam results will be announced next week.',xv:'Kết quả thi sẽ được công bố vào tuần tới.'},
-
 {w:'score',d:'the number of points achieved in a test',p:'/skɔːr/',pos:'n',vi:'điểm thi',e:'🎯',c:[['high score','điểm cao'],['low score','điểm thấp'],['exam score','điểm thi']],r:[['grade','điểm số'],['mark','điểm'],['result','kết quả']],x:'I was surprised by my English score.',xv:'Tôi khá bất ngờ với điểm tiếng Anh của mình.'},
-
 {w:'grade',d:'a mark showing the quality of a student’s work',p:'/ɡreɪd/',pos:'n',vi:'điểm số',e:'📝',c:[['final grade','điểm cuối kỳ'],['excellent grade','điểm xuất sắc'],['grade report','bảng điểm']],r:[['score','điểm thi'],['mark','điểm'],['assessment','đánh giá']],x:'She received an excellent grade in mathematics.',xv:'Cô ấy nhận được điểm xuất sắc môn toán.'},
-
 {w:'pass',d:'to succeed in an examination',p:'/pɑːs/',pos:'v',vi:'đỗ',e:'✅',c:[['pass an exam','đỗ kỳ thi'],['pass with distinction','đỗ xuất sắc'],['barely pass','vừa đủ đỗ']],r:[['succeed','thành công'],['qualify','đủ điều kiện'],['achieve','đạt được']],x:'I finally passed the entrance exam.',xv:'Cuối cùng tôi đã đỗ kỳ thi đầu vào.'},
-
 {w:'fail',d:'to be unsuccessful in an exam',p:'/feɪl/',pos:'v',vi:'trượt',e:'❌',c:[['fail an exam','trượt kỳ thi'],['fail a subject','trượt môn học'],['fear of failing','sợ thất bại']],r:[['retake','thi lại'],['unsuccessful','không thành công'],['mistake','sai lầm']],x:'He failed the exam despite studying hard.',xv:'Anh ấy trượt kỳ thi dù đã học rất chăm.'},
-
 {w:'meet expectations',d:'to achieve the results that were expected',p:'/miːt ˌekspekˈteɪʃənz/',pos:'v',vi:'đạt đúng kỳ vọng',e:'👍',c:[['meet expectations','đạt kỳ vọng'],['academic expectations','kỳ vọng học tập'],['fail to meet expectations','không đạt kỳ vọng']],r:[['satisfy','đáp ứng'],['achieve','đạt được'],['perform','thể hiện']],x:'My results met my expectations this year.',xv:'Kết quả năm nay đúng với kỳ vọng của tôi.'},
-
 {w:'disappointed',d:'feeling unhappy because something was not as good as expected',p:'/ˌdɪsəˈpɔɪntɪd/',pos:'adj',vi:'thất vọng',e:'😞',c:[['feel disappointed','cảm thấy thất vọng'],['deeply disappointed','rất thất vọng'],['disappointed with results','thất vọng về kết quả']],r:[['upset','buồn bã'],['discouraged','nản lòng'],['frustrated','thất vọng']],x:'I was disappointed with my math result.',xv:'Tôi thất vọng về kết quả môn toán.'},
-
 {w:'relieved',d:'feeling happy because something difficult is over',p:'/rɪˈliːvd/',pos:'adj',vi:'nhẹ nhõm',e:'😌',c:[['feel relieved','cảm thấy nhẹ nhõm'],['extremely relieved','cực kỳ nhẹ nhõm'],['relieved after exams','nhẹ nhõm sau kỳ thi']],r:[['relax','thư giãn'],['calm','bình tĩnh'],['comforted','an tâm']],x:'I felt relieved after seeing my results.',xv:'Tôi cảm thấy nhẹ nhõm sau khi xem kết quả.'},
-
 {w:'proud',d:'feeling pleased about something you have achieved',p:'/praʊd/',pos:'adj',vi:'tự hào',e:'🏆',c:[['feel proud','cảm thấy tự hào'],['make someone proud','làm ai tự hào'],['proud of achievements','tự hào về thành tích']],r:[['confident','tự tin'],['satisfied','hài lòng'],['accomplished','thành công']],x:'My parents were proud of my exam results.',xv:'Bố mẹ tôi rất tự hào về kết quả thi của tôi.'},
-
 {w:'retake',d:'to take an exam again after failing or wanting a better score',p:'/ˌriːˈteɪk/',pos:'v',vi:'thi lại',e:'🔄',c:[['retake an exam','thi lại'],['exam retake','lần thi lại'],['retake for a higher score','thi lại để nâng điểm']],r:[['retry','thử lại'],['repeat','lặp lại'],['reattempt','thi lại']],x:'She decided to retake the test next year.',xv:'Cô ấy quyết định thi lại vào năm sau.'},
-
 {w:'appeal',d:'to officially request a review of a result',p:'/əˈpiːl/',pos:'v/n',vi:'phúc khảo',e:'📨',c:[['appeal a result','xin phúc khảo'],['submit an appeal','nộp đơn phúc khảo'],['appeal process','quy trình phúc khảo']],r:[['review','xem xét lại'],['recheck','kiểm tra lại'],['request','yêu cầu']],x:'He decided to appeal his exam score.',xv:'Anh ấy quyết định xin phúc khảo điểm thi.'},
-
 {w:'remark',d:'an official recheck of an exam paper',p:'/ˌriːˈmɑːrk/',pos:'n',vi:'chấm phúc khảo',e:'🔍',c:[['request a remark','yêu cầu chấm lại'],['remark service','dịch vụ phúc khảo'],['exam remark','chấm phúc khảo bài thi']],r:[['appeal','phúc khảo'],['review','xem xét lại'],['reassessment','đánh giá lại']],x:'She requested a remark after seeing her score.',xv:'Cô ấy yêu cầu chấm lại sau khi xem điểm.'},
-
 {w:'cutoff score',d:'the minimum score needed to qualify',p:'/ˈkʌtɒf skɔːr/',pos:'n',vi:'điểm chuẩn',e:'📏',c:[['meet the cutoff score','đạt điểm chuẩn'],['cutoff score rises','điểm chuẩn tăng'],['national cutoff score','điểm chuẩn quốc gia']],r:[['requirement','yêu cầu'],['benchmark','mốc điểm'],['qualification','điều kiện']],x:'The cutoff score was higher than expected this year.',xv:'Điểm chuẩn năm nay cao hơn dự kiến.'},
-
 {w:'scholarship threshold',d:'the minimum score required for a scholarship',p:'/ˈskɒlərʃɪp ˈθreʃhoʊld/',pos:'n',vi:'mốc điểm học bổng',e:'🎓',c:[['reach the scholarship threshold','đạt mốc học bổng'],['scholarship requirement','điều kiện học bổng'],['academic scholarship','học bổng học tập']],r:[['cutoff score','điểm chuẩn'],['achievement','thành tích'],['award','phần thưởng']],x:'She exceeded the scholarship threshold by two points.',xv:'Cô ấy vượt ngưỡng học bổng hai điểm.'},
-
 {w:'performance gap',d:'the difference between expected and actual performance',p:'/pərˈfɔːrməns ɡæp/',pos:'n',vi:'khoảng cách giữa kỳ vọng và kết quả',e:'📉',c:[['performance gap','khoảng cách thành tích'],['close the performance gap','thu hẹp khoảng cách'],['unexpected performance gap','khoảng cách ngoài dự đoán']],r:[['expectation','kỳ vọng'],['result','kết quả'],['achievement','thành tích']],x:'The performance gap surprised both students and teachers.',xv:'Khoảng cách giữa kỳ vọng và kết quả khiến cả học sinh lẫn giáo viên bất ngờ.'},
-
 {w:'bounce back',d:'to recover quickly from a disappointing result',p:'/baʊns bæk/',pos:'v',vi:'vực dậy sau thất bại',e:'🌱',c:[['bounce back from failure','vực dậy sau thất bại'],['bounce back stronger','trở lại mạnh mẽ hơn'],['quickly bounce back','hồi phục nhanh']],r:[['recover','phục hồi'],['improve','cải thiện'],['persevere','kiên trì']],x:'She bounced back after failing her first attempt.',xv:'Cô ấy đã vực dậy sau lần thi trượt đầu tiên.'}
-
 ]},
-
-
-  
-
   {name:'Phrases',icon:'📚',words:[
-
 {w:'the lure of a quick buck',d:'the attraction of making money fast and easily',p:'/ðə lʊə əv ə kwɪk bʌk/',pos:'phr',vi:'sức cám dỗ của việc kiếm tiền nhanh chóng và dễ dàng',e:'💸',c:[['resist the lure of a quick buck','cưỡng lại sức cám dỗ tiền nhanh'],['driven by a quick buck','bị thúc đẩy bởi tiền dễ kiếm']],r:[['get-rich-quick','làm giàu nhanh'],['temptation','sự cám dỗ'],['profit','lợi nhuận']],x:'Many investors fall for the lure of a quick buck.',xv:'Nhiều nhà đầu tư sa vào sức cám dỗ của việc kiếm tiền nhanh.'},
 {w:'make economic sense',d:'to be a sensible and profitable thing to do',p:'/meɪk ˌiːkəˈnɒmɪk sɛns/',pos:'phr',vi:'hợp lý / có ý nghĩa / có lợi về mặt kinh tế',e:'📊',c:[['make economic sense to','hợp lý về kinh tế với'],['it makes no economic sense','không hợp lý về kinh tế']],r:[['cost-effective','hiệu quả chi phí'],['viable','khả thi'],['profitable','có lãi']],x:'It makes economic sense to recycle old materials.',xv:'Tái chế vật liệu cũ là hợp lý về mặt kinh tế.'},
 {w:'start from scratch',d:'to begin something again from the very beginning',p:'/stɑːt frɒm skrætʃ/',pos:'idiom',vi:'bắt đầu lại từ đầu / bắt đầu từ con số không',e:'🔄',c:[['start again from scratch','bắt đầu lại từ đầu'],['have to start from scratch','phải làm lại từ đầu']],r:[['begin anew','bắt đầu lại'],['square one','điểm xuất phát'],['restart','khởi động lại']],x:'The team had to start from scratch after the failure.',xv:'Đội phải làm lại từ đầu sau thất bại.'},
@@ -1419,16 +1040,7 @@ const T=[
 {w:'in the cool of the day',d:'at the time of day when the weather is pleasantly cool, such as early morning',p:'/ɪn ðə kuːl əv ðə deɪ/',pos:'idiom',vi:'vào lúc tiết trời dịu mát trong ngày (sáng sớm)',e:'🌄',c:[['in the cool of the evening','lúc chiều mát'],['early in the morning','sáng sớm']],r:[['dawn','bình minh'],['morning','buổi sáng'],['cool','mát mẻ']],x:'Pick the fruit in the cool of the day.',xv:'Hãy hái quả vào lúc tiết trời dịu mát trong ngày.'},
 {w:'break through the market',d:'to succeed in entering and winning a niche market segment',p:'/breɪk θruː ðə ˈmɑːkɪt/',pos:'idiom',vi:'đột phá / chiếm lĩnh phân khúc thị trường ngách',e:'🚀',c:[['break into the market','thâm nhập thị trường'],['a niche market','thị trường ngách']],r:[['penetrate','thâm nhập'],['niche','ngách'],['breakthrough','đột phá']],x:'The small firm broke through the market with a niche product.',xv:'Công ty nhỏ đột phá thị trường bằng một sản phẩm ngách.'}
 /* ✏️ THÊM TỪ MỚI VÀO CHỦ ĐỀ: thêm dấu phẩy sau dấu } ở dòng trên, rồi dán từ mới vào đây */
-
 ]},
- 
-  
-  
-  
-  
-  
-  
-  
   {name:'love',icon:'❤️',words:[
 {w:'smitten',d:'suddenly and strongly attracted to or in love with someone',p:'/ˈsmɪtn/',pos:'adj',vi:'say đắm, đổ gục trước ai',e:'😍',c:[['be smitten with','say đắm ai'],['utterly smitten','hoàn toàn say đắm']],r:[['besotted','si mê'],['enamored','say mê']],x:'He was instantly smitten with her laugh.',xv:'Anh ấy lập tức say đắm tiếng cười của cô.'},
 {w:'enamored',d:'filled with love or strong admiration for someone or something (British spelling: enamoured)',p:'/ɪˈnæməd/',pos:'adj',vi:'say mê, đem lòng yêu mến',e:'🥰',c:[['be enamored of','say mê ai/cái gì'],['be enamored with','say mê ai/cái gì']],r:[['infatuated','mê đắm'],['fond of','quý mến']],x:'She was enamored with the quiet boy from the bookshop.',xv:'Cô đem lòng mến chàng trai trầm lặng ở hiệu sách.'},
@@ -1525,8 +1137,6 @@ const T=[
 {w:'slide into someone\'s DMs',d:'(informal) to send someone a private message on social media, often to flirt',p:'/slaɪd ˈɪntuː ˈsʌmwʌnz diː emz/',pos:'phr',vi:'nhắn tin riêng để tán tỉnh',e:'📥',c:[['slide into her DMs','nhắn riêng cho cô ấy'],['slide into DMs','nhắn tin riêng tán tỉnh']],r:[['message privately','nhắn riêng'],['pick-up line','câu thả thính']],x:'He slid into my DMs with a joke about my profile photo.',xv:'Anh ấy nhắn riêng cho mình bằng một câu đùa về ảnh đại diện.'},
 {w:'love language',d:'the way a person prefers to give and receive love (a concept from author Gary Chapman)',p:'/lʌv ˈlæŋɡwɪdʒ/',pos:'n',vi:'ngôn ngữ tình yêu',e:'🗝️',c:[['a primary love language','ngôn ngữ tình yêu chính'],['discover your love language','khám phá ngôn ngữ tình yêu của bạn']],r:[['five love languages','5 ngôn ngữ tình yêu'],['emotional need','nhu cầu cảm xúc']],x:'Knowing each other\'s love language helps us a lot.',xv:'Biết ngôn ngữ tình yêu của nhau giúp tụi mình rất nhiều.'}
 ]},
-
-
   {name:'celebrity',icon:'🌟',words:[
 {w:'renowned',d:'famous and respected for a particular skill or achievement',p:'/rɪˈnaʊnd/',pos:'adj',vi:'nổi tiếng, lừng danh',e:'🏅',c:[['world-renowned','nổi tiếng thế giới'],['be renowned for','nổi tiếng vì']],r:[['celebrated','được ca ngợi'],['eminent','lỗi lạc']],x:'She is a renowned actress known for her stage work.',xv:'Cô là một nữ diễn viên lừng danh nhờ các vai sân khấu.'},
 {w:'acclaimed',d:'publicly praised and admired, especially by critics',p:'/əˈkleɪmd/',pos:'adj',vi:'được giới phê bình hoan nghênh',e:'👏',c:[['critically acclaimed','được giới phê bình ca ngợi'],['widely acclaimed','được ca ngợi rộng rãi']],r:[['lauded','được tán dương'],['hailed','được ca ngợi']],x:'The critically acclaimed director won her first Oscar.',xv:'Nữ đạo diễn được giới phê bình ca ngợi đã giành giải Oscar đầu tiên.'},
@@ -1601,8 +1211,6 @@ const T=[
 {w:'swan song',d:'the last performance or achievement of someone\'s career',p:'/ˈswɒn sɒŋ/',pos:'n',vi:'màn trình diễn/tác phẩm cuối cùng trong sự nghiệp',e:'🦢',c:[['a swan song','khúc thiên nga cuối cùng'],['a swan song performance','màn trình diễn chia tay']],r:[['farewell performance','buổi diễn chia tay'],['final bow','màn chào cuối']],x:'The concert was billed as the band\'s swan song.',xv:'Buổi hòa nhạc được quảng bá là khúc thiên nga cuối cùng của ban nhạc.'},
 {w:'eclipse',d:'to make someone or something seem less important by being much better or more successful',p:'/ɪˈklɪps/',pos:'v',vi:'làm lu mờ, vượt mặt',e:'🌑',c:[['eclipse someone','làm lu mờ ai'],['be eclipsed by','bị lu mờ bởi']],r:[['outshine','làm lu mờ'],['overshadow','che mờ']],x:'The young singer soon eclipsed her famous mentor.',xv:'Ca sĩ trẻ nhanh chóng làm lu mờ người cố vấn nổi tiếng của mình.'}
 ]},
-
-
   {name:'personality 1',icon:'😊',words:[
 {w:'compassionate',d:'feeling or showing sympathy and concern for others who are suffering',p:'/kəmˈpæʃənət/',pos:'adj',vi:'giàu lòng trắc ẩn, nhân ái',e:'🤲',c:[['a compassionate nurse','y tá giàu lòng trắc ẩn'],['compassionate toward','nhân ái với']],r:[['sympathetic','thông cảm'],['merciful','khoan dung']],x:'She is a compassionate leader who listens before judging.',xv:'Cô là nhà lãnh đạo nhân ái, biết lắng nghe trước khi phán xét.'},
 {w:'empathetic',d:'able to understand and share other people\'s feelings',p:'/ˌempəˈθetɪk/',pos:'adj',vi:'biết đồng cảm',e:'🫂',c:[['an empathetic listener','người biết lắng nghe và đồng cảm'],['empathetic towards','đồng cảm với']],r:[['understanding','thấu hiểu'],['sensitive','nhạy cảm, tinh tế']],x:'He is empathetic and always notices when a friend is struggling.',xv:'Anh biết đồng cảm và luôn nhận ra khi bạn bè đang gặp khó khăn.'},
@@ -1679,8 +1287,6 @@ const T=[
 {w:'wise beyond your years',d:'more mature and sensible than most people of your age',p:'/waɪz bɪˈjɒnd jɔː jɪəz/',pos:'phr',vi:'chín chắn hơn tuổi',e:'🦉',c:[['wise beyond her years','chín chắn hơn tuổi'],['seem wise beyond your years','có vẻ chín chắn hơn tuổi']],r:[['mature','chín chắn'],['old soul','tâm hồn già dặn']],x:'At fifteen, she was wise beyond her years.',xv:'Mới mười lăm tuổi, cô đã chín chắn hơn tuổi.'},
 {w:'life of the party',d:'a lively person who makes social events fun (British also: life and soul of the party)',p:'/laɪf əv ðə ˈpɑːti/',pos:'phr',vi:'linh hồn của bữa tiệc',e:'🥳',c:[['the life of the party','linh hồn của bữa tiệc'],['the life and soul of the party','linh hồn của bữa tiệc (Anh-Anh)']],r:[['party animal','người mê tiệc tùng'],['extrovert','người hướng ngoại']],x:'He is always the life of the party.',xv:'Anh luôn là linh hồn của bữa tiệc.'}
 ]},
-
-
   {name:'personality 2',icon:'😤',words:[
 {w:'conceited',d:'having too high an opinion of yourself',p:'/kənˈsiːtɪd/',pos:'adj',vi:'tự phụ, kiêu căng',e:'🦚',c:[['a conceited man','gã tự phụ'],['too conceited','quá tự phụ']],r:[['vain','hão huyền, hay khoe khoang'],['big-headed','tự cao (informal)']],x:'He is so conceited that he never listens to advice.',xv:'Anh ta tự phụ đến mức chẳng bao giờ nghe lời khuyên.'},
 {w:'pompous',d:'showing self-importance by speaking or behaving in an overly formal, serious way',p:'/ˈpɒmpəs/',pos:'adj',vi:'khoa trương, làm bộ trịnh trọng',e:'🎺',c:[['a pompous speech','bài phát biểu khoa trương'],['a pompous manner','thái độ khoa trương']],r:[['self-important','tự cho mình quan trọng'],['bombastic','huênh hoang']],x:'The pompous director lectured the crew for an hour.',xv:'Vị đạo diễn khoa trương giảng giải cho cả đoàn suốt một giờ.'},
@@ -1758,8 +1364,6 @@ const T=[
 {w:'fly off the handle',d:'to suddenly become very angry',p:'/flaɪ ɒf ðə ˈhændl/',pos:'phr',vi:'nổi cáu bất ngờ',e:'🪓',c:[['fly off the handle','nổi cáu bất ngờ'],['quick to fly off the handle','dễ nổi cáu']],r:[['lose your temper','mất bình tĩnh'],['blow a fuse','nổi giận đùng đùng']],x:'He flew off the handle over a small mistake.',xv:'Anh nổi cáu bất ngờ vì một lỗi nhỏ.'},
 {w:'sour grapes',d:'pretending that something is not important or good after failing to get it',p:'/ˈsaʊə ɡreɪps/',pos:'n',vi:'nho còn xanh (chê vì không đạt được)',e:'🍇',c:[['it\'s just sour grapes','chỉ là nho còn xanh'],['sound like sour grapes','nghe như nho còn xanh']],r:[['jealousy','ghen tị'],['resentment','oán giận']],x:'Saying the prize was unfair was just sour grapes.',xv:'Chê giải thưởng không công bằng chỉ là kiểu "nho còn xanh".'}
 ]},
-
-
   {name:'verbs from nouns',icon:'🧬',words:[
 {w:'objectify',d:'to treat a person as an object or thing, ignoring their feelings and individuality',p:'/əbˈdʒektɪfaɪ/',pos:'v',vi:'coi (ai) như một đồ vật, vật hóa',e:'🧍',c:[['objectify women','vật hóa phụ nữ'],['objectify someone as','coi ai chỉ như']],r:[['object','(danh từ gốc) vật thể, đồ vật'],['objectification','(danh từ) sự vật hóa']],x:'Advertising often objectifies young women.',xv:'Quảng cáo thường vật hóa phụ nữ trẻ.'},
 {w:'personify',d:'to be a perfect example of a quality, or to represent an idea as if it were a person',p:'/pəˈsɒnɪfaɪ/',pos:'v',vi:'là hiện thân của; nhân cách hóa',e:'🎭',c:[['personify evil','là hiện thân của cái ác'],['personify an idea','nhân cách hóa một ý tưởng']],r:[['person','(danh từ gốc) con người'],['personification','(danh từ) sự hiện thân, phép nhân hóa']],x:'She personifies kindness; everyone adores her.',xv:'Cô là hiện thân của lòng tốt; ai cũng quý mến cô.'},
@@ -1821,7 +1425,6 @@ const T=[
 {w:'sabotage',d:'to deliberately damage or ruin something to stop it from succeeding',p:'/ˈsæbətɑːʒ/',pos:'v',vi:'phá hoại ngầm',e:'💣',c:[['sabotage a plan','phá hoại một kế hoạch'],['sabotage efforts','phá hoại nỗ lực']],r:[['sabotage (n.)','(danh từ gốc) sự phá hoại ngầm'],['undermine','làm suy yếu']],x:'Someone sabotaged the project by deleting the files.',xv:'Ai đó phá hoại dự án bằng cách xóa các tệp.'},
 {w:'caricature',d:'to portray someone in an exaggerated way, often funny or insulting',p:'/ˈkærɪkətʃʊə/',pos:'v',vi:'biếm họa, miêu tả theo kiểu phóng đại',e:'🖍️',c:[['caricature a politician','biếm họa một chính trị gia'],['be caricatured as','bị biếm họa thành']],r:[['caricature (n.)','(danh từ gốc) tranh biếm họa'],['satirize','châm biếm']],x:'The cartoonist caricatured the mayor as a clown.',xv:'Họa sĩ biếm họa thị trưởng thành chú hề.'}
 ]},
-
   {name:'digital society',icon:'📱',words:[
 {w:'doomscrolling',d:'the habit of continually scrolling through bad news online, even though it makes you feel worse',p:'/ˈduːmskrəʊlɪŋ/',pos:'n',vi:'thói quen lướt tin xấu liên tục',e:'📲',c:[['stop doomscrolling','ngừng lướt tin xấu'],['doomscrolling before bed','lướt tin xấu trước khi ngủ']],r:[['brain rot','sự "thối não" vì nội dung vô bổ'],['screen time','thời gian dùng màn hình']],x:'Doomscrolling before bed can seriously damage sleep quality.',xv:'Lướt tin xấu trước khi ngủ có thể làm hỏng chất lượng giấc ngủ nghiêm trọng.'},
 {w:'brain rot',d:'the supposed decline in a person\'s mental state, especially from overconsuming trivial online content',p:'/ˈbreɪn rɒt/',pos:'n',vi:'tình trạng "thối não" do nghiện nội dung vô bổ',e:'🧠',c:[['suffer from brain rot','bị "thối não"'],['brain rot content','nội dung vô bổ gây "thối não"']],r:[['doomscrolling','lướt tin xấu'],['overconsumption','sự tiêu thụ quá mức']],x:'Educators warn that endless short videos may contribute to brain rot among teenagers.',xv:'Các nhà giáo dục cảnh báo video ngắn bất tận có thể góp phần gây "thối não" ở thanh thiếu niên.'},
@@ -1884,8 +1487,6 @@ const T=[
 {w:'reap the benefits',d:'to receive the good results of something you have done or invested in',p:'/riːp ðə ˈbenɪfɪts/',pos:'phr',vi:'gặt hái lợi ích',e:'🌾',c:[['reap the benefits of','gặt hái lợi ích từ'],['reap the rewards','gặt hái thành quả']],r:[['benefit from','hưởng lợi từ'],['pay off','đem lại kết quả']],x:'Companies that invest in training now will reap the benefits later.',xv:'Các công ty đầu tư vào đào tạo ngay bây giờ sẽ gặt hái lợi ích về sau.'},
 {w:'at the expense of',d:'causing harm or loss to something else in order to gain something',p:'/æt ði ɪkˈspens əv/',pos:'phr',vi:'bằng cái giá phải trả là, đánh đổi bằng',e:'⚖️',c:[['at the expense of privacy','đánh đổi bằng quyền riêng tư'],['at the expense of others','gây thiệt cho người khác']],r:[['at the cost of','với cái giá là'],['to the detriment of','gây bất lợi cho']],x:'Convenience should not come at the expense of personal privacy.',xv:'Sự tiện lợi không nên đánh đổi bằng quyền riêng tư cá nhân.'}
 ]},
-
-
   {name:'national pride',icon:'🏛️',words:[
 {w:'patriotism',d:'love for your country and loyalty or pride in it',p:'/ˈpætriətɪzəm/',pos:'n',vi:'lòng yêu nước',e:'🎖️',c:[['a surge of patriotism','làn sóng yêu nước'],['genuine patriotism','lòng yêu nước chân thành']],r:[['nationalism','chủ nghĩa dân tộc'],['loyalty','lòng trung thành']],x:'Patriotism can be expressed through service, not just slogans.',xv:'Lòng yêu nước có thể được thể hiện qua sự cống hiến, không chỉ qua khẩu hiệu.'},
 {w:'nationalism',d:'strong loyalty to your own nation; the word can be neutral, but is often used critically when it means placing your nation above others',p:'/ˈnæʃnəlɪzəm/',pos:'n',vi:'chủ nghĩa dân tộc (trung tính hoặc mang nghĩa phê phán tùy ngữ cảnh)',e:'🗺️',c:[['rising nationalism','chủ nghĩa dân tộc đang gia tăng'],['cultural nationalism','chủ nghĩa dân tộc văn hóa']],r:[['patriotism','lòng yêu nước'],['national identity','bản sắc dân tộc']],x:'Historians distinguish healthy national pride from aggressive nationalism.',xv:'Các nhà sử học phân biệt niềm tự hào dân tộc lành mạnh với chủ nghĩa dân tộc hung hăng.'},
@@ -1945,8 +1546,6 @@ const T=[
 {w:'stand shoulder to shoulder',d:'to support one another and act together, especially in difficult times',p:'/stænd ˈʃəʊldə tə ˈʃəʊldə/',pos:'phr',vi:'sát cánh bên nhau',e:'🤝',c:[['stand shoulder to shoulder with','sát cánh cùng'],['stand shoulder to shoulder against','cùng đứng chung chiến tuyến chống lại']],r:[['stand together','đứng cùng nhau'],['unite','đoàn kết']],x:'Neighbors stood shoulder to shoulder to rebuild the village.',xv:'Hàng xóm sát cánh bên nhau để xây dựng lại ngôi làng.'},
 {w:'rally around',d:'to unite in support of someone or something, especially in a crisis',p:'/ˈræli əˈraʊnd/',pos:'phr',vi:'đoàn kết ủng hộ',e:'📣',c:[['rally around a cause','đoàn kết ủng hộ một mục tiêu'],['rally around the team','đoàn kết quanh đội']],r:[['band together','cùng nhau liên kết'],['close ranks','siết chặt hàng ngũ']],x:'The whole country rallied around the flood victims.',xv:'Cả nước đoàn kết hỗ trợ các nạn nhân lũ lụt.'}
 ]},
-
-
   {name:'phông bạt',icon:'🎪',words:[
 {w:'flex',d:'(slang) to show off, especially your wealth, success or possessions',p:'/fleks/',pos:'v',vi:'khoe khoang (của cải, thành tích)',e:'💪',c:[['flex on social media','khoe trên mạng xã hội'],['flex on someone','khoe để lấn át ai']],r:[['show off','khoe khoang'],['brag','khoe']],x:'He rented a sports car just to flex on Instagram.',xv:'Anh ta thuê một chiếc xe thể thao chỉ để khoe trên Instagram.'},
 {w:'show-off',d:'a person who tries to impress others by showing their abilities, possessions or knowledge',p:'/ˈʃəʊ ɒf/',pos:'n',vi:'người thích khoe mẽ',e:'🦚',c:[['such a show-off','đúng là hay khoe mẽ'],['a bit of a show-off','hơi thích khoe']],r:[['braggart','kẻ khoe khoang'],['flaunt','phô trương']],x:'Don\'t be such a show-off; let others speak too.',xv:'Đừng khoe mẽ thế; cũng để người khác nói nữa.'},
@@ -2008,6 +1607,15 @@ const T=[
     /* ✏️ THÊM TỪ MỚI VÀO CHỦ ĐỀ "TỪ NHẦM LẪN 2": thêm dấu phẩy sau dấu } ở dòng trên, rồi dán từ mới vào đây */
 ];
 
+/* ✏️ NHÓM CHỦ ĐỀ: mục lớn → chủ đề nhỏ.
+   topics = số thứ tự chủ đề trong T ở trên (đếm từ 0, theo đúng thứ tự khai báo).
+   Muốn thêm mục lớn: thêm 1 dòng {name:'Tên',icon:'emoji',topics:[...]} */
+const GROUPS=[
+{name:'IELTS',icon:'📖',topics:[0]},
+{name:'Examination',icon:'🎯',topics:[2,3,4,5,6]},
+{name:'Personality & Life',icon:'💬',topics:[7,8,9,10,11]},
+{name:'Society & Others',icon:'🌱',topics:[12,13,14,15,1]}
+];
 /* ============================================================
    PHẦN XỬ LÝ (thường không cần sửa)
    ============================================================ */
@@ -2018,7 +1626,7 @@ const save=()=>{try{localStorage.setItem('mintyvocab',JSON.stringify(P));localSt
 const lv=w=>P[w.w]||0,isK=w=>!!K[w.w];
 /* ✏️ MAX = mức nhớ tối đa; MASTER = mức để tính là "đã thuộc" */
 const MAX=5,MASTER=3;
-let S={t:0,i:0,tab:'learn',q:null,f:null,all:false};
+let S={g:0,t:0,i:0,tab:'learn',q:null,f:null,all:false};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
@@ -2026,7 +1634,6 @@ const wre=w=>new RegExp('\\b'+w.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*','
 const mt=w=>(w.x.match(wre(w))||[])[0];
 const bump=(w,n)=>{P[w.w]=Math.max(0,Math.min(MAX,lv(w)+n))};
 const hl=w=>w.x.replace(wre(w),m=>`<mark>${m}</mark>`);
-
 function say(text,slow){
   try{
     const s=window.speechSynthesis;s.cancel();
@@ -2041,21 +1648,19 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-say]');
   if(b)say(b.dataset.say,b.dataset.slow==='1');
 });
-
-function setTopic(i){S.t=i;S.i=0;S.q=null;S.f=null;S.all=false;if(S.tab==='practice')startQ();if(S.tab==='flash')startF();render()}
+function setGroup(g){S.g=g;setTopic(GROUPS[g].topics[0])}
+function setTopic(i){S.t=i;S.g=Math.max(0,GROUPS.findIndex(x=>x.topics.includes(i)));S.i=0;S.q=null;S.f=null;S.all=false;if(S.tab==='practice')startQ();if(S.tab==='flash')startF();render()}
 function setTab(t){S.tab=t;if(t==='practice')startQ();if(t==='flash')startF();render()}
 function pick(i){S.i=i;render()}
 /* ✅ ĐÃ SỬA LỖI: nút Từ trước/Từ sau trước đây gọi biến cục bộ nên không bấm được */
 function step(n){const l=T[S.t].words.length;S.i=(S.i+n+l)%l;render()}
 function mark(i){const w=T[S.t].words[i];if(isK(w))delete K[w.w];else K[w.w]=1;save();render()}
-
 function header(){
-  $('pills').innerHTML=T.map((t,i)=>`<button class="pill ${i===S.t?'on':''}" onclick="setTopic(${i})">${t.icon} ${t.name}</button>`).join('');
+$('pills').innerHTML=`<label class="sel"><span>Mục lớn</span><select onchange="setGroup(+this.value)">${GROUPS.map((x,i)=>`<option value="${i}" ${i===S.g?'selected':''}>${x.icon} ${x.name}</option>`).join('')}</select></label><label class="sel"><span>Chủ đề</span><select onchange="setTopic(+this.value)">${GROUPS[S.g].topics.map(i=>`<option value="${i}" ${i===S.t?'selected':''}>${T[i].icon} ${T[i].name} (${T[i].words.length})</option>`).join('')}</select></label>`;
   const m=ALL.filter(w=>isK(w)||lv(w)>=MASTER).length;
   $('stat').textContent=`🌱 Đã thuộc ${m}/${ALL.length} từ`;
   [['learn','t-learn'],['flash','t-flash'],['practice','t-prac']].forEach(([k,id])=>$(id).classList.toggle('on',S.tab===k));
 }
-
 function learn(){
   const ws=T[S.t].words,w=ws[S.i],k=isK(w);
   const list=ws.map((x,i)=>`<button class="item ${i===S.i?'on':''} ${isK(x)?'known':''}" onclick="pick(${i})"><span class="em">${x.e}</span><span><b>${x.w}${isK(x)?' ✅':''}</b><span class="dots">${[1,2,3,4,5].map(n=>`<i class="${lv(x)>=n?'f':''}"></i>`).join('')}</span></span></button>`).join('');
@@ -2077,7 +1682,6 @@ function learn(){
     <button class="btn" onclick="step(1)">Từ sau →</button></div>
   </div></div>`;
 }
-
 /* ===== FLASHCARD: lật thẻ, tự đánh giá; từ đã biết sẽ bị bỏ qua ===== */
 function startF(){const ws=T[S.t].words.filter(w=>S.all||!isK(w));S.f={q:shuffle(ws),n:ws.length}}
 function fnext(a){
@@ -2102,7 +1706,6 @@ function flash(){
   <div class="row" style="justify-content:center;margin:14px 0"><button class="btn" data-say="${esc(w.w)}">🔊 Nghe</button></div>
   <div class="nav" style="justify-content:center"><button class="btn bad" onclick="fnext('again')">😅 Chưa nhớ</button><button class="btn solid" onclick="fnext('ok')">🙂 Nhớ rồi</button><button class="btn ok" onclick="fnext('known')">✅ Đã biết – bỏ qua</button></div></div>`;
 }
-
 /* ===== LUYỆN TẬP GHI NHỚ LÂU ===== */
 function startQ(){
   const ws=T[S.t].words.filter(w=>S.all||!isK(w));
@@ -2181,54 +1784,9 @@ function ansType(){
   $('typed').disabled=true;
   result(v===c.a.toLowerCase()||(!!c.m&&v===c.m.toLowerCase()),c);
 }
-
 function render(){header();({learn,flash,practice})[S.tab]()}
 if(window.speechSynthesis)speechSynthesis.getVoices();
 render();
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
